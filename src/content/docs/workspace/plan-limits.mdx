@@ -11,75 +11,87 @@ This page lists the plans, what they cost, and every limit the app holds you to.
 
 ## Plans and prices
 
-Prices are per seat per month, in US dollars.
+Prices are per seat per month, in US dollars. Enterprise is priced with you directly.
 
-| | Free | Starter | Pro | Business |
+| | Free | Sales | Pro |
+| --- | --- | --- | --- |
+| Billed yearly | $0 | $40 | $99 |
+| Billed monthly | $0 | $48 | $119 |
+| Yearly charge per seat | $0 | $480 | $1,188 |
+| Free trial | | 14 days, no card | |
+
+Yearly plans are charged once a year. When you add or remove a Seller seat, Stripe charges or credits the difference for the rest of the period. Workspaces already on Starter keep it at $12 a seat billed yearly or $15 monthly.
+
+### Monthly allowances
+
+Each Seller seat adds its share to the workspace's total, and everyone draws from it. Allowances reset at the start of each month. The trial's numbers are for the whole 14 days.
+
+| | Free | Trial | Sales, per seat | Pro, per seat |
 | --- | --- | --- | --- | --- |
-| Billed yearly | $0 | $19 | $49 | $99 |
-| Billed monthly | $0 | $23 | $59 | $119 |
-| Yearly charge per seat | $0 | $228 | $588 | $1,188 |
-| Free trial | | | 14 days, no card | |
+| Emails workflows send | 500 | 500 | 10,000 | 50,000 |
+| New contacts with verified emails | 0 | 100 | 2,000 | 10,000 |
+| Mobile numbers | 0 | 10 | 50 | 150 |
+| Sending mailboxes included | 0 | — | 4 | 10 |
+| Prospecting agents | 0 | 2 | 2 | 5 |
+| Agents | 0 | 5 | 5 | 15 |
 
-Yearly plans are charged once a year. When you add or remove a Seller seat, Stripe charges or credits the difference for the rest of the period.
+On Free, the 500 emails go from your own mailbox. Sending mailboxes past the ones included cost $4 a mailbox a month billed yearly, or $5 monthly. Starter keeps 500 emails a month and 2 agents.
 
 ### What each plan includes
 
 These are the lines on each plan card in **Settings**, then **Plans & billing**.
 
-| | Starter | Pro | Business |
-| --- | --- | --- | --- |
-| Meeting notes and drafts | Yes | Yes | Yes |
-| Pipeline board and forecast | — | Yes | Yes |
-| Fields filled by rules | — | Yes | Yes |
-| Prep briefs and field packs | — | Yes | Yes |
-| Free teammate seats | — | Yes | Yes |
-| Manager mode and coaching | — | — | Yes |
-| MEDDIC from every call | — | — | Yes |
-| Admin controls | — | — | Yes |
-| Agents | 2 | 5 | 15 |
+| | Sales | Pro |
+| --- | --- | --- |
+| Ask Otto, meeting notes and drafts | Yes | Yes |
+| Finding leads and prospecting agents | Yes | Yes |
+| Website visitors identified | Yes | Yes |
+| Pipeline board and forecast | Yes | Yes |
+| Fields filled by rules | Yes | Yes |
+| Prep briefs and field packs | Yes | Yes |
+| Free teammate seats | Yes | Yes |
+| Think harder | — | Yes |
+| Deal reviews and call coaching | — | Yes |
+| Admin controls | — | Yes |
 
-Free has none of the lines above and 0 agents.
+Free holds up to 2 people and 10,000 records, and has none of the lines above.
 
 ### What each plan locks
 
-The app locks every line on the plan cards, in the app and on the server. Picking a locked control shows a lock and opens **Plans & billing**, or shows a line like "Prep briefs come with Pro".
+The app locks every line on the plan cards, in the app and on the server. Picking a locked control shows a lock and opens **Plans & billing**, or shows a line like "Prep briefs come with Sales".
 
 | Feature | Lowest plan | What happens on a lower plan |
 | --- | --- | --- |
-| Meeting notes | Starter | **Add notes** shows a lock and opens **Plans & billing**. No notes are written from Meet, Teams or Zoom transcripts, uploads, recordings or notetaker emails. |
-| Follow-up drafts | Starter | Agents and the app write no drafts: "Follow-up drafts come with Starter" |
-| Pipeline board | Pro | Picking **Kanban** on Companies, People, Opportunities or a custom object opens **Plans & billing**. A saved board view shows as a table. |
-| Forecast | Pro | The **Review the pipeline** skill shows a **Pro** tag and isn't in the **/** menu. Otto doesn't pick it. |
-| Fields filled by rules | Pro | A field's **Otto fills it** box shows "Fields filled by rules come with Pro" and **Upgrade**. Otto fills nothing from emails or calls. |
-| Prep briefs | Pro | No new prep briefs. The **Prep brief** tab shows the lock. The **Prep for a meeting** skill shows a **Pro** tag. |
-| Free seats | Pro | The seat menu doesn't show. The database answers "Free seats come with Pro and Business". |
-| Agents | Starter (2), Pro (5), Business (15) | Adding one more answers "Your plan includes 5 agents" |
-| MEDDIC and deal reviews | Business | The **Qualify a deal** skill shows a **Business** tag and isn't in the **/** menu |
-| Admin controls | Business | **Sign-in** shows "Admin controls come with Business" with **Upgrade**. Two-step for everyone, ways in, session length, domains, single sign-on, SCIM keys and the audit log are locked. Invite links still work. |
-| Manager mode and coaching | Business | Not in the app yet |
+| Ask Otto | Sales | Ask answers "Ask Otto comes with Sales" |
+| Meeting notes | Sales | **Add notes** shows a lock and opens **Plans & billing**. No notes are written from Meet, Teams or Zoom transcripts, uploads, recordings or notetaker emails. |
+| Follow-up drafts | Sales | Agents and the app write no drafts: "Follow-up drafts come with Sales" |
+| Finding leads | Sales | Otto can't search for leads: "Finding leads comes with Sales" |
+| Prospecting agents | Sales | "Prospecting agents come with Sales" |
+| Website visitors | Sales | "Website visitors come with Sales" |
+| Pipeline board | Sales | Picking **Kanban** on Companies, People, Opportunities or a custom object opens **Plans & billing**. A saved board view shows as a table. |
+| Forecast | Sales | The **Review the pipeline** skill shows a **Sales** tag and isn't in the **/** menu. Otto doesn't pick it. |
+| Fields filled by rules | Sales | A field's **Otto fills it** box shows "Fields filled by rules come with Sales" and **Upgrade**. Otto fills nothing from emails or calls. |
+| Prep briefs | Sales | No new prep briefs. The **Prep brief** tab shows the lock. The **Prep for a meeting** skill shows a **Sales** tag. |
+| Free seats | Sales | The seat menu doesn't show. The database answers "Free seats come with Sales and Pro". |
+| Agents | Sales (5), Pro (15) | Adding one more answers "Your plan includes 5 agents" |
+| Think harder | Pro | "Think harder comes with Pro" |
+| MEDDIC and deal reviews | Pro | The **Qualify a deal** skill shows a **Pro** tag and isn't in the **/** menu |
+| Admin controls | Pro | **Sign-in** shows "Admin controls come with Pro" with **Upgrade**. Two-step for everyone, ways in, session length, domains, single sign-on, SCIM keys and the audit log are locked. Invite links still work. |
 
-The 14-day trial is Pro, so Business features are locked during the trial too.
+The 14-day trial is Sales, so Pro features are locked during the trial too.
 
 <Aside type="note">
 A lower plan never deletes anything. Notes, briefs, field rules, saved views, domains, single sign-on and SCIM keys stay as they were. They work again after an upgrade.
 
-Sign-in rules you set on Business keep working after you move to a lower plan, so nobody gets locked out. Owners and admins can still turn them off with **Turn off** in **Sign-in**.
+Sign-in rules you set on Pro keep working after you move to a lower plan, so nobody gets locked out. Owners and admins can still turn them off with **Turn off** in **Sign-in**.
 </Aside>
-
-### Team discounts
-
-| Seats | Discount |
-| --- | --- |
-| 21 to 50 | 10% off (check) |
-| 51 to 100 | 20% off (check) |
-| More than 100 | Custom (check) |
 
 ## Seats
 
 | Seat | Billed | Who it's for |
 | --- | --- | --- |
 | **Seller** | Yes, at the plan's price | People who work deals |
-| **Free** | Never | Teammates who only view records or log their own email and meetings. Pro and Business only. |
+| **Free** | Never | Teammates who only view records or log their own email and meetings. Sales and Pro only. |
 
 Only Seller seats count toward your bill. Owners and admins set seats in **Settings**, then **Members**.
 
@@ -87,13 +99,13 @@ Only Seller seats count toward your bill. Owners and admins set seats in **Setti
 
 | State | Plan in force |
 | --- | --- |
-| Trial running | Pro, with a **Trial** tag and the days left |
+| Trial running | Sales, with a **Trial** tag and the days left |
 | Paid, active, or payment past due | The plan you pay for |
 | Trial over, no plan | Free. Your data stays. |
 
 ## Credits
 
-Finding leads and filling in contact details use credits. Each person has their own daily allowance. It resets each day.
+Besides the monthly allowances above, finding leads and filling in contact details also use daily credits. These keep any one person from using the whole month's allowance in a day. Each person has their own, and it resets each day.
 
 | What | Credits |
 | --- | --- |

@@ -1,13 +1,13 @@
 ---
 title: "MCP server: use Omniscient in Claude, ChatGPT and Cursor"
-description: "Connect Claude, ChatGPT, Cursor or any MCP client to Omniscient so you can search, read and update your CRM from your AI app."
+description: "Connect Claude, ChatGPT, Cursor or any MCP client to Omniscient so you can work with your CRM, email, calendar and Books from your AI app."
 sidebar:
   label: "MCP server"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-The Omniscient MCP server lets your AI app work with your CRM. Ask Claude to "add a note to the Northwind opportunity" or ChatGPT to "list my opportunities in Proposal", and it reads or writes Omniscient for you.
+The Omniscient MCP server lets your AI app work with your CRM, and, when you allow it, with your email, calendar, Books and workspace settings. MCP (Model Context Protocol) is the open standard AI apps use to talk to other tools. Ask Claude to "add a note to the Northwind opportunity" or ChatGPT to "find a time next week when Sam and I are both free", and it reads or writes Omniscient for you.
 
 Server address: `https://app.tryomniscient.com/api/mcp`
 
@@ -19,7 +19,7 @@ You can also find and copy it in **Settings**, then **Integrations**, then **Dev
 
 1. In your AI app, add a new connector or MCP server and paste the address above.
 1. The app sends you to Omniscient's approve page. Sign in if you need to.
-1. An owner or admin of the workspace clicks **Allow**.
+1. An owner or admin of the workspace picks what the app may do, then clicks **Allow**.
 1. You're back in your AI app, connected.
 
 </Steps>
@@ -32,27 +32,49 @@ You don't need to copy a key. The connection shows as a key named after the app,
 Apps that can't sign in this way can use a plain [API key](/developers/api/#make-an-api-key) as a Bearer token instead.
 </Aside>
 
+## What you let the app do
+
+The approve page has a switch for each kind of access, so you can give an app only what it needs. Reading records is always on. It's a good idea to leave the others off until you want them, since you can always connect again later with more.
+
+| Switch | Starts | What it allows |
+| --- | --- | --- |
+| Add and update records and notes | On | Adding and changing companies, people, opportunities, notes and tasks |
+| Read emails you can see | Off | Reading emails from your inbox and teammates' inboxes shared with you |
+| Send email from your inbox | Off | Writing a draft and sending it from your own mailbox. Turning it on also turns on reading email. |
+| Make and send Books documents | Off | Quotes, invoices, bills, expenses and payments in Books |
+| See and change calendars and bookings | Off | Events, free times, rooms and booking links |
+| Manage workspace settings | Off | Members, fields, pipelines, add-ons, forms and workflows, within the role of the person who approved |
+
+A tool the app wasn't allowed doesn't show up for it at all. The app always acts as the person who approved it, so their role and sharing still apply, and when they leave the workspace the connection ends.
+
 ## What your AI app can do
 
-| Tool | What it does |
+There are close to 100 tools. Here they are by area, and the [MCP tools reference](/api-reference/mcp-tools/) has the full list with inputs.
+
+| Area | What the app can do |
 | --- | --- |
-| `search` | Finds companies by name or domain, people by name or email, and opportunities by name |
-| `list_records` | Lists companies, people or opportunities, newest first. Filters by company or stage. |
-| `get_record` | Reads one record with its latest notes. A company comes with its people and opportunities. |
-| `describe_fields` | Lists fields, their types and choices, plus pipelines and stages |
-| `upsert_company` | Adds a company by domain, or fills in the one that has it |
-| `upsert_person` | Adds a person by email, or fills in the one that has it |
-| `create_opportunity` | Opens an opportunity at a company |
-| `update_record` | Changes fields like stage, amount, close date, next step and custom fields |
-| `add_note` | Adds a note to a record, written as the person who connected the app |
+| Records | Search, list and read companies, people and opportunities. Add or update them one at a time or up to 100 at once. Merge duplicates, move records to Trash and bring them back. |
+| Notes and history | Add, change, pin and delete notes. Read a record's timeline and its field history. |
+| Search by meaning | Find notes, meeting notes, Knowledge and (with email access) emails by what they mean, even when the words differ |
+| Meetings and files | List meetings with their notes, read one meeting's notes, list a record's files and get a short-lived download link |
+| Tasks | List, add, change, complete and delete tasks |
+| Pipelines and stages | List pipelines, move a record to a stage, and (with settings access) add pipelines, stages and stage rules |
+| Products and targets | Read the product catalog, add or remove products on an opportunity, and read each rep's targets |
+| Shared links and documents | Make or revoke a read-only link to a record, and fill a document template into a PDF |
+| Email | List emails, read a thread, save a draft and send it. Read Business Mail addresses and rules. |
+| Calendar and bookings | List calendars and events, find free times, make, change or delete events, book rooms, and manage booking links |
+| Books | Read and save customers, items, quotes, invoices, bills and expenses, send documents, record payments and make payment links |
+| Workspace settings | Invite members and set roles and teams, add fields and choices, install add-ons from the Store, manage forms and pause or resume workflows, and read the audit log |
 
 ## Rules the server follows
 
 - Every request stays inside the workspace you connected.
-- Changes are checked against the record's fields and the pipeline's stages before they're written.
-- Formula, rollup and list fields can't be changed.
+- Changes are checked against the record's fields and the pipeline's stages before they're written, and formula, rollup and list fields can't be changed.
 - Changes show in each field's history, and workflows see them like any other change.
+- Email always takes two steps: the app saves a draft and shows it to you, and only then sends it. Each connection sends at most 20 emails an hour, within your mailbox's daily limit, and never to people who unsubscribed.
+- Deleting, removing someone or removing an add-on asks you to confirm first.
 - The same limit as the API applies: 600 calls a minute.
+- Owners and admins can see every change an app made in the audit log.
 - The server never touches LinkedIn or contracts.
 
 ## Next steps

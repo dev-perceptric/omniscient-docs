@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-The MCP server lets an AI app search, read and change your CRM. Most people connect it with one click and never see the details on this page. It is for people who build an MCP client or want to know exactly what an app can do.
+The MCP server lets an AI app work with your CRM, and, with the access you allow, your email, calendar, Books and workspace settings. Most people connect it with one click and never see the details on this page. It is for people who build an MCP client or want to know exactly what an app can do.
 
 ```http
 POST https://app.tryomniscient.com/api/mcp
@@ -19,7 +19,7 @@ POST https://app.tryomniscient.com/api/mcp
 - Protocol versions: `2025-11-25`, `2025-06-18`, `2025-03-26` and `2024-11-05`. If you ask for another, you get the newest.
 - Sign in with OAuth (see [Authentication](/api-reference/authentication/#oauth-for-mcp-clients)) or send an API key as a Bearer token. Without one you get `401` with a `WWW-Authenticate` header that points to the sign-in details.
 - Every tool works inside the workspace you connected. The limit of 600 calls a minute per key applies.
-- The server has tools only. `prompts/list`, `resources/list` and `resources/templates/list` return empty lists.
+- Besides tools, the server offers your team's skills as prompts (`prompts/list`, `prompts/get`) and your data model as a resource (`resources/list`, `resources/read`), so an app can learn your fields and stages before it starts.
 
 When an app starts, the server tells it how to use the tools, including this rule: the tools that change data "change the workspace for the whole team, so confirm with the person first."
 
@@ -36,17 +36,155 @@ Each result has a `content` text block for the model to read and the same data a
 
 ## Tools at a glance
 
-| Tool | Title | Changes data |
-| --- | --- | --- |
-| [`search`](#search) | Search the CRM | No |
-| [`list_records`](#list_records) | List records | No |
-| [`get_record`](#get_record) | Read a record | No |
-| [`describe_fields`](#describe_fields) | Fields and stages | No |
-| [`upsert_company`](#upsert_company) | Add or update a company | Yes |
-| [`upsert_person`](#upsert_person) | Add or update a person | Yes |
-| [`create_opportunity`](#create_opportunity) | Open an opportunity | Yes |
-| [`update_record`](#update_record) | Update a record | Yes |
-| [`add_note`](#add_note) | Add a note | Yes |
+The server has 96 tools. Each one needs a kind of access that a person switches on when they approve the app (see [What you let the app do](/developers/mcp/#what-you-let-the-app-do)). "Always" means any connection can use it. A tool the connection wasn't allowed isn't listed for it, so the app never sees it. Tools also follow the role and sharing of the person who approved the app, so an app can never do more than that person can.
+
+The sections below this table describe the core record tools in full. For the others, the description the server sends with each tool lists its inputs.
+
+### Records
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `upsert_companies` | Add or update companies | Yes | Add and update records |
+| `upsert_people` | Add or update people | Yes | Add and update records |
+| `delete_record` | Delete a record | Yes | Add and update records |
+| `restore_record` | Restore a deleted record | Yes | Add and update records |
+| `list_trash` | List deleted records | No | Always |
+| `merge_records` | Merge duplicates | Yes | Add and update records |
+| [`search`](#search) | Search the CRM | No | Always |
+| [`list_records`](#list_records) | List records | No | Always |
+| [`get_record`](#get_record) | Read a record | No | Always |
+| [`describe_fields`](#describe_fields) | Fields and stages | No | Always |
+| [`upsert_company`](#upsert_company) | Add or update a company | Yes | Add and update records |
+| [`upsert_person`](#upsert_person) | Add or update a person | Yes | Add and update records |
+| [`create_opportunity`](#create_opportunity) | Open an opportunity | Yes | Add and update records |
+| [`update_record`](#update_record) | Update a record | Yes | Add and update records |
+| [`add_note`](#add_note) | Add a note | Yes | Add and update records |
+
+### Notes, history and files
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_files` | List a record's files | No | Always |
+| `file_link` | Download a file | No | Always |
+| `update_note` | Change a note | Yes | Add and update records |
+| `delete_note` | Delete a note | Yes | Add and update records |
+| `search_meaning` | Search by meaning | No | Always |
+| `field_history` | Field changes | No | Always |
+| `list_activity` | A record's timeline | No | Always |
+| `list_meetings` | List meetings | No | Always |
+| `get_meeting` | Read a meeting | No | Always |
+
+### Tasks
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_tasks` | List tasks | No | Always |
+| `add_task` | Add a task | Yes | Add and update records |
+| `update_task` | Change a task | Yes | Add and update records |
+| `complete_task` | Mark a task done | Yes | Add and update records |
+| `delete_task` | Delete a task | Yes | Add and update records |
+
+### Pipelines and stages
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_pipelines` | List pipelines and stage rules | No | Always |
+| `set_stage_rules` | Set what a stage needs | Yes | Workspace settings |
+| `move_to_stage` | Move a record to a stage | Yes | Add and update records |
+| `list_board_templates` | List board templates | No | Always |
+| `add_board_template` | Add a board template | Yes | Workspace settings |
+
+### Products and targets
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_products` | List products | No | Always |
+| `list_deal_products` | An opportunity's products | No | Always |
+| `add_deal_product` | Add a product to an opportunity | Yes | Add and update records |
+| `remove_deal_product` | Remove a product from an opportunity | Yes | Add and update records |
+| `get_targets` | Targets and progress | No | Always |
+
+### Shared links and documents
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_share_links` | List share links | No | Always |
+| `create_share_link` | Share a record by link | Yes | Add and update records |
+| `revoke_share_link` | Delete a share link | Yes | Add and update records |
+| `list_document_templates` | List document templates | No | Always |
+| `make_document` | Make a document from a template | Yes | Add and update records |
+
+### Email
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_mail_addresses` | List my mail addresses | Yes | Read emails |
+| `list_mail_rules` | Read mail rules | Yes | Read emails |
+| `list_emails` | List emails | Yes | Read emails |
+| `read_email_thread` | Read an email thread | Yes | Read emails |
+| `draft_email` | Draft an email | Yes | Send email |
+| `send_email` | Send a drafted email | Yes | Send email |
+
+### Calendar and bookings
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_booking_links` | List booking links | Yes | Calendars and bookings |
+| `list_bookings` | List bookings | Yes | Calendars and bookings |
+| `create_booking_link` | Make a booking link | Yes | Calendars and bookings |
+| `update_booking_link` | Change a booking link | Yes | Calendars and bookings |
+| `delete_booking_link` | Delete a booking link | Yes | Calendars and bookings |
+| `cancel_booking` | Cancel a booking | Yes | Calendars and bookings |
+| `list_calendars` | List calendars | Yes | Calendars and bookings |
+| `list_events` | List calendar events | Yes | Calendars and bookings |
+| `find_free_times` | Find free times | Yes | Calendars and bookings |
+| `create_event` | Create a calendar event | Yes | Calendars and bookings |
+| `update_event` | Change a calendar event | Yes | Calendars and bookings |
+| `delete_event` | Delete a calendar event | Yes | Calendars and bookings |
+| `book_resource` | Book a room or equipment | Yes | Calendars and bookings |
+
+### Books
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `books_get` | Read a Books document | No | Always |
+| `books_list` | List Books customers, items or taxes | No | Always |
+| `books_save_document` | Save a draft quote, invoice or bill | Yes | Books documents |
+| `books_quote_to_invoice` | Make an invoice from a quote | Yes | Books documents |
+| `books_send_document` | Send a quote or invoice | Yes | Books documents |
+| `books_payment_link` | Make a card payment link for an invoice | Yes | Books documents |
+| `books_save_customer` | Add or update a Books customer | Yes | Books documents |
+| `books_save_item` | Add or update a Books item | Yes | Books documents |
+| `books_save_expense` | Save a draft expense | Yes | Books documents |
+| `books_post_expense` | Post an expense | Yes | Books documents |
+| `books_record_payment` | Record a payment | Yes | Books documents |
+| `books_void` | Void a document, expense or payment | Yes | Books documents |
+| `books_delete` | Delete a draft or an item | Yes | Books documents |
+
+### Workspace settings
+
+| Tool | What it does | Changes data | Needs |
+| --- | --- | --- | --- |
+| `list_addons` | List Store add-ons | No | Always |
+| `install_addon` | Add a Store add-on | Yes | Workspace settings |
+| `remove_addon` | Remove a Store add-on | Yes | Workspace settings |
+| `create_field` | Add a custom field | Yes | Workspace settings |
+| `add_picklist_options` | Add picklist options | Yes | Workspace settings |
+| `create_pipeline` | Add a pipeline | Yes | Workspace settings |
+| `add_stage` | Add a pipeline stage | Yes | Workspace settings |
+| `list_workflows` | List workflows | No | Always |
+| `set_workflow_on` | Turn a workflow on or off | Yes | Workspace settings |
+| `list_capture` | List forms and webhooks | No | Always |
+| `save_capture_form` | Add or change a form | Yes | Workspace settings |
+| `set_capture_on` | Turn a form or webhook on or off | Yes | Workspace settings |
+| `delete_capture` | Delete a form or webhook | Yes | Workspace settings |
+| `list_capture_submissions` | Recent form and webhook submissions | No | Always |
+| `list_members` | List members, roles and teams | No | Always |
+| `invite_member` | Invite a teammate | Yes | Workspace settings |
+| `set_member_role` | Change a teammate's role | Yes | Workspace settings |
+| `set_member_teams` | Change a teammate's teams | Yes | Workspace settings |
+| `remove_member` | Remove a teammate | Yes | Workspace settings |
+| `read_audit_log` | Read the audit log | Yes | Workspace settings |
 
 Tools that change data need a key with `write`. Without it, they answer `This connection can only read. Connect again with write access.`
 
@@ -255,7 +393,7 @@ Returns `{ "note": { "id": "…" } }` with the text `Added the note.` Runs once,
 
 ## What the server never does
 
-The MCP server has no tools for LinkedIn, contracts, emails or meetings. It can't delete anything.
+The MCP server has no tools for LinkedIn or contracts. Sending email always takes two steps, a draft and then a send, so the person sees the email first. Deleting a record moves it to Trash, where it stays for 30 days, and removing a member or an add-on asks for a confirmation before anything happens.
 
 <Aside type="tip">
 In your AI app, ask in plain words: "Find Lumen Health and move its expansion opportunity to Negotiation." The app calls `search`, then `describe_fields`, then `update_record`, and should ask you before the last step.
