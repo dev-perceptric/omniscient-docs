@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-A workflow runs a sales motion on its own: when something happens, it sends emails, waits, checks for replies and updates records. Cold outreach is a workflow too: one that starts when you add people. Every workflow lives in one list, so you always know where to look. Open **Workflows** under **Automations** in the sidebar, next to **To do**, **Replies** and **Reports**.
+A workflow runs a sales motion on its own: when something happens, it sends emails, waits, checks for replies and updates records. Cold outreach is a workflow too: one that starts when you add people. Every workflow lives in one list, so you always know where to look. Open **Workflows** under **Automations** in the sidebar. Right below it is **Inbox**, which holds the replies your workflows get and the LinkedIn steps waiting for you.
 
 The list shows each workflow with what it sends with, how many people are in progress, how many replied, and its status. Use **All**, **Outreach** and **Internal** at the top to see only workflows that send to people, or only ones that change records.
 
@@ -57,8 +57,8 @@ A run is always one person. A company stands for its people, an opportunity for 
 | Step | What it does |
 | --- | --- |
 | Send email | Sends an email you wrote, with fields like `{{first_name}}`. Turn on **Reply in the same thread** to answer the email before. |
-| Send connection request | Puts a LinkedIn connection request in the sender's **To do**, with an optional note from your team's templates |
-| Send LinkedIn message | Puts a LinkedIn message in the sender's **To do**, with words from your team's templates |
+| Send connection request | Puts a LinkedIn connection request on the **LinkedIn** tab of the sender's **Inbox**, with an optional note from your team's templates |
+| Send LinkedIn message | Puts a LinkedIn message on the **LinkedIn** tab of the sender's **Inbox**, with words from your team's templates |
 | Send text | Texts the person from the sender's own texting number, or the team's shared one |
 | Wait | Waits a set time, until a day and hour, or until a time before their next meeting |
 | Branch | Splits into Yes and No paths: by a field, by whether **They replied** by email or on LinkedIn, or whether **They accepted on LinkedIn** |
@@ -75,7 +75,7 @@ Turn on **Keep going if this fails** on a step to move on when that step can't f
 
 An email step's first field is **Sends from**. It says in plain words where the emails go from, like "Each rep's own mailbox" or "Rotates 3 mailboxes". Click it to choose each rep's own mailbox or a rotation of the team's sending mailboxes. Your choice applies to every email step in the workflow at once, so the whole sequence comes from the same place.
 
-Each run sends as one rep, called the sender. When you add people by hand, it's the teammate you pick in **Add as**, or else each person's owner. When an event starts the run, it's the person's owner, or else the opportunity's owner, or else the workflow's owner. The sender's mailbox, working hours, LinkedIn **To do** and texting number are the ones the run uses.
+Each run sends as one rep, called the sender. When you add people by hand, it's the teammate you pick in **Add as**, or else each person's owner. When an event starts the run, it's the person's owner, or else the opportunity's owner, or else the workflow's owner. The sender's mailbox, working hours, LinkedIn steps and texting number are the ones the run uses.
 
 rite the emails
 
@@ -87,7 +87,7 @@ When the words look right, click **Approve**. Changing an approved email takes t
 
 ## Go### LinkedIn steps and texts
 
-Omniscient never logs in to LinkedIn or sends there for you. A LinkedIn step lands in the sender's **To do** instead: they open the profile, send the request or message on LinkedIn themselves, and mark it **I sent it**, **Skip** or **Not on LinkedIn**. The words always come from your team's own templates, and Otto never writes them. Each rep gets at most 15 connection requests and 40 messages a day in **To do**, so their account stays safe. You can change these in **Settings**, then **LinkedIn**.
+Omniscient never logs in to LinkedIn or sends there for you. A LinkedIn step waits in the sender's **Inbox**, on the **LinkedIn** tab, instead: they open the profile, send the request or message on LinkedIn themselves, and mark it **I sent it**, **Skip** or **Not on LinkedIn**. The words always come from your team's own templates, and Otto never writes them. Each rep gets at most 15 connection requests and 40 messages a day there, so their account stays safe. You can change these in **Settings**, then **LinkedIn**.
 
 A text goes out through your team's texting numbers, set up in **Settings**, then **Texting**. It keeps to the sender's working hours, and it's skipped for people with no mobile number or who texted STOP. A reply by text counts as a reply, just like an email.
 
@@ -141,14 +141,14 @@ Open a workflow and click **Runs** to see who is in it, the step they are on, wh
 - **Stop** ends a person's run. **Remove** deletes it, so a workflow that takes people once can take them again.
 - **Retry from the failed step** picks a failed run up where it stopped. It's never offered for an email that may already have gone out.
 
-**Notices** collects the messages from **Notify owner** steps. Every reply from every workflow is also listed in **Replies**, sorted by label, and **Reports** shows what was sent, replied, bounced and unsubscribed, by workflow and by mailbox.
+**Notices** collects the messages from **Notify owner** steps. Every reply from every workflow is also listed in **Inbox**, on the **Replies** tab, sorted by label. For the numbers, open the **Reports** tab on the Workflows page. It shows what was sent, replied, bounced and unsubscribed, by workflow and by mailbox.
 
 ## Organize workflows
 
 Workflows live in folders. Click **New folder**, then drag workflows into it, or use **Move to folder**. Deleting a folder keeps its workflows under **No folder**.
 
 <Aside type="note">
-Workflows never create tasks, and they never send on LinkedIn for you: LinkedIn steps always wait for a person in **To do**.
+Workflows never create tasks, and they never send on LinkedIn for you: LinkedIn steps always wait for a person in **Inbox**.
 </Aside>
 
 ## Next steps
