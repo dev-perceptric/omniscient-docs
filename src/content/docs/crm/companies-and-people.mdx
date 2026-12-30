@@ -1,23 +1,33 @@
 ---
 title: "Companies and people"
-description: "How Omniscient makes companies and people from your email and calendar, how to add your own, and how to merge duplicates."
+description: "How email and calendar sync adds companies and people, how to add your own, and how to use lists, owners and fit scores and clean up what you don't need."
 sidebar:
   label: "Companies and people"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Companies and people are the base of your CRM. Most of them come from your inbox on their own. You can also add them by hand or import them, and the Chrome extension saves them from LinkedIn.
+Companies and people are the base of your CRM. Many of them come from your inbox on their own. You can also add them by hand or import them, and the Chrome extension saves them from LinkedIn.
 
 ## How records are made
 
-When your mailbox syncs, Omniscient looks at who you email and meet with:
+When your mailbox syncs, Omniscient adds the people you deal with:
 
-- Everyone outside your team becomes a **person**, matched by email address.
+- People your team emails or meets become a **person**, matched by email address.
+- A lead or customer who writes to you first is added too. Otto reads who sent the email, the subject and the first lines to tell them apart from pitches.
 - Their work domain becomes a **company**. Personal domains like gmail.com never become companies.
 - New emails and meetings land on the right person and company, so each record keeps its own history.
 
-Your [sync settings](/get-started/connect-your-inbox/#choose-what-syncs) decide who gets added. For example, you can add people only when you reach out to them.
+Pitches, newsletters and automatic mail don't add anyone, so your list stays about people who matter to you. If a stranger's email isn't a lead, Omniscient holds it: you still see it on [Emails](/email-and-calendar/email/#labels), and it joins the CRM if you write back or add the person.
+
+Some people are left out on purpose:
+
+- Personal addresses like gmail.com and shared inboxes like info@ are left out unless you turn them on.
+- Someone who invited you to a meeting is added once you accept or say maybe.
+- On an email with more than 20 people, or a meeting with more than 50, only the person who wrote or invited you is added.
+- Someone you deleted from People stays out until you add them yourself.
+
+Your [sync settings](/get-started/connect-your-inbox/#choose-what-syncs) decide who gets added.
 
 ## Add a company or person by hand
 
@@ -32,7 +42,7 @@ Your [sync settings](/get-started/connect-your-inbox/#choose-what-syncs) decide 
 
 ![The New company panel next to the Companies list, with the website box filled in](../../../assets/shots/crm/new-company.webp)
 
-You can also press <kbd>⌘</kbd> <kbd>K</kbd> and pick **New company** or **New person**.
+You can also press <kbd>⌘</kbd> <kbd>K</kbd> and pick **New company** or **New person**, or click **Add new** under the last row to type one into the table.
 
 ## What you see on the lists
 
@@ -41,6 +51,7 @@ You can also press <kbd>⌘</kbd> <kbd>K</kbd> and pick **New company** or **New
 | Column | What it shows |
 | --- | --- |
 | Domain | The company's website |
+| Owner | The teammate who looks after it |
 | Relationship | Customer, Prospect, Partner or Churned |
 | Health | Healthy, Watch or At risk |
 | ARR | Yearly revenue from the customer |
@@ -51,14 +62,48 @@ You can also press <kbd>⌘</kbd> <kbd>K</kbd> and pick **New company** or **New
 
 ![The Companies list with Relationship, ARR, Last touch and Next meeting columns](../../../assets/shots/crm/companies.webp)
 
-**People** can show Name, Email, Title, Company, Role, Lifecycle and Last touch.
+**People** can show Name, Email, Title, Company, Owner, Role, Lifecycle, Fit, Email grade and Last touch.
 
 - **Lifecycle** is where the person is with you: New, Contacted, Engaged, Qualified, Customer or Lost.
 - **Role** is their part in a deal: Economic buyer, Decision maker, Champion, Influencer, User or Blocker.
+- **Fit** shows how well the person matches your ideal customer. See [Fit scores](#fit-scores).
+- **Email grade** shows how safe an address is to write to. **A** is safe, **B** probably is, **D** means don't send, and **F** means nothing is known about it.
 
 ![The People list with email, job title, company and last touch](../../../assets/shots/crm/people.webp)
 
 Show, hide and sort any of these with the tools on the list. See [Views](/crm/views/).
+
+## Owners
+
+Each company and person has one **Owner**, the teammate who looks after them. If you add a record, it's yours. Records that sync adds start with no owner.
+
+- To see your own, click **Owner: Anyone** in the toolbar and pick **Me**. You can also pick a teammate or **No owner**.
+- To hand over several at once, tick them and click **Change owner**. For companies, Omniscient asks if their people should move too.
+
+The owner matters for outreach, because workflows send as the person's owner.
+
+## Lists
+
+A list is a group you pick by hand, like "Conference 2026" or "Partners in Berlin". Use one when a filter can't describe the group. People and companies each have their own lists, and a record can be on many.
+
+<Steps>
+
+1. Tick people or companies, then click **Add to list** in the bar.
+1. Pick a list, or type a name to make a new one.
+
+</Steps>
+
+To open a list, click the view menu at the left of the toolbar, which says **All people** or **All companies**, and look under **Lists**. From there you can also rename or delete one. If you delete a list, the people and companies on it stay in Omniscient.
+
+On an open list, tick rows and click **Remove from list** to take them off. On a people list, **Find emails** beside the name looks up everyone who has no email.
+
+Leads you save from [Find leads](/otto/find-leads/) go into a list of their own, and a [file import](/get-started/import-your-data/) can put everyone on one. A [workflow](/otto/workflows/) can start when someone joins a list.
+
+## Fit scores
+
+Once you've described your [ideal customer](/settings/ideal-customer/), each person gets a score out of 100, like "82, strong fit". Hover it to see why: each point says **Yes**, **Close**, **No** or **Not known**. The score comes from fixed rules, so the same facts always give the same number.
+
+Sort People by **Fit** to work on the best matches first.
 
 ## Merge duplicates
 
@@ -84,6 +129,10 @@ When the same company or person shows up twice, merge them:
 On **People**, tick the people who have no email, then click **Find emails** in the bar that shows. Omniscient looks for each person's work email and fills it in when it finds one.
 
 ![Three people ticked on the People list, with the bar of actions above the table](../../../assets/shots/crm/bulk-bar.webp)
+
+## Clean up people
+
+Older syncs may have added people you don't know. **Settings**, then **Mail & calendar** shows up to three clean-ups when there's something to tidy: **Clean up people**, **Clean up companies** and **Clean up opportunities**. Click **Review**, check the ticked rows, then move them to Trash. Omniscient ticks the likely ones, like pitches and automatic senders, and you decide. See [Clean up](/settings/mail-and-calendar/#clean-up).
 
 ## Delete records
 

@@ -1,24 +1,25 @@
 ---
 title: "Plans & billing settings"
-description: "Settings, Plans & billing: your current plan, trial days, seats, choosing a plan, yearly or monthly billing and the billing portal."
+description: "Settings, Plans & billing: your plan, trial days, seats, contacts and LinkedIn accounts, and how to choose or change a plan and open the billing portal."
 sidebar:
   label: "Plans & billing"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-**Settings**, then **Plans & billing** shows "Your plan and seats", and is where owners and admins pick and change a plan.
+**Settings**, then **Plans & billing** shows your plan, seats and add-ons, and is where owners and admins pick and change a plan.
 
 **Address:** `/settings/billing` **Who:** everyone sees the plan. Owners and admins change it.
-
-![Settings, Plans and billing, with the current plan and seats](../../../assets/shots/workspace/billing.webp)
 
 ## Billing
 
 | Row | What it shows |
 | --- | --- |
 | **Plan** | Your plan's name, with **Yearly** or **Monthly**. During the free trial, a **Trial** tag with the days left. |
-| **Seats** | How many Seller seats and Free seats you have |
+| **Seats** | How many seats you pay for, and how many are free |
+| **Verified contacts** | How many you have left, and how many more arrive on which day. In the trial, how many of the 300 you've used. |
+| **LinkedIn accounts** | How many are connected out of the ones you pay for |
+| **Business Mail** | Its price, or how many mailboxes you have, with a way to add it or turn it off |
 | Status tag | **Payment failed**, **Payment pending** or **Paused**, when there's a problem |
 
 ## Choose a plan
@@ -26,46 +27,55 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 <Steps>
 
 1. Under **Choose a plan**, pick **Yearly** or **Monthly**. Yearly costs less per month.
-1. Each card shows the price per seat and your total for the seats you have. Your plan shows **Current**.
-1. Click **Choose Growth**, **Choose Pro** or **Choose Enterprise**.
+1. On a card, set **Verified contacts a month** and **LinkedIn automation** with minus and plus, or type the number. The total for all your seats updates as you go.
+1. Click **Choose Email**, **Choose Multichannel** or **Choose Pro**.
 1. Pay on the secure checkout page.
 
 </Steps>
 
-Back in Omniscient, you see "Plan updated. It can take a minute to show here."
+Back in Omniscient, you see "Plan updated. It can take a minute to show here." If you're still in your trial, the card shows the day you'll first be charged.
+
+Enterprise has a custom price, so its card has **Talk to us**, which starts an email to our team.
 
 ### What each card lists
 
 | Plan | Lines on its card |
 | --- | --- |
-| Growth | Self-filling CRM, Personalized email campaigns, 5,000 emails a month, 100 leads a month, Meeting notes, Ask Otto |
-| Pro | 2,000 leads a month, 10,000 emails a month, Visitor identification, Pipeline board and forecast |
-| Enterprise | 10,000 leads a month, 50,000 emails a month, Deal reviews, Manager mode, Admin controls |
+| Email | Unlimited outreach emails, AI agent that finds leads 24/7, AI email writing, Outreach workflows, Market Signals, Replies sorted for you, CRM with email sync, Chrome extension, MCP |
+| Multichannel | Automatic connection requests, Automatic LinkedIn messages, Email and LinkedIn in one workflow, LinkedIn replies in your inbox, LinkedIn DM best practices, Opens, clicks and A/B/C testing |
+| Pro | Call notes, Meeting briefs, Follow-up emails after calls, Deal updates from calls and emails, Deal reviews and forecast, Website visitors, 2 AI agents per seat, Ask Otto anything, Skills for daily jobs |
+| Enterprise | Contacts to fit your team, 5 AI agents per seat, Roles and permissions, Single sign-on and SCIM, Audit logs, Unlimited CRM records |
 
-The numbers on each card are per seat, and each plan also has everything in the one before it. When a feature needs a higher plan, its control shows a lock and opens this page. Nothing is deleted. See [what each plan locks](/workspace/plan-limits/#what-each-plan-locks).
+Each plan also has everything in the one before it, and resting on a line shows what it means. When a feature needs a higher plan, nothing you already have is deleted. See [what each plan locks](/workspace/plan-limits/#what-each-plan-locks).
+
+## Change your plan
+
+With a plan in place, the section is called **Change plan**. Your card shows **Current**, and its button reads **Update plan** once you change the contacts or LinkedIn accounts. Before anything is charged, a short message tells you what you'll pay today and what comes off your next bill. For how each change is billed, see [Plans and billing](/workspace/plans-and-billing/#change-your-plan-contacts-or-linkedin-accounts).
 
 ## Add-ons
 
-Below your plan, owners and admins can add **Business Mail** and **Books**. Turning Business Mail off keeps mail working for 30 days, so you have time to download each mailbox from **Settings**, then **Mailboxes**. Turning Books off makes it read-only for 12 months, so you can download the export from **Settings**, then **Books**. For add-on prices, see [Plans and billing](/workspace/plans-and-billing/#add-ons).
+Owners and admins can click **Add Business Mail**. Turning it off keeps mail working for 30 days, so you have time to download each mailbox first. For its price, see [Plans and billing](/workspace/plans-and-billing/#add-ons).
 
 For prices and every limit, see [Plan limits](/workspace/plan-limits/).
 
 ## Manage billing
 
-Once you have a plan, **Manage billing** opens the billing portal. There you change plans, switch between yearly and monthly, update your card, download invoices or cancel.
+Once you have a plan, **Manage billing** opens the billing portal. There you can update your card or cancel.
 
 | Message | What it means |
 | --- | --- |
-| This workspace already has a plan. Use Manage billing to change it. | Click **Manage billing** to change your plan |
+| This workspace already has a plan. | Use the cards under **Change plan** |
+| Your last payment didn't go through. Fix it in Manage billing first. | Click **Manage billing** and update your card, then change your plan |
+| Only owners and admins can change the plan. | Ask an owner or admin |
 | No billing account yet. Pick a plan first. | There's nothing to manage yet |
 | Only owners and admins can manage billing. | Ask an admin |
 
 ## Seats
 
-You pay for Seller seats. Free seats cost nothing and come with Pro and Enterprise. Change a person's seat in [Members](/settings/members/). The bill changes for the rest of the period.
+Everyone who joins gets a paid seat, so your bill changes for the rest of the period when you add or remove someone. A teammate with an older **Free seat** keeps it at no cost, and you can move them to a paid one in [Members](/settings/members/).
 
 <Aside type="note">
-When a trial ends without a plan, the workspace moves to Free. Nothing is deleted.
+When a trial ends without a plan, your data stays and you can keep working in your CRM. Finding leads, Otto and sending wait until you pick a plan. See [Without a plan](/workspace/plans-and-billing/#without-a-plan).
 </Aside>
 
 ## Related

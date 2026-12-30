@@ -1,0 +1,69 @@
+---
+title: "Tasks"
+description: "Keep your to-dos next to the records they're about: due dates, priorities, repeats, sub-tasks and files, on the Tasks page and on every record."
+sidebar:
+  label: "Tasks"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+**Tasks**, under **Intelligence** in the sidebar, holds what you need to do and when. A task can sit on its own, or on the companies, opportunities and people it's about, so the next person who opens the record sees it too.
+
+**Address:** `/tasks` **Who:** everyone
+
+## Add a task
+
+<Steps>
+
+1. Open **Tasks** and click **New task**. On a record, open its **Tasks** tab and add one there, which links it to the record for you.
+1. Type a **Title** and pick a **Due** date.
+1. Fill in anything else that helps, then click **Save task**.
+
+</Steps>
+
+| Part | What it does |
+| --- | --- |
+| **Priority** | **High**, **Normal** or **Low** |
+| **Owner** | Who does it. You can give a task to a teammate. |
+| **Repeat** | Every day, week, month or year, or every few of them. When you finish one, Omniscient makes the next. |
+| **Notes** | The details |
+| **Sub-tasks** | Up to 50 smaller steps to tick off |
+| **Records** | Up to 10 companies, opportunities or people the task is about |
+| **Shared with** | Teammates who should see it |
+| **Files** | Up to 25 MB each. You can add them once the task is saved. |
+
+With [OmniMail](/email-and-calendar/omnimail/), you can also turn an email into a task. Click **Add mail as task** beside an open thread.
+
+## Find what's due
+
+The Tasks page opens on your own open tasks. Two sets of choices change what you see:
+
+- **Mine**, **Shared with me** or **All I can see**.
+- **Open** or **Done**.
+
+You can also narrow by due date: **Overdue**, **Today**, **Next 7 days** or **No date**. A late task shows its date in red. The table works like other lists, so you can filter, sort and save a view. See [Views](/crm/views/).
+
+Tick several tasks to mark them done, open them again or delete them together.
+
+## Who sees a task
+
+- A task on a record is visible to everyone in the workspace, because it's part of that record's story.
+- A task with no record is private to its owner, the person who made it, the people in **Shared with**, and owners and admins.
+- Only the owner, the person who made it, and workspace owners and admins can change a task.
+
+## Tasks and next steps
+
+An opportunity still has its **Next step** field. Use it for the one line the team should read on the board, and use tasks for the work behind it, since tasks have dates and owners.
+
+Tasks are made by people. Otto and workflows don't add any, so your list only holds what someone chose to put there. An AI app you've connected can add one after you confirm it.
+
+<Aside type="caution">
+Deleted tasks don't go to Trash. Omniscient asks first, then removes the task with its sub-tasks and files.
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Record pages" href="/crm/record-pages/" description="The Tasks tab and everything beside it." />
+  <LinkCard title="Opportunities and pipelines" href="/crm/opportunities-and-pipelines/" description="Stages, amounts and next steps." />
+</CardGrid>

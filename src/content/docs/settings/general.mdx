@@ -1,6 +1,6 @@
 ---
 title: "General settings"
-description: "Settings, General: the workspace name, the team domain, setting up the CRM for your industry, and deleting the workspace."
+description: "Settings, General: your workspace's name, team domain and currency, setting up the CRM for your industry, and deleting the workspace for good."
 sidebar:
   label: "General"
 ---
@@ -9,7 +9,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 **Settings**, then **General** is the first page in Settings. It holds the facts about the workspace itself.
 
-**Address:** `/settings` **Who:** everyone sees it. Owners and admins change the name and industry. Only the owner sees **Danger zone**.
+**Address:** `/settings` **Who:** everyone sees it. Owners and admins change the name, currency and industry. Only the owner sees **Danger zone**.
 
 <div class="shot shot-640">
 
@@ -19,12 +19,11 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 ## Workspace
 
-"People on your team domain count as teammates."
-
 | Row | What it is |
 | --- | --- |
 | **Name** | The workspace's name, shown in the sidebar, invites and emails. Owners and admins type a new one and click **Save**. Members see it as text. |
 | **Team domain** | The email domain your company uses, like `northwind.example.com`, or **None**. People with an email at this domain count as teammates, so emails and meetings with them count as internal. |
+| **Currency** | The currency new opportunities use. Opportunities you already have keep their own. Owners and admins pick it. |
 
 The team domain comes from the email of the person who made the workspace. To prove you own more domains, or turn on single sign-on, use [Sign-in](/settings/sign-in/).
 
@@ -62,7 +61,7 @@ Draft workflows come in turned off. Open **Workflows** to read them and publish 
 
 ## Danger zone
 
-"Delete this workspace for good."
+"Everything in it goes for good"
 
 Only the owner sees this section.
 

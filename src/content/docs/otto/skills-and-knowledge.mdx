@@ -7,7 +7,9 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Two pages under **Otto** in the sidebar shape how Otto works. **Knowledge** holds facts about your business. **Skills** hold the steps for a job, like prepping a meeting or reviewing the pipeline.
+Two pages shape how Otto works. **Knowledge** holds facts about your business. **Skills** hold the steps for a job, like prepping a meeting or reviewing the pipeline.
+
+To open either one, click **Ask Otto** in the sidebar, then **Skills** or **Knowledge** at the top of the chats column. You can also press <kbd>⌘</kbd> <kbd>K</kbd> and type its name.
 
 ## Knowledge
 
@@ -19,7 +21,7 @@ Knowledge is a set of short documents Otto reads before every answer. Good pages
 
 <Steps>
 
-1. Click **Knowledge** in the sidebar.
+1. Open **Ask Otto** and click **Knowledge**.
 1. Click **New document**.
 1. Give it a **Title** and write in plain words. Use `##` for headings and `-` for lists. Switch between **Write** and **Preview** to check it.
 1. Choose **Shared** for the whole team, or **Personal** for only you.
@@ -38,7 +40,7 @@ Keep each page short and about one thing, like "Competitor: Acme" or "Pricing". 
 
 ## Skills
 
-A skill is a written playbook Otto follows for one kind of job. Open **Skills** in the sidebar to see them all. Click **Explore skills** to browse, or use **Find a skill** to search.
+A skill is a written playbook Otto follows for one kind of job. Open **Ask Otto** and click **Skills** to see them all. Click **Explore skills** to browse, or use **Find a skill** to search.
 
 <video class="clip" src="/videos/skill-picker.mp4" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Typing a slash in Ask Otto and then find, to pick the Find leads skill"></video>
 
@@ -52,18 +54,19 @@ A skill is a written playbook Otto follows for one kind of job. Open **Skills** 
 
 ### System skills
 
-These come with Omniscient. You can read them, and copy one to change it. Three of them are plan features. On a lower plan they show their plan's tag on **Skills**, and they aren't in the **/** menu.
+These come with Omniscient. You can read them, and copy one to change it. On the Email and Multichannel plans, Otto uses three of them: **Find leads**, **Build a workflow** and **Add to Knowledge**. The rest come with Pro.
 
 | Group | Skill | What it gives you |
 | --- | --- | --- |
-| Build pipeline | Find leads | A lead list from one sentence. Saves on your click. |
+| Build pipeline | Find leads | A list of 25 to 500 leads from one sentence. Saves on your click. |
 | Build pipeline | Research an account | A short profile of a company or person from the CRM and the web, with sources |
 | Build pipeline | Draft an email | A first email, follow-up or reply in your voice, for you to edit and send |
-| Know your deals | Prep for a meeting | A one-page brief: who is coming, what was said before, open items and questions to ask. Pro and Enterprise. |
+| Know your deals | Prep for a meeting | A one-page brief on the [template](#templates) that fits the meeting: who is coming, what was said before, open items and questions to ask. For a demo, it also makes the slides. |
 | Know your deals | Wrap up a call | A recap, opportunity changes, a note and a follow-up draft, each on a card |
-| Know your deals | Qualify a deal | A score on MEDDPICC, BANT or SPICED with a quote behind each point, plus the gaps. Enterprise. |
+| Know your deals | Qualify a deal | A score on MEDDPICC, BANT or SPICED with a quote behind each point, plus the gaps |
+| Win the deal | Create a proposal | A designed [slide deck](/otto/ask-otto/#make-a-slide-deck) with the buyer's goals, the plan and the price from your records |
 | Win the deal | Pull contract terms | The parties, dates, renewal and notice, value and other terms of a contract, each with its quote and page |
-| Run the business | Review the pipeline | Which opportunities need attention and why, and the forecast. Pro and Enterprise. |
+| Run the business | Review the pipeline | Which opportunities need attention and why, and the forecast |
 | Run the business | Study closed deals | Patterns in won and lost deals, with numbers and quotes |
 | Run the business | Clean up data | Fixes for blank, messy or duplicate records, each on a card |
 | Helpers | Create a skill | A new skill written for you, on a card to save |
@@ -75,6 +78,19 @@ These come with Omniscient. You can read them, and copy one to change it. Three 
 <Aside type="note">
 **Pull contract terms** only reads. Otto never writes, drafts or suggests contract text, and nothing it pulls out is legal advice. It works on a contract pasted or attached in the chat, or one already in Omniscient.
 </Aside>
+
+### Templates
+
+A template is a ready shape for a skill's answer, so a first call gets a different page from a renewal. You'll find them all under the **Templates** tab in **Explore skills**.
+
+| Skill | Templates |
+| --- | --- |
+| Prep for a meeting | First call, Demo, Proposal and pricing, Executive meeting, Technical review, Kickoff, Business review, Renewal |
+| Create a proposal | Full proposal, Short proposal |
+
+Otto picks the one that fits from the meeting's title, who's coming and the deal's stage. To choose yourself, pick the skill in Ask Otto and use the **Template** picker beside it. **Demo** and the two proposal templates give you slides. The others give you a page to read.
+
+To change a template or add your own, copy the skill first, then click **New template** on your copy. These templates only shape what Otto writes for you. The messages your team sends live in [Templates](/settings/templates/) in Settings.
 
 ### Make your own skill
 
@@ -109,5 +125,5 @@ Otto picks skills by their description, so say what the skill does and the words
 
 <CardGrid>
   <LinkCard title="Find leads" href="/otto/find-leads/" description="The Find leads skill, step by step." />
-  <LinkCard title="Ask Otto" href="/otto/ask-otto/" description="Chats, files, cards and what Otto can do." />
+  <LinkCard title="Ask Otto" href="/otto/ask-otto/" description="Chats, files, cards, slide decks and Otto on each plan." />
 </CardGrid>

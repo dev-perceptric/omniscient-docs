@@ -1,0 +1,46 @@
+---
+title: "Products settings"
+description: "Settings, Products: keep a list of what your team sells, with prices, then add products to an opportunity and let its amount add itself up."
+sidebar:
+  label: "Products"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+**Settings**, then **Products** lists "What your team sells, for opportunities." With prices in one place, everyone quotes the same numbers.
+
+**Address:** `/settings/products` **Who:** everyone can add, change and delete products
+
+## Add a product
+
+<Steps>
+
+1. Click **New product**.
+1. Type the **Name**, and add a **SKU** if you use them.
+1. Set the **Unit price** and **Currency**.
+1. Add a **Description** if it helps your team pick the right one, then save.
+
+</Steps>
+
+## Use products on an opportunity
+
+Open an opportunity, then its **Products** tab, and click **Add product**. Pick one from the list, or type a name for a one-off. Set the quantity, the unit price and a discount.
+
+While an opportunity has products, its **Amount** is their total and you can't type over it. Remove the products to set the amount by hand again.
+
+## Change or retire a product
+
+- **Edit** changes it for new opportunities. Ones that already use it keep the name and price they had, so an old quote never shifts.
+- **Archive** stops it from being offered. **Bring back** returns it.
+- **Delete** removes it from the list. Opportunities that use it keep their line.
+
+<Aside type="tip">
+Archive last year's products instead of deleting them. You can bring one back if a customer asks for it.
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Opportunities and pipelines" href="/crm/opportunities-and-pipelines/" description="Amounts, currencies and stages." />
+  <LinkCard title="Record pages" href="/crm/record-pages/" description="Every tab on a record." />
+</CardGrid>

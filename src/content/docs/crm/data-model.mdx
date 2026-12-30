@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-The data model is the list of things your CRM keeps track of, and what each one holds. Companies, people and opportunities are the standard objects. You can add fields to them, or add your own objects, like projects or subscriptions. Owners and admins make these changes.
+The data model is the list of things your CRM keeps track of, and what each one holds. Companies, people and opportunities are the standard objects. You can add fields to them, or add your own objects, like projects or subscriptions. Owners and admins make these changes, along with any role that can change the data model.
 
 ![Data model: the workspace's objects, with Companies, People and Opportunities](../../../assets/shots/crm/data-model.webp)
 
@@ -51,12 +51,13 @@ Open a field to change it. Each section has one job:
 - **Rules**: **Required** means it can't be left empty. **Unique** means no two records can have the same value.
 - **Description**: what the field is for. Otto reads it too.
 - **Otto fills it**: let Otto fill this field from emails and calls. See below.
+- **Permissions**: what each role can do with the field. **Hidden** keeps it out of sight, **Read-only** shows it without edits, and **Editable** allows both. Owners always see and edit everything.
 
 ### Let Otto fill a field
 
 Under **Otto fills it**, pick a mode and describe the field in plain words, like "the date their current contract ends".
 
-Fields filled by rules come with Pro and Enterprise. On a lower plan, the box shows "Fields filled by rules come with Pro" with **Upgrade**, and Otto fills nothing. The modes and hints you set stay saved for when you upgrade.
+Fields filled by rules come with Pro and Enterprise. On another plan, the box shows "Fields filled by rules come with Pro" with **Upgrade**, and Otto fills nothing. The modes and hints you set stay saved for when you upgrade.
 
 | Mode | What happens |
 | --- | --- |
@@ -76,6 +77,7 @@ Under the field's danger zone, turn the field off to hide it everywhere while ke
 1. Under **About**, pick an **Icon** and type the **Singular** name, like "Subscription". The **Plural** fills itself in.
 1. Add a **Description** if you like.
 1. Under **Advanced**, you can change the key other tools use for this object.
+1. To start from a ready-made board with its fields and stages, pick one under **Templates**.
 1. Save. The new object shows in the sidebar under **CRM**, with its own list and record pages.
 
 </Steps>
@@ -90,6 +92,10 @@ On the **Layout** tab, **Record page** lists the groups of fields on each record
 
 **Navigation** sets where records open from a list: **Side panel**, **Full page** or **Member preference**, which lets each person choose.
 
+## Pipelines on your own objects
+
+A custom object can have stages too, like a project that goes from kickoff to launch. Open the object's **Pipelines** tab, add a pipeline and set its stages and the fields each one needs. Its list can then show as a board.
+
 ## Templates for new records
 
 On the **Templates** tab, make named ways to create a record, with default values filled in. When someone clicks **New**, they can pick a template at the top of the form.
@@ -101,6 +107,7 @@ Changes to the data model affect the whole workspace. Turning a field off is saf
 ## Next steps
 
 <CardGrid>
+  <LinkCard title="Store" href="/settings/store/" description="Ready-made boards for your kind of business." />
   <LinkCard title="Views" href="/crm/views/" description="Filter and group by your new fields." />
   <LinkCard title="Record updates and drafts" href="/otto/record-updates-and-drafts/" description="Review what Otto suggests." />
 </CardGrid>

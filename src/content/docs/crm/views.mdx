@@ -1,22 +1,22 @@
 ---
 title: "Views: tables, boards, filters and exports"
-description: "Filter, sort and group any list, switch between table, board, calendar and list layouts, save views, edit many records at once and export."
+description: "Filter, sort and group any list, switch between table, sheet, board, calendar and list layouts, save views, edit many records at once and export."
 sidebar:
   label: "Views"
 ---
 
-import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
 Every list in the CRM, like **Companies**, **People**, **Opportunities** and any object your team adds, works the same way. The toolbar above the list holds search, **Filter**, **Sort**, **Display** and **Import / Export**.
 
 ## Filter and sort
 
-- **Search** finds rows by name as you type.
+- **Search** looks in every column as you type.
 - **Filter** lists every field. Pick one and choose the values or a condition. Add more filters to narrow the list.
 - **Advanced filter** lets you build groups of conditions and pick whether rows must **Match** **Any**, **All** or **None** of them.
 - **Sort** orders rows by any field, **Ascending** or **Descending**. You can also click a column header to sort by it.
 
-Each filter shows as a chip above the list. Click **Remove filter** on a chip to clear it.
+Each filter shows as a chip above the list. Click a chip to change it, **Remove filter** on it to take it off, or **Clear all** to start over.
 
 ![The Filter menu on Companies listing every field](../../../assets/shots/crm/filter-menu.webp)
 
@@ -29,17 +29,14 @@ Click **Display** to choose how the list looks.
 | Layout | Best for | What it needs |
 | --- | --- | --- |
 | Table | Working across many fields | Nothing |
+| Sheet | Typing and filling many cells, like in a spreadsheet | Nothing |
 | Kanban | Moving records between stages or statuses | A choice field for **Lanes by** |
 | Calendar | Seeing records by date | A date field for **Date** |
 | List | Reading rows on a small screen | Nothing |
 
-<div class="shot shot-640">
+In **Sheet**, click a cell and start typing. Drag the handle on its corner to fill the cells below.
 
-![The Display menu with Table, Kanban, Calendar and List layouts, Group by and Fields](../../../assets/shots/crm/display-menu.webp)
-
-</div>
-
-**Display** also has **Group by**, to split the list into groups by a field, and **Fields**, to show or hide columns. The Kanban board is on Pro and Enterprise, on every list that has one, custom objects too. On a lower plan, a saved board view shows as a table.
+**Display** also has **Group by**, to split the list into groups by a field, and **Fields**, to show or hide columns. On a board, **Lane totals** shows the sum of each lane. Every layout comes with every plan.
 
 ## Save a view
 
@@ -53,7 +50,7 @@ A view keeps your filters, sorts, layout and columns, so you can come back to th
 
 </Steps>
 
-Your views show as tabs above the list. When you change a saved view, click **Save view** to keep the change. Click **Add view** to open another, and **Delete view** to remove one.
+The menu at the left of the toolbar holds all your views, and a few also show as tabs beside it. On People and Companies, it holds your [lists](/crm/companies-and-people/#lists) too. When you change a saved view, click **Save view** to keep the change. Only the person who saved a view, or an owner or admin, can change it. Click **Add view** to open another, and **Delete view** to remove one.
 
 Click the star next to the page title to **Add to favorites**. Favorites show at the top of the sidebar.
 
@@ -84,8 +81,12 @@ Tick the box at the start of each row you want, or **Select all**. A bar shows a
 
 <video class="clip" src="/videos/bulk-edit.mp4" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Ticking three people in the list brings up the bar for selected rows"></video>
 
+If more rows match than are loaded, click **Select all** with the full count to pick every one.
+
 - **Edit** sets one field on all of them at once. You can undo it from the message that follows.
 - **Add to workflow** puts them in a live workflow. See [Workflows](/otto/workflows/).
+- **Add to list** puts people or companies on a [list](/crm/companies-and-people/#lists).
+- **Change owner** hands them to a teammate.
 - **Find emails** looks up work emails for people.
 - **Export to CSV** downloads just those rows.
 - **Delete** moves them to the Trash.
@@ -96,7 +97,7 @@ The same actions show when you right-click a row, or press <kbd>⌘</kbd> <kbd>K
 
 ## Export a list
 
-Click **Import / Export**, then **Export view as CSV**, **Export view as Excel (XLSX)** or **Export view as JSON**. The file holds the rows and columns in your current view.
+Click **Import / Export**, then **Export view as CSV**, **Export view as Excel (XLSX)** or **Export view as JSON**. The file holds the rows and columns in your current view. If your role can't export, ask an owner or admin.
 
 <div class="shot shot-640">
 

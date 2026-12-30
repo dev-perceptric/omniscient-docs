@@ -1,85 +1,90 @@
 ---
 title: "Plan limits"
-description: "Every Omniscient plan, price, seat type, credit allowance and limit in one place: per plan, per person, per workspace and per API key."
+description: "Every Omniscient plan, price, seat type, contact allowance and limit in one place: per plan, per person, per workspace and per API key."
 sidebar:
   label: "Plan limits"
 ---
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-This page lists the plans, what they cost, and every limit the app holds you to. A value marked "check" couldn't be confirmed in the product itself. Ask us before you rely on it.
+This page puts every plan and limit in one place, so you can check whether something fits before you build on it.
 
 ## Plans and prices
 
 Prices are per seat per month, in US dollars.
 
-| | Growth | Pro | Enterprise |
-| --- | --- | --- | --- |
-| Billed yearly | $39 | $59 | $129 |
-| Billed monthly | $47 | $71 | $155 |
-| Yearly charge per seat | $468 | $708 | $1,548 |
+| | Email | Multichannel | Pro | Enterprise |
+| --- | --- | --- | --- | --- |
+| Billed yearly | $39 | $79 | $139 | Custom |
+| Billed monthly | $47 | $95 | $167 | Custom |
+| Yearly charge per seat | $468 | $948 | $1,668 | Custom |
+| Billed yearly, without LinkedIn | $39 | $54 | $114 | Custom |
 
-The 14-day free trial is Pro, with no card needed. Yearly plans are charged once a year. When you add or remove a Seller seat, Stripe charges or credits the difference for the rest of the period. A subscription from before these prices keeps the price you were paying.
+The 14-day free trial is Pro, with no card needed. Yearly plans are charged once a year. When you add or remove a seat, Stripe charges or credits the difference for the rest of the period. A subscription from before these prices keeps the price you were paying.
 
 ### Monthly allowances
 
-Each Seller seat adds its share to the workspace's total, and everyone draws from it. Allowances reset at the start of each month. The trial's numbers are for the whole 14 days.
+Each paid seat adds its share of contacts and agents to the workspace's total, and everyone draws from it. New contacts arrive every month, and unused ones stay. The trial's numbers are for the whole 14 days.
 
-| | Free | Trial | Growth, per seat | Pro, per seat | Enterprise, per seat |
+| | No plan | Trial | Email, per seat | Multichannel, per seat | Pro, per seat | Enterprise, per seat |
+| --- | --- | --- | --- | --- | --- | --- |
+| Verified contacts | 0 | 300 | 750 | 1,000 | 1,500 | Custom |
+| LinkedIn accounts in the price | 0 | 1 | 0 | 1 | 1 | Custom |
+| Prospecting agents | 0 | 2 | 1 | 1 | 2 | 5 |
+
+These belong to the whole workspace, however many seats it has:
+
+| | No plan | Email | Multichannel | Pro and trial | Enterprise |
 | --- | --- | --- | --- | --- | --- |
-| Emails workflows send | 500 | 500 | 5,000 | 10,000 | 50,000 |
-| New contacts with verified emails | 0 | 100 | 100 | 2,000 | 10,000 |
-| Mobile numbers | 0 | 10 | 0 | 50 | 150 |
-| Sending mailboxes included | 0 | — | 0 | 4 | 10 |
-| Prospecting agents | 0 | 2 | 0 | 2 | 5 |
+| People and companies | 5,000 | 100,000 | 100,000 | 500,000 | No limit |
+| People on the team | 2 | No limit | No limit | No limit | No limit |
 
-A workspace can also have a set number of agents, however many seats it has: none on Free, 2 on Growth, 5 on Pro and during the trial, and 15 on Enterprise.
+Extra contacts are 4 cents each on Email and Multichannel and 3 cents on Pro, up to 25,000 extra a month. Extra LinkedIn accounts are $25 a month each, up to 100. A mobile number takes 10 contacts. See [what uses a contact](/workspace/plans-and-billing/#verified-contacts).
 
-On Free, the 500 emails go from your own mailbox. Sending mailboxes past the ones included cost $4 a mailbox a month billed yearly, or $5 monthly.
+Outreach emails have no plan limit. Each mailbox has its own daily limit, which you can read about in [Mailboxes](/settings/mailboxes/).
 
 ### What each plan includes
 
-Each plan has everything in the one before it. For the exact lines on each plan card in **Settings**, see [Plans & billing settings](/settings/plans-and-billing/#what-each-card-lists).
+Each plan has everything in the one before it. For the lines on each plan card in **Settings**, see [Plans & billing settings](/settings/plans-and-billing/#what-each-card-lists).
 
-| | Growth | Pro | Enterprise |
-| --- | --- | --- | --- |
-| Ask Otto, meeting notes and drafts | Yes | Yes | Yes |
-| Finding leads | Yes | Yes | Yes |
-| Prospecting agents | — | Yes | Yes |
-| Website visitors identified | — | Yes | Yes |
-| Pipeline board and forecast | — | Yes | Yes |
-| Fields filled by rules | — | Yes | Yes |
-| Prep briefs and field packs | — | Yes | Yes |
-| Free teammate seats | — | Yes | Yes |
-| Think harder | — | — | Yes |
-| Deal reviews and call coaching | — | — | Yes |
-| Admin controls | — | — | Yes |
-
-Free holds up to 2 people and 10,000 records, and has none of the lines above.
+| | Email | Multichannel | Pro | Enterprise |
+| --- | --- | --- | --- | --- |
+| Finding leads and prospecting agents | Yes | Yes | Yes | Yes |
+| Otto writing campaigns | Yes | Yes | Yes | Yes |
+| Pipeline board | Yes | Yes | Yes | Yes |
+| Email opens, clicks and versions | — | Yes | Yes | Yes |
+| Asking Otto about customers and deals | — | — | Yes | Yes |
+| Meeting notes, prep briefs and follow-up drafts | — | — | Yes | Yes |
+| Website visitors | — | — | Yes | Yes |
+| Outreach reports and forecast | — | — | Yes | Yes |
+| Fields filled by rules | — | — | Yes | Yes |
+| Think harder and deal reviews | — | — | Yes | Yes |
+| Admin controls | — | — | — | Yes |
 
 ### What each plan locks
 
-Omniscient locks each of these lines on lower plans, in the app and on the server. Picking a locked control shows a lock and opens **Plans & billing**, or shows a line like "Prep briefs come with Pro".
+Omniscient locks each of these lines on lower plans, in the app and on the server. Picking a locked control opens **Plans & billing**, or shows the line in this table.
 
-| Feature | Lowest plan | What happens on a lower plan |
+| Feature | Lowest plan | What you see on a lower plan |
 | --- | --- | --- |
-| Ask Otto | Growth | Ask answers "Ask Otto comes with Growth" |
-| Meeting notes | Growth | **Add notes** shows a lock and opens **Plans & billing**. No notes are written from Meet, Teams or Zoom transcripts, uploads, recordings or notetaker emails. |
-| Follow-up drafts | Growth | Agents and the app write no drafts: "Follow-up drafts come with Growth" |
-| Finding leads | Growth | Otto can't search for leads: "Finding leads comes with Growth" |
-| Prospecting agents | Pro | "Prospecting agents come with Pro" |
+| Finding leads | Email | "Finding leads comes with the Email plan" |
+| Otto and campaigns | Email | "Otto comes with the Email plan" |
+| Prospecting agents | Email | "Prospecting agents come with the Email plan" |
+| Email opens and clicks | Multichannel | "Opens and clicks come with Multichannel" |
+| Email versions | Multichannel | "Email versions come with Multichannel" |
+| Questions about customers and deals | Pro | "Answers about your customers and deals come with Pro" |
+| Meeting notes | Pro | "Meeting notes come with Pro". No notes are written from transcripts, uploads, recordings or notetaker emails. |
+| Follow-up drafts | Pro | "Follow-up drafts come with Pro" |
+| Prep briefs | Pro | "Prep briefs come with Pro" |
+| Outreach reports | Pro | "Outreach reports come with Pro" |
 | Website visitors | Pro | "Website visitors come with Pro" |
-| Pipeline board | Pro | Picking **Kanban** on Companies, People, Opportunities or a custom object opens **Plans & billing**. A saved board view shows as a table. |
-| Forecast | Pro | The **Review the pipeline** skill shows a **Pro** tag and isn't in the **/** menu. Otto doesn't pick it. |
-| Fields filled by rules | Pro | A field's **Otto fills it** box shows "Fields filled by rules come with Pro" and **Upgrade**. Otto fills nothing from emails or calls. |
-| Prep briefs | Pro | No new prep briefs. The **Prep brief** tab shows the lock. The **Prep for a meeting** skill shows a **Pro** tag. |
-| Free seats | Pro | The seat menu doesn't show, and everyone has a Seller seat |
-| Agents | Growth (2), Pro (5), Enterprise (15) | Adding one more answers with your plan's number, like "Your plan includes 5 agents" |
-| Think harder | Enterprise | "Think harder comes with Enterprise" |
-| MEDDIC and deal reviews | Enterprise | The **Qualify a deal** skill shows an **Enterprise** tag and isn't in the **/** menu |
-| Admin controls | Enterprise | **Sign-in** shows "Admin controls come with Enterprise" with **Upgrade**. Two-step for everyone, ways in, session length, domains, single sign-on, SCIM keys and the audit log are locked. Invite links still work. |
+| Forecast | Pro | "The forecast comes with Pro" |
+| Fields filled by rules | Pro | "Fields filled by rules come with Pro". Otto fills nothing from emails or calls. |
+| Think harder | Pro | "Think harder comes with Pro" |
+| MEDDIC and deal reviews | Pro | "MEDDIC and deal reviews come with Pro" |
+| Admin controls | Enterprise | "Admin controls come with Enterprise". Two-step for everyone, ways in, session length, domains, single sign-on, SCIM keys and the audit log are locked. |
 
-The 14-day trial is Pro, so Enterprise features are locked during the trial too.
+If you're on the earlier **Growth** plan, you still have meeting notes, follow-up drafts, prep briefs and outreach reports.
 
 <Aside type="note">
 A lower plan never deletes anything. Notes, briefs, field rules, saved views, domains, single sign-on and SCIM keys stay as they were. They work again after an upgrade.
@@ -89,12 +94,9 @@ Sign-in rules you set on Enterprise keep working after you move to a lower plan,
 
 ## Seats
 
-| Seat | Billed | Who it's for |
-| --- | --- | --- |
-| **Seller** | Yes, at the plan's price | People who work deals |
-| **Free** | Never | Teammates who only view records or log their own email and meetings. Pro and Enterprise only. |
+Every new teammate gets a paid seat at the plan's price. If someone still has a **Free seat** from an earlier plan, they keep it and it never counts toward your bill.
 
-Only Seller seats count toward your bill. Owners and admins set seats in **Settings**, then **Members**.
+Owners and admins can move that person to a **Paid seat** in **Settings**, then **Members**.
 
 ## When the trial ends
 
@@ -102,21 +104,19 @@ Only Seller seats count toward your bill. Owners and admins set seats in **Setti
 | --- | --- |
 | Trial running | Pro, with a **Trial** tag and the days left |
 | Paid, active, or payment past due | The plan you pay for |
-| Trial over, no plan | Free. Your data stays. |
+| Trial over, or plan canceled | **No plan**. Your data stays, and finding leads, Otto and sending wait. |
 
 ## Credits
 
-Besides the monthly allowances above, finding leads and filling in contact details also use daily credits. These keep any one person from using the whole month's allowance in a day. Each person has their own, and it resets each day.
+Besides your plan's contacts, each person has a daily allowance of credits for searches and lookups. It keeps one person from using the whole team's contacts in a day, and it resets each day.
 
 | What | Credits |
 | --- | --- |
-| Daily allowance per person | 1,000 (the server's default) |
+| Daily allowance per person | 1,000, or 5,000 while your workspace has contacts of its own left |
 | Each lead row Otto asks for | 1 |
-| Each email or phone lookup, in the app, Otto or the Chrome extension | 10 |
-| A person who already has an email | 0 |
-| Lead plans Otto can make per person per day | 60 |
+| Each email or phone lookup | 10 |
 
-A lookup that fails gives its credits back. When the day's credits run out, you see "Today's enrichment allowance is unavailable or exhausted." Credits aren't tied to a plan: check with us before you plan around a higher allowance.
+Credits don't cost anything, and they aren't something you buy. When a day's credits run out, you see "Today's enrichment allowance is unavailable or exhausted."
 
 ## Workspace limits
 
@@ -151,10 +151,15 @@ A lookup that fails gives its credits back. When the day's credits run out, you 
 
 ## Daily limits per person
 
-These reset each day. They are the server's defaults.
+These reset each day. They're the usual numbers, and we can change them when it helps keep things running well.
 
 | What | Per person per day |
 | --- | --- |
+| Questions to Otto on Email and Multichannel | 10 |
+| Questions to Otto on Pro, Enterprise and the trial | 50 |
+| **Think harder** answers | 1 |
+| Lead plans Otto can make | 60 |
+| Web searches Otto makes | 30 |
 | Emails sent from Omniscient | 200 |
 | Reply drafts Otto writes | 40 |
 | Workflow emails Otto writes | 60 |

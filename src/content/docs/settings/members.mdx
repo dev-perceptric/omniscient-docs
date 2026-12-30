@@ -1,6 +1,6 @@
 ---
 title: "Members settings"
-description: "Settings, Members: invite people by email, pick their role and seat, let your team domain join, resend or withdraw invites, make someone else the owner, sign people out and remove them."
+description: "Settings, Members: invite people, pick their roles, make your own roles and teams, hand over what someone owns when they leave, and change the owner."
 sidebar:
   label: "Members"
 ---
@@ -11,15 +11,9 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 **Address:** `/settings/members` **Who:** everyone sees it. Owners and admins invite, change and remove people.
 
-<div class="shot shot-640">
-
-![Settings, Members, with the invite box and the team list](../../../assets/shots/get-started/members.webp)
-
-</div>
+The page has the team list at the top, then **Roles**, then **Teams**.
 
 ## Team
-
-"Everyone on the team shares the CRM."
 
 ### Invite someone
 
@@ -27,11 +21,11 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. Type their email in the box, like `teammate@company.com`.
 1. Pick **Member** or **Admin** in the **Role** menu. **Member** is the default.
-1. Click invite. They get an email, and their row shows **Invite sent**.
+1. Click **Invite**. They get an email, and their row shows **Invite sent**.
 
 </Steps>
 
-When they sign in with that email, they join. No link is needed.
+When they sign in with that email, they join. No link is needed. To give someone one of your own roles, invite them first, then pick the role on their row once they've joined.
 
 ### Let your domain join
 
@@ -41,22 +35,78 @@ For links anyone can use, see invite links in [Sign-in](/settings/sign-in/#invit
 
 ## Each row
 
-A row shows the person's email, their role tag (**Owner**, **Admin** or **Member**) and, on Pro and Enterprise, their seat.
+A row shows the person's email, when they joined, how many people and companies they own under **Leads owned**, and their role.
 
 | Control | Who sees it | What it does |
 | --- | --- | --- |
-| **Role** menu | Owners and admins, on anyone but the owner and themselves | Switch between **Member** and **Admin** |
-| Seat menu | Owners and admins, on Pro and Enterprise | **Seller seat** or **Free seat**. Only Seller seats are billed. |
+| **Role** menu | Owners and admins, on anyone but the owner and themselves | Switch between **Member**, **Admin** and any role your team made |
+| Seat menu | Owners and admins, on someone with a **Free seat** | Move them to a **Paid seat** |
 | **Make owner** | The owner, on anyone else on the team | Asks "Make *email* the owner?" and hands the workspace to them. You become an admin. |
 | **Send again** | Owners and admins, on open invites | Sends the invite email again: "Invite sent again to *email*" |
 | **Withdraw invite** | Owners and admins, on open invites | Asks "Withdraw the invite for *email*?" and cancels it |
 | **Sign out everywhere** | Owners and admins | Asks "Sign *email* out everywhere?" and ends all their sessions. Use it when a laptop is lost. |
-| **Remove from workspace** | Owners and admins, on anyone but the owner | Asks "Remove *email*?" Their inboxes are disconnected and the emails they brought in are deleted. Records, notes and deals stay. |
-| **Leave workspace** | Anyone but the owner, on their own row | Asks "Leave *workspace*?" Your inboxes in this workspace are disconnected. |
+| **Remove from workspace** | Owners and admins, on anyone but the owner | Asks who takes over the people, companies and workflows they own, then removes them. See [Remove someone](#remove-someone). |
+| **Leave workspace** | Anyone but the owner, on their own row | Asks "Leave *workspace*?" Your inboxes and LinkedIn in this workspace get disconnected. |
 
 <Aside type="note">
 The owner can't be removed and can't leave. To step away, make someone else the owner first. See [Roles and permissions](/workspace/roles-and-permissions/).
 </Aside>
+
+## Remove someone
+
+Nothing a teammate owned gets lost when they leave, because you pick who takes it over first.
+
+<Steps>
+
+1. Click **Remove from workspace** on their row.
+1. If they own people, companies or workflows, you see how many. Pick a teammate under **Move *name*'s leads to**. If you leave the menu alone, it's you.
+1. Click **Remove**.
+
+</Steps>
+
+Their people, companies and workflows move to that teammate. Anyone who was partway through one of their workflows carries on, and the next emails go out from the new owner.
+
+Their mailboxes and LinkedIn get disconnected, and the emails they brought in are deleted. Records, notes and deals stay with the team. If they own nothing, Omniscient just asks "Remove *email*?"
+
+## Roles
+
+"Access for each role"
+
+**Owner**, **Admin** and **Member** are built in, and you can't change them. Owners and admins can add roles of their own, like a role for contractors that can't export lists.
+
+<Steps>
+
+1. Click **New role**.
+1. Type a **Name**.
+1. Pick a **Level**, **Member** or **Admin**. The level decides which permissions you can tick.
+1. Tick the **Permissions** and click **Save**.
+1. Pick the new role in the menu on a person's row.
+
+</Steps>
+
+| Permission | Level it needs |
+| --- | --- |
+| **View records** | Either. It's always on. |
+| **Add and edit records** | Either |
+| **Delete records** | Either |
+| **Export lists** | Either |
+| **Add anyone's leads to workflows** | Either. Without it, your [outreach rules](/settings/outreach-rules/) can keep people to their own leads. |
+| **Members, roles and teams** | Admin |
+| **Plans and billing** | Admin |
+| **Mailboxes** | Admin |
+| **Integrations and API keys** | Admin |
+| **Data model** | Admin |
+| **Security and sign-in** | Admin |
+
+Each role shows how many people have it. When you delete a role, its people move back to **Member**. To hide a single field from a role, use [field permissions](/workspace/roles-and-permissions/#field-permissions).
+
+## Teams
+
+"Groups that share inboxes and calendars"
+
+Click **New team**, type a **Name** and tick the **People** in it. If your workspace has shared inboxes or calendars on its own mail, tick the ones this team can use. Click **Save**.
+
+Teams come in handy in other places too. You can set [targets](/settings/targets/) for a team, or let only one team sign in to an app in [workspace security](/settings/workspace-security/). A team that Okta or Entra manages shows a **SCIM** tag.
 
 ## Make someone else the owner
 
@@ -72,11 +122,13 @@ A workspace has one owner. Only the owner can hand it to someone else, and only 
 
 You see "*email* is now the owner". They get the **Owner** tag, and you become an admin. Only the new owner can give it back.
 
-The change shows in both people's sign-in history in **Settings**, then **Security**, and in the workspace's audit log in **Sign-in**. If you use two-step sign-in, finish your second step first. If it fails, you see one short line with **Retry**.
+The change shows in both people's sign-in history in **Settings**, then **Security**, and in the workspace's [activity log](/settings/workspace-security/#activity). If you use two-step sign-in, finish your second step first. If it fails, you see one short line with **Retry**.
 
 ## Seats and billing
 
-Changing a seat changes your bill. Adding a Seller seat adds one seat's price for the rest of the billing period. Making someone a Free seat takes it off. Free seats need Pro or Enterprise, and a workspace needs at least one Seller seat.
+Each person who joins gets a paid seat, so adding or removing someone changes your bill. If a teammate still has an older **Free seat**, you see a tag on their row. Pick **Paid seat** in the menu there to give them the full plan. See [Plans and billing](/workspace/plans-and-billing/).
+
+Without a plan, a workspace has room for 2 people.
 
 ## Related
 

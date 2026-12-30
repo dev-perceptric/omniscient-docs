@@ -1,17 +1,19 @@
 ---
 title: "Mail & calendar settings"
-description: "Settings, Mail & calendar: connect Gmail, Outlook or any IMAP mailbox, see each mailbox's sync status, allow sending, pick what teammates see, and set what gets synced."
+description: "Settings, Mail & calendar: connect mailboxes and calendars, see sync status, pick what teammates see, set who gets added, and clean up old records."
 sidebar:
   label: "Mail & calendar"
 ---
 
-import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-**Settings**, then **Mail & calendar** connects "Your emails and meetings from Google, Microsoft 365 or any other mailbox." Each person connects and controls their own mailboxes.
+**Settings**, then **Mail & calendar** holds "Your emails and meetings, and what syncs." Each person connects and controls their own mailboxes.
 
 **Address:** `/settings/mail` **Who:** everyone, for their own mailboxes. Owners and admins can also disconnect a teammate's mailbox.
 
-![Settings, Mail and calendar, where each mailbox shows its status, such as Synced or Syncing](../../../assets/shots/get-started/mail-and-calendar.webp)
+## Meetings
+
+The rows at the top connect your calendars and Zoom. **On** means it's working. Click **Connect calendar** if you skipped the calendar when you connected Gmail, or **Connect again** if access ended.
 
 ## Your mailboxes
 
@@ -32,7 +34,7 @@ Each mailbox row shows its address, its provider (**Google**, **Microsoft 365** 
 | **Sync now** | Starts a sync of your mailboxes right away |
 | **Allow sending** | Shows when a mailbox can't send yet. Approve the send permission to send from Omniscient and from workflows. |
 | **Reconnect** | Sign in to the mailbox again |
-| **Disconnect** | Asks "Disconnect *address*?" Omniscient stops syncing and removes the emails and meetings it brought in. Records stay. |
+| **Disconnect** | Asks "Disconnect *address*?" Omniscient stops syncing and removes the emails it brought in. Companies, people and opportunities stay. If you shared everything from the mailbox, meetings with notes stay too. |
 | Sharing menu | What teammates see from this mailbox. See below. |
 
 ### Sharing
@@ -57,26 +59,50 @@ Below your own, a list of every teammate's mailbox with its sharing tag (like **
 
 | Setting | Choices | Default |
 | --- | --- | --- |
-| **Contacts and accounts**: "Who gets added from your emails and meetings" | **When you reach out**, **Anyone who emails you** | **Anyone who emails you** |
-| Add people with personal addresses (gmail.com, outlook.com) | On or off | On |
+| **Contacts and accounts**: "New contacts from your emails and meetings" | **People you email or meet, and new leads**, **People you email or meet** | **People you email or meet, and new leads** |
+| Add people with personal addresses (gmail.com, outlook.com) | On or off | Off |
 | Add shared inboxes (info@, sales@, support@) | On or off | Off |
 | **Calendar** | **External meetings only**, **All meetings** | **External meetings only** |
-| **How far back** | **1 week**, **1 month**, **3 months**, **6 months**, **1 year** | **3 months** |
+| **History range** | **1 week**, **1 month**, **3 months**, **6 months**, **1 year** | **3 months** |
 | **Do not track** | Emails or domains you don't want to sync, like `lawyer@firm.com` or `family.com` | Empty |
 
-**When you reach out** adds people only after you email them first. **How far back** sets the first sync. Later syncs read only what's new.
+**People you email or meet, and new leads** also adds a lead or customer who writes to you first. With **People you email or meet**, someone new is added only once you've written back or met. **History range** sets the first sync. Later syncs read only what's new.
 
-![Sync settings with Contacts and accounts, Calendar, How far back and Do not track](../../../assets/shots/get-started/sync-settings.webp)
+If you add someone to **Do not track** after their email has synced, Omniscient offers to delete the older emails too. That can't be undone, but your mailbox itself never changes.
 
 <Aside type="tip">
 Put your lawyer, accountant, family and other private contacts in **Do not track** before your first sync.
 </Aside>
 
+## Clean up
+
+These show under **Sync settings** only when there's something to tidy. Click **Review**, tick what should go, then move it to Trash. You can undo it right after, and Trash keeps it for 30 days.
+
+| Clean-up | What it finds |
+| --- | --- |
+| **Clean up people** | People added from incoming email that your team hasn't written to. Pitches, automatic senders, shared inboxes and personal addresses start ticked. |
+| **Clean up opportunities** | Opportunities an older sync opened, with nothing added since. None start ticked, so you choose each one. |
+| **Clean up companies** | Companies added from incoming email, with no people or opportunities |
+
+## Let Otto read mail and calendar
+
+Owners and admins can turn on **Otto reads mail and calendar**. Otto can then look in your own Gmail and Google Calendar when you ask a question that needs it. He only reads them for the person asking, so nobody can see a teammate's inbox this way. It's off until you turn it on.
+
+## Log by email
+
+**Log by email** gives your workspace an address that saves any email you send it. Forward a message to it, or add it as BCC, and the email lands on the people and companies in it. That helps when you write from an inbox that isn't connected.
+
+An owner or admin, or a role that manages integrations, clicks **Turn on**. After that, **Copy** the address and share it with your team. **Delete address** stops it.
+
 ## What syncs and how often
 
-- Mailboxes are checked about every 5 minutes.
+- Mailboxes are checked about every 5 minutes. A mailbox with no new email for a few days is checked less often, up to every 30 minutes, until mail comes in again.
 - Meetings are read up to 60 days ahead. All-day events are skipped.
 - Gmail's chats, drafts and Promotions, Social, Updates and Forums tabs are skipped. Notetaker summaries are still read.
+
+## When a plan or trial ends
+
+Without a plan, syncing pauses. Gmail stays connected for 14 days, so if you pick a plan in that time, your mail carries on. After that, the mailbox says **Connect again**. Click **Reconnect** once you have a plan, and your history is still there.
 
 ## Related
 

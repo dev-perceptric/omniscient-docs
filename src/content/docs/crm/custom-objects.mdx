@@ -1,6 +1,6 @@
 ---
 title: "Custom objects"
-description: "Work with your own objects in Omniscient, like Projects, Partners or Properties: their list, their record pages, fields, relationships, and reaching them from Otto and the API."
+description: "Track your own things in Omniscient, like projects, partners or properties, with their own lists, boards, record pages, fields and links."
 sidebar:
   label: "Custom objects"
 ---
@@ -22,13 +22,15 @@ Companies, People and Opportunities fit most teams. When you track something els
 
 </Steps>
 
+To skip some of the work, start from a board under **Templates** on the same page, or install an add-on from the [Store](/settings/store/).
+
 The object shows in the sidebar under **CRM**. A workspace can have up to 50 objects. See [Data model](/crm/data-model/) for fields and relationships.
 
 ![Data model, with standard and custom objects](../../../assets/shots/crm/data-model.webp)
 
 ## The list
 
-Each object's list works like Companies: search, **Filter**, **Sort**, **Display** with Table, Kanban, Calendar and List, saved views, editing in the table, bulk edit and **Import / Export**. Every object starts with the **Owner**, **Updated** and **Created** columns. Click **Fields** to show or hide more.
+Each object's list works like Companies: search, **Filter**, **Sort**, **Display** with every layout, saved views, editing in the table, bulk edit and **Import / Export**. Every object starts with the **Owner**, **Updated** and **Created** columns. Click **Fields** to show or hide more.
 
 Click **New** to add a record. The form shows every field the object has.
 
@@ -36,10 +38,12 @@ Click **New** to add a record. The form shows every field the object has.
 
 | Part | What it has |
 | --- | --- |
-| Header | The record's name and its menu, with delete |
+| Header | The record's name, with buttons to share a link, make a document and delete |
 | **Timeline** tab | Every change to the record, with who made it and when. A new record shows **No history yet**. |
 | **Notes** tab | Notes on this record |
 | Right rail | **Record** details: **Name**, **Owner**, **Created**, and every field. **Customize fields** picks which show. |
+
+If the object has stages, the record also has a **Pipeline** and a **Stage**. Set them up on the object's **Pipelines** tab in [Data model](/crm/data-model/#pipelines-on-your-own-objects).
 
 Deleting a record asks first, and the record goes to [Trash](/settings/trash/) for 30 days.
 
@@ -50,7 +54,7 @@ Add a relationship field in **Data model** to link records, like a Project to it
 ## Otto and the API
 
 - Otto reads your objects. Ask "Which projects at Lumen Health go live this quarter?"
-- Workflows can start when a record of your object is made or changes.
+- Workflows can start when a record of your object is made, changes or moves to a stage.
 - The API reads and writes them under `/objects/:key/records`. See [Custom objects](/api-reference/custom-objects/) in the API reference.
 - Webhooks send `record.created` and `record.updated`.
 

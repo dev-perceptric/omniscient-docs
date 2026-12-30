@@ -1,15 +1,15 @@
 ---
 title: "Sign-in rules, single sign-on and SCIM"
-description: "Owners and admins can require two-step verification, choose how people sign in, set session length, connect SAML single sign-on, provision members with SCIM and download the audit log."
+description: "Require two-step verification, choose how people sign in, limit networks and countries, connect single sign-on, and add or remove people with SCIM."
 sidebar:
   label: "Sign-in rules and SSO"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Workspace-wide sign-in rules live in **Settings**, then **Sign-in**. Only owners and admins see this page. The rules apply to everyone in the workspace.
+Workspace-wide sign-in rules live in **Settings**, then **Sign-in**. Owners and admins see this page, unless their role leaves out **Security and sign-in**. The rules apply to everyone in the workspace.
 
-These admin controls come with Enterprise. On Growth and Pro, including the Pro trial, you can't add rules, domains or SCIM keys, and the audit log is hidden. SCIM stops syncing until you upgrade. Rules you already set keep working, and you can turn them off. See [Plan limits](/workspace/plan-limits/#what-each-plan-locks).
+These admin controls come with Enterprise. On the other plans, including the Pro trial, you can't add rules, domains or SCIM keys. SCIM stops syncing until you upgrade. Rules you already set keep working, and you can turn them off. See [Plan limits](/workspace/plan-limits/#what-each-plan-locks).
 
 ## Require two-step verification
 
@@ -24,6 +24,14 @@ Under **Ways to sign in**, pick what your workspace accepts: Google, Microsoft, 
 ## Set session length
 
 Under **Session length**, choose how long people stay signed in before they sign in again: **No limit**, **8 hours**, **1 day**, **7 days** or **30 days**.
+
+## Limit networks and countries
+
+Under **Networks**, click **Add range** and type an address or range, so people can only open the workspace from places you know, like your office or VPN. Your own address is filled in to start. Tick **Sign-in**, **Mail apps** or both.
+
+Under **Access rules**, click **Add rule** to block sign-in, or ask for two-step, by country or by device. You could ask for two-step on phones, for example.
+
+Omniscient won't save a change that would lock you out. If the owner gets stuck outside the allowed networks, one of their two-step backup codes still lets them in. See [Sign-in settings](/settings/sign-in/#networks).
 
 ## Connect single sign-on
 
@@ -53,7 +61,7 @@ DNS changes can take a while to show up. If **Verify** doesn't work right away, 
 
 </Steps>
 
-To make everyone at that domain use SSO, turn on **Only single sign-on** for the domain. To stop using SSO, click **Turn off SSO**.
+To make everyone at that domain use SSO, turn on **Only SSO for *domain***. To stop using SSO, click **Turn off SSO**.
 
 <Aside type="tip">
 A verified domain also makes joining by domain safer. Once you verify a domain, people who sign up with that domain are offered only your workspace.
@@ -71,21 +79,20 @@ With SCIM, Okta and Entra add and remove members for you.
 
 </Steps>
 
-Click **Revoke** next to a key to stop it.
+Groups in Okta or Entra come over as teams. Click **Revoke** next to a key to stop it.
 
 ## Invite links
 
-Make a link anyone can use to join, with a role and an end date. See [Invite your team](/get-started/invite-your-team/#share-an-invite-link).
+Make a link anyone can use to join, with a role and an end date. This works on every plan. See [Invite your team](/get-started/invite-your-team/#share-an-invite-link).
 
 ## Audit log
 
-The **Audit log** shows members' sign-ins and security changes. Click **Download CSV** for the full log with the time, person, event, method, device and country.
-
-![The audit log of members' sign-ins and security changes, with a download button](../../../assets/shots/workspace/audit-log.webp)
+The log is now called **Activity**, and it's in **Settings**, then **Security** under **Workspace**. It keeps every sign-in and change for a year. You can search it, filter it and download it as a CSV. See [Workspace security](/settings/workspace-security/#activity).
 
 ## Next steps
 
 <CardGrid>
+  <LinkCard title="Workspace security" href="/settings/workspace-security/" description="The activity log and apps that sign in with Omniscient." />
   <LinkCard title="Members and roles" href="/workspace/members-and-roles/" description="Who can do what in the workspace." />
   <LinkCard title="Account and security" href="/workspace/account-and-security/" description="Your own password, two-step and passkeys." />
 </CardGrid>

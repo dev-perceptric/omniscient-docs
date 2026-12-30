@@ -1,13 +1,13 @@
 ---
 title: "MCP server: use Omniscient in Claude, ChatGPT and Cursor"
-description: "Connect Claude, ChatGPT, Cursor or any MCP client to Omniscient so you can work with your CRM, email, calendar and Books from your AI app."
+description: "Connect Claude, ChatGPT, Cursor or any MCP client to Omniscient so you can work with your CRM, email, calendar and workspace settings from your AI app."
 sidebar:
   label: "MCP server"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-The Omniscient MCP server lets your AI app work with your CRM, and, when you allow it, with your email, calendar, Books and workspace settings. MCP (Model Context Protocol) is the open standard AI apps use to talk to other tools. Ask Claude to "add a note to the Northwind opportunity" or ChatGPT to "find a time next week when Sam and I are both free", and it reads or writes Omniscient for you.
+The Omniscient MCP server lets your AI app work with your CRM, and, when you allow it, with your email, calendar and workspace settings. MCP (Model Context Protocol) is the open standard AI apps use to talk to other tools. Ask Claude to "add a note to the Northwind opportunity" or ChatGPT to "find a time next week when Sam and I are both free", and it reads or writes Omniscient for you.
 
 Server address: `https://app.tryomniscient.com/api/mcp`
 
@@ -26,7 +26,7 @@ You can also find and copy it in **Settings**, then **Integrations**, then **Dev
 
 ![The MCP server address in Settings, Integrations, Developers, with a copy button](../../../assets/shots/developers/mcp-server.webp)
 
-You don't need to copy a key. The connection shows as a key named after the app, like "Claude (MCP)", under **API keys** in **Developers**. Click **Revoke** there to disconnect the app.
+You don't need to copy a key. The connection shows as a key named after the app, like "Claude (MCP)", under **API keys** in **Developers**. Click **Revoke** there to disconnect the app. A connection nobody uses for 30 days ends on its own, and you can connect again whenever you need it.
 
 <Aside type="note">
 Apps that can't sign in this way can use a plain [API key](/developers/api/#make-an-api-key) as a Bearer token instead.
@@ -41,7 +41,6 @@ The approve page has a switch for each kind of access, so you can give an app on
 | Add and update records and notes | On | Adding and changing companies, people, opportunities, notes and tasks |
 | Read emails you can see | Off | Reading emails from your inbox and teammates' inboxes shared with you |
 | Send email from your inbox | Off | Writing a draft and sending it from your own mailbox. Turning it on also turns on reading email. |
-| Make and send Books documents | Off | Quotes, invoices, bills, expenses and payments in Books |
 | See and change calendars and bookings | Off | Events, free times, rooms and booking links |
 | Manage workspace settings | Off | Members, fields, pipelines, add-ons, forms and workflows, within the role of the person who approved |
 
@@ -49,7 +48,7 @@ A tool the app wasn't allowed doesn't show up for it at all. The app always acts
 
 ## What your AI app can do
 
-There are close to 100 tools. Here they are by area, and the [MCP tools reference](/api-reference/mcp-tools/) has the full list with inputs.
+There are more than 80 tools. Here they are by area, and the [MCP tools reference](/api-reference/mcp-tools/) has the full list with inputs.
 
 | Area | What the app can do |
 | --- | --- |
@@ -63,8 +62,7 @@ There are close to 100 tools. Here they are by area, and the [MCP tools referenc
 | Shared links and documents | Make or revoke a read-only link to a record, and fill a document template into a PDF |
 | Email | List emails, read a thread, save a draft and send it. Read Business Mail addresses and rules. |
 | Calendar and bookings | List calendars and events, find free times, make, change or delete events, book rooms, and manage booking links |
-| Books | Read and save customers, items, quotes, invoices, bills and expenses, send documents, record payments and make payment links |
-| Workspace settings | Invite members and set roles and teams, add fields and choices, install add-ons from the Store, manage forms and pause or resume workflows, and read the audit log |
+| Workspace settings | Invite members and set roles and teams, add fields and choices, install add-ons from the Store, manage forms and pause or resume workflows, and read the [activity log](/settings/workspace-security/#activity) |
 
 ## Rules the server follows
 
@@ -72,9 +70,9 @@ There are close to 100 tools. Here they are by area, and the [MCP tools referenc
 - Changes are checked against the record's fields and the pipeline's stages before they're written, and formula, rollup and list fields can't be changed.
 - Changes show in each field's history, and workflows see them like any other change.
 - Email always takes two steps: the app saves a draft and shows it to you, and only then sends it. Each connection sends at most 20 emails an hour, within your mailbox's daily limit, and never to people who unsubscribed.
-- Deleting, removing someone or removing an add-on asks you to confirm first.
+- The server tells the app to say exactly what will change, and wait for your yes, before it changes, sends or deletes anything. Removing a teammate, a form or an add-on takes a second confirmed call.
 - The same limit as the API applies: 600 calls a minute.
-- Owners and admins can see every change an app made in the audit log.
+- Owners and admins can see every change an app made in the activity log, in **Settings**, then **Security** under **Workspace**.
 - The server never touches LinkedIn or contracts.
 
 ## Next steps

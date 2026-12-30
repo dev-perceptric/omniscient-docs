@@ -30,10 +30,32 @@ Settings for the whole team.
 | --- | --- | --- | --- |
 | [General](/settings/general/) | `/settings` | The workspace name, team domain, industry and the danger zone | Everyone. Owners and admins change it. |
 | [Members](/settings/members/) | `/settings/members` | Invite people, set roles and seats, and remove people | Everyone. Owners and admins change it. |
+| [Targets](/settings/targets/) | `/settings/targets` | What each rep and team aims to close | Everyone sees them. People who manage members set them. |
+| [Ideal customer](/settings/ideal-customer/) | `/settings/ideal` | Who you sell to, and how people are scored | Everyone |
+| [Products](/settings/products/) | `/settings/products` | What your team sells, for opportunities | Everyone |
 | [Sign-in](/settings/sign-in/) | `/settings/signin` | Two-step for everyone, ways to sign in, sessions, domains, SSO, SCIM, invite links and the audit log | Owners and admins |
+| [Security](/settings/workspace-security/) | `/settings/workspace-security` | Activity, access and apps that sign in with Omniscient | Owners and admins |
 | [Brand](/settings/brand/) | `/settings/brand` | Your logo, colors, fonts and voice on the pages people sign | Owners and admins |
-| [Templates](/settings/templates/) | `/settings/templates` | Messages your team writes for LinkedIn and email | Everyone |
-| [Plans & billing](/settings/plans-and-billing/) | `/settings/billing` | Your plan, seats and billing | Everyone. Owners and admins change it. |
+| [Templates](/settings/templates/) | `/settings/templates` | Messages and documents your team writes | Everyone |
+| [Shared links](/settings/shared-links/) | `/settings/shared` | Records shared outside the workspace | Everyone |
+| [Plans & billing](/settings/plans-and-billing/) | `/settings/billing` | Your plan, seats, contacts and add-ons | Everyone. Owners and admins change it. |
+
+## Sending
+
+Your own mail, and everything your workflows send from.
+
+| Page | Address | What it's for | Who sees it |
+| --- | --- | --- | --- |
+| [Mail & calendar](/settings/mail-and-calendar/) | `/settings/mail` | Connect mailboxes, sync settings and sharing | Everyone |
+| [Mailboxes](/settings/mailboxes/) | `/settings/mailboxes` | The mailboxes your workflows send from | Everyone |
+| [Team mailboxes](/settings/mailboxes/) | `/settings/team-mailboxes` | Every mailbox your team sends from | Owners and admins |
+| [Domains](/settings/mailboxes/) | `/settings/domains` | The email settings for each domain you send from | Owners and admins |
+| [Limits and hours](/settings/mailboxes/) | `/settings/sending-limits` | When emails go out, and your spam rate | Owners and admins |
+| [Business Mail](/email-and-calendar/omnimail/) | `/settings/business-mail` | Mail for your team on your own domain | Owners and admins, with the add-on |
+| [LinkedIn](/settings/linkedin/) | `/settings/linkedin` | Your LinkedIn account, how LinkedIn steps wait and how many go out | Everyone |
+| [Texting](/settings/texting/) | `/settings/texting` | The numbers your text steps send from | Everyone |
+| [Outreach rules](/settings/outreach-rules/) | `/settings/outreach-rules` | Who members may add to workflows, and whom they send as | Everyone |
+| [Do not contact](/settings/outreach-rules/) | `/settings/do-not-contact` | People no workflow contacts | Everyone |
 
 ## Connections
 
@@ -41,10 +63,11 @@ How Omniscient reaches your tools.
 
 | Page | Address | What it's for | Who sees it |
 | --- | --- | --- | --- |
-| [Mail & calendar](/settings/mail-and-calendar/) | `/settings/mail` | Connect mailboxes, sync settings and sharing | Everyone |
+| [Booking links](/email-and-calendar/calendar-and-booking/) | `/settings/booking` | Pages where people book time with you | Everyone, with Business Mail |
 | [Call notes](/settings/call-notes/) | `/settings/calls` | Google Meet, Microsoft Teams and Zoom, and which calls get notes | Everyone |
 | [Chrome extension](/settings/chrome-extension/) | `/settings/extension` | Install and connect the extension, and where LinkedIn details go | Everyone. Owners and admins set the LinkedIn fields. |
 | [Integrations](/settings/integrations/) | `/settings/apps` | The app store, Claritia, Arrowsterr and Developers | Everyone. Team apps need an owner or admin. |
+| [Store](/settings/store/) | `/settings/store` | Boards, workflows and skills for your kind of business | Everyone. Owners and admins add them. |
 
 ## Data
 
@@ -54,11 +77,11 @@ Your records and how they're shaped.
 | --- | --- | --- | --- |
 | [Data model](/crm/data-model/) | `/workspace/objects` | Objects, fields and relationships | Everyone. Owners and admins change it. |
 | [Workflows](/otto/workflows/) | `/workflows` | Opens the Workflows page | Everyone. Owners and admins change them. |
-| [Capture](/settings/capture/) | `/settings/capture` | Website forms, lead webhooks and who owns new opportunities | Owners and admins |
+| [Capture](/settings/capture/) | `/settings/capture` | Forms, lead ads and webhooks that add leads, and who owns new opportunities | Owners and admins |
 | [Imports](/settings/imports/) | `/settings/imports` | Bring records from HubSpot, Salesforce, Attio or Pipedrive | Owners and admins |
 | [Trash](/settings/trash/) | `/settings/trash` | Deleted records for 30 days, to restore or delete forever | Everyone |
 
-Members don't see **Sign-in**, **Brand**, **Capture** or **Imports** in the list at all.
+Members don't see the pages marked for owners and admins in the list at all. With a custom role, a person sees the admin pages that role allows.
 
 <Aside type="tip">
 Press <kbd>⌘</kbd> <kbd>K</kbd> and type "Settings" to jump there from any page.

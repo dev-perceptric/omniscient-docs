@@ -1,0 +1,89 @@
+---
+title: "LinkedIn settings"
+description: "Connect your LinkedIn, choose whether workflow steps go out automatically or by hand, and set daily limits that help keep your account safe."
+sidebar:
+  label: "LinkedIn"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Workflows can include connection requests and LinkedIn messages next to your emails. This page is where you decide how your steps go out and how many leave each day.
+
+**Address:** `/settings/linkedin` **Who:** everyone for their own LinkedIn. Owners and admins set the limits and team options.
+
+## By hand or automatically
+
+| | Send by hand | Send automatically |
+| --- | --- | --- |
+| What happens | Each step waits on the **LinkedIn** tab of your [Inbox](/automations/inbox/) | Omniscient sends each step from your LinkedIn |
+| When | Whenever you get to it | Inside your sending hours, a few minutes apart |
+| Accepted requests and replies | You mark them, or connect LinkedIn to have them picked up | Picked up for you |
+| Need to connect LinkedIn | No | Yes |
+
+Either way, a reply stops that person's workflows. By hand is the default, and it works on every plan. A step in a workflow also shows which way it goes, under **Sends**.
+
+<Aside type="caution">
+LinkedIn restricts accounts that use automation. Sending by hand is the safer choice. If you go automatic, it helps to keep the limits low and build up slowly.
+</Aside>
+
+## Connect your LinkedIn
+
+<Steps>
+
+1. Under **Your LinkedIn**, pick **Send automatically** or **Send by hand**.
+1. Click **Connect LinkedIn** and sign in on the page that opens. Omniscient never gets your LinkedIn password.
+1. Check that your account shows **Connected**.
+
+</Steps>
+
+You'll then see how many requests and messages went out today and this week, and how many are waiting.
+
+Other people's messages stay private. Omniscient only keeps LinkedIn messages from people your workflows wrote to.
+
+### How many accounts you get
+
+Multichannel and Pro include one LinkedIn account for each seat, and the trial includes one. Each extra account is $25 a month, which is how teams on the Email plan add LinkedIn too. If you see **Add LinkedIn to your plan** or **Add accounts**, that button takes you to [Plans & billing](/settings/plans-and-billing/).
+
+One person can connect more than one account. A connection request goes from the account with the most room that day, and everything after it to the same person comes from that same account.
+
+### If something needs your attention
+
+| Status | What it means |
+| --- | --- |
+| Reconnect | LinkedIn signed you out or wants to check it's you. Sign in again to carry on. |
+| Restricted by LinkedIn | LinkedIn limited your account, so sending stopped. Sort it out with LinkedIn, then connect again. |
+| Requests paused until… | LinkedIn's limit on requests was reached. Requests start again after a week. |
+| Paused until… | LinkedIn asked to slow down. Sending starts again after a day. |
+
+While your account can't send, its steps go to your **Inbox** to do by hand, so your workflows don't get stuck. **Disconnect** does the same with any steps still waiting.
+
+## Limits
+
+Owners and admins set these for each account:
+
+| Limit | Suggested | The most you can set |
+| --- | --- | --- |
+| Requests a day | 15 | 25 |
+| Requests a week | 80 | 100 |
+| Messages a day | 40 | 80 |
+
+A number over the suggested one shows **Above suggested**. A newly connected account also starts slower: up to 5 requests a day in its first week and 10 in its second, with messages at 10, 20 and then 30 a day over the first three weeks.
+
+Two more settings decide how long a workflow waits:
+
+- **Wait for a request to be accepted** is 14 days to begin with, and can be 1 to 60.
+- **Steps not done in time** skips a step after 3 days, or keeps it until someone does it. Skipping stops an old message from going out long after it made sense.
+
+## For owners and admins
+
+**Connected accounts** lists every LinkedIn account on the team. Turn off **Automatic sending** to have everyone send by hand. **Team this week** shows each person's requests sent, accepted, messages sent, waiting and skipped.
+
+If you're new to this, try a week by hand first. You'll get a feel for which messages people answer before anything goes out on its own.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Inbox" href="/automations/inbox/" description="Do your LinkedIn steps and read replies." />
+  <LinkCard title="Workflows" href="/otto/workflows/#linkedin-steps-and-texts" description="Add LinkedIn steps to a workflow." />
+  <LinkCard title="Use the extension" href="/chrome-extension/use-the-extension/" description="See your steps right beside a LinkedIn profile." />
+</CardGrid>

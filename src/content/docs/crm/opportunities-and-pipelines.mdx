@@ -1,6 +1,6 @@
 ---
 title: "Opportunities and pipelines"
-description: "Track opportunities through your stages, set up pipelines, use the board, and decide who owns new opportunities from forms and webhooks."
+description: "Track opportunities through your stages, use the board, set stage rules, add products and currencies, and pick who owns new ones from forms."
 sidebar:
   label: "Opportunities and pipelines"
 ---
@@ -11,10 +11,13 @@ An opportunity is a deal you are working on with a company. Each one sits in a p
 
 ## Where opportunities come from
 
-- **From your inbox.** Once you have had a meeting with a company, or emails have gone both ways, Omniscient opens an opportunity for it. New activity is filed under that opportunity.
+- **From a company page.** When a company looks like a sale, its page offers to **Open an opportunity**. That happens once you've met or emails have gone both ways, and an email was labelled a lead or Otto found a budget, a timeline or a decision maker. Click **Open** to start one, or **Dismiss** if it isn't a sale.
 - **By hand.** On **Opportunities**, click **New**. You can also press <kbd>⌘</kbd> <kbd>K</kbd> and pick **New opportunity**.
 - **From an import.** See [Import your data](/get-started/import-your-data/).
+- **From a booking link.** When someone books a time with you, an opportunity opens. See [Calendar and booking links](/email-and-calendar/calendar-and-booking/#booking-links).
 - **From a form or webhook.** See [Capture leads](#capture-leads-from-forms-and-webhooks) below.
+
+Syncing email and calendar doesn't open opportunities on its own, so everyday email won't fill your board. Once a company has one open, new emails and meetings are filed under it.
 
 ## What an opportunity holds
 
@@ -23,7 +26,7 @@ An opportunity is a deal you are working on with a company. Each one sits in a p
 | Opportunity | Its name |
 | Company | The company it is with |
 | Stage | Where it is in the pipeline |
-| Amount | What it is worth |
+| Amount | What it is worth, in its own currency |
 | Win chance | The stage's chance of winning, as a percent |
 | Weighted | Amount times win chance |
 | Close date | When you expect it to close |
@@ -31,7 +34,15 @@ An opportunity is a deal you are working on with a company. Each one sits in a p
 | Next step | What happens next, in a few words |
 | Last touch and Next meeting | The latest email or meeting, and the next one on the calendar |
 
-Omniscient has no separate tasks. Keep what comes next in **Next step**.
+**Next step** is the one line your team reads on the board. For work with due dates and owners, add [tasks](/crm/tasks/) on the opportunity's **Tasks** tab.
+
+### Products
+
+On the **Products** tab, click **Add product** to list what you're selling, with a quantity, a price and a discount. While there are products, the **Amount** is their total. Set up what you sell in [Products settings](/settings/products/).
+
+### Currencies
+
+Each opportunity can have its own currency. Totals and reports use your workspace's currency, set in [General](/settings/general/), at the European Central Bank's daily rates. When a list has more than one currency, a second column shows each amount in the workspace's.
 
 ## Move an opportunity to another stage
 
@@ -43,7 +54,7 @@ When Otto reads a call or an email that points to a new stage, it suggests the c
 
 ## Use the board
 
-On **Opportunities**, click **Display** and set **Layout** to **Kanban**. Pick the field for the columns in **Lanes by**, which is usually Stage. The board is on Pro and Enterprise. See [Views](/crm/views/).
+**Opportunities** opens on the board, with a lane for each stage and its total at the top. Every plan has it. To use a different field for the lanes, click **Display** and change **Lanes by**. See [Views](/crm/views/).
 
 ![Opportunities as a board, with cards in Lead, Discovery, Demo and Proposal](../../../assets/shots/crm/opportunities-board.webp)
 
@@ -60,6 +71,7 @@ Most teams need one pipeline. Add more when you sell in different ways, like new
 1. On **Opportunities**, click **Import / Export** in the toolbar, then **Edit stages**.
 1. Rename the pipeline in **Pipeline name**.
 1. For each stage, set the **Stage name** and its **Win chance**.
+1. Under a stage, click **Required fields** to pick what has to be filled in before an opportunity can move there.
 1. Use **Move up** and **Move down** to change the order.
 1. Click **Delete stage** to remove one. Its opportunities move to the first stage, and Omniscient asks before it moves them.
 1. Save.
@@ -69,6 +81,8 @@ Most teams need one pipeline. Add more when you sell in different ways, like new
 ![The Stages panel with the pipeline name and each stage's win chance](../../../assets/shots/crm/edit-stages.webp)
 
 Each pipeline also has won and lost stages, which close an opportunity.
+
+Required fields keep the board honest. If someone moves an opportunity too early, the card goes back and a line says what's missing, like "Fill Amount to move to Proposal".
 
 ### Add or delete a pipeline
 
@@ -94,6 +108,8 @@ Under **Assignment**, pick how owners are chosen:
 
 Tick **Account owner first** to give a lead to the person who already owns that company.
 
+The account's owner here is whoever owns the company's latest opportunity, as long as they're ticked in **People**.
+
 ### Add a form to your site
 
 <Steps>
@@ -107,6 +123,10 @@ Tick **Account owner first** to give a lead to the person who already owns that 
 
 Turn a form off or on with its switch, or delete it.
 
+### Connect a form you already have
+
+Under **Connected forms**, link Typeform, Tally, Jotform or Webflow and tick the forms you want. See [Capture settings](/settings/capture/#connected-forms).
+
 ### Send leads from another tool
 
 Under **Webhooks**, click **New webhook** to get an address that other tools, such as your form builder, can send leads to. Click **Copy address**, and **Copy example** for a sample of what to send. **New address** replaces the address if it ever leaks.
@@ -119,5 +139,6 @@ Tools that connect in one click, like Claritia, send leads without any setup her
 
 <CardGrid>
   <LinkCard title="Views" href="/crm/views/" description="Filters, sorting, grouping, the board and saved views." />
+  <LinkCard title="Targets" href="/settings/targets/" description="Set what each rep and team aims to close." />
   <LinkCard title="Workflows" href="/otto/workflows/" description="Send follow-ups when a stage changes." />
 </CardGrid>

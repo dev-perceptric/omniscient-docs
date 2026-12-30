@@ -85,7 +85,8 @@ Every error has the same body:
 | 400 | `bad_request` | Something in the request is missing or wrong. The message says what. |
 | 400 | `invalid_code` | A Connect code is wrong, used or expired |
 | 401 | `unauthorized` | The key is missing, mistyped or revoked |
-| 403 | `forbidden` | The key doesn't have the scope this call needs |
+| 401 | `token_expired` | An AI app's access token ran out. Renew it with the refresh token. |
+| 403 | `forbidden` | The key doesn't have the scope this call needs, or the role of the person who connected the app can't change records |
 | 404 | `not_found` | No record, list, object or owner with that id in this workspace |
 | 413 | `too_large` | The body is over 100 KB |
 | 429 | `rate_limited` | More than 600 calls in a minute. Wait for `Retry-After` seconds. |
@@ -112,7 +113,8 @@ The API uses the database's names. The app shows friendlier ones, and your works
 ## How field values are written
 
 - `fields` holds custom field values by their key. Values for fields your workspace doesn't have are dropped. Add fields in the [data model](/crm/data-model/).
-- When a person or company already exists, the API only fills fields that are empty. A value that is already there stays.
+- When a person or company already exists, the API only fills fields that are empty. A value that is already there stays. The owner is the exception: `owner_id` changes it when you send it.
+- Answers leave out any field that [field permissions](/workspace/roles-and-permissions/) hide from the person who made the key.
 - On custom object records, an unknown field key is an error, so a typo never vanishes.
 - Formula and rollup fields are worked out by Omniscient and can't be set.
 - Ids are UUIDs, like `0b6f3c52-8d1e-4f7a-9c2b-5e4d3a2b1c0d`. Dates are `YYYY-MM-DD`. Times are ISO 8601 in UTC.

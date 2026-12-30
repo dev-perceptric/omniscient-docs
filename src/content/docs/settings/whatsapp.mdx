@@ -1,0 +1,56 @@
+---
+title: "WhatsApp settings"
+description: "Link your own WhatsApp by scanning a code, then write to people from their record. See what your team can read and what stays private on your phone."
+sidebar:
+  label: "WhatsApp"
+draft: true
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+If you talk to customers on WhatsApp, you can keep those conversations on their record, so your team knows what was said. You link your own number, and you still write every message yourself.
+
+**Address:** `/settings/whatsapp` **Who:** everyone, each for their own number. Connecting needs a plan or a trial.
+
+If the page says "WhatsApp isn't set up on this server yet", you can't connect it for now.
+
+## Connect your WhatsApp
+
+<Steps>
+
+1. Click **Connect WhatsApp**, read the note about what your team will see, and click **Connect**.
+1. Scan the code with your phone, the same way you'd link WhatsApp Web.
+1. Check that your number shows **Connected**. This can take a few seconds.
+
+</Steps>
+
+<Aside type="caution">
+WhatsApp can block numbers linked to other apps. If losing your number would be a big problem, think it over before you connect.
+</Aside>
+
+## Write to someone
+
+Open a person who has a phone number with its country code, then open their **WhatsApp** tab. Type your message and click **Send**. Answers show up in the same place.
+
+To lower the chance of WhatsApp blocking your number, there's a limit on people you write to first: 3 new people in 24 hours during your first week, then 10. Answering someone you've already talked with doesn't count.
+
+Workflows don't send WhatsApp messages, so nothing goes out unless you type it.
+
+## What your team sees
+
+- Messages with people already in your workspace are saved on their record, where your team can read them.
+- Your other chats aren't saved. Neither are group chats and status updates.
+- Older messages from before you connected aren't brought in.
+
+## Reconnect or disconnect
+
+If your phone signs Omniscient out, the page shows **Reconnect**. Click it and scan the code again. **Disconnect** unlinks your number, and messages already on records stay there.
+
+That's all there is to it. Your next customer chat will be on their record, ready for whoever needs it.
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Record pages" href="/crm/record-pages/" description="Everything you can see and do on a person." />
+  <LinkCard title="Texting settings" href="/settings/texting/" description="Numbers for text messages." />
+</CardGrid>

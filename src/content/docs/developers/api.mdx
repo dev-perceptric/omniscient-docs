@@ -53,7 +53,7 @@ curl https://app.tryomniscient.com/api/v1/me \
 
 - Up to 600 requests a minute per key. Past that you get `429` with a `Retry-After` header.
 - Request bodies can be up to 100 KB.
-- Errors come back as `{"error": {"code": "...", "message": "..."}}` with status `400`, `401`, `403`, `404`, `413`, `429` or `503`.
+- Errors come back as `{"error": {"code": "...", "message": "..."}}` with status `400`, `401`, `403`, `404`, `413`, `429`, `500` or `503`.
 
 ### Lists
 
@@ -67,11 +67,11 @@ The API calls people "contacts" and companies "accounts".
 
 | Method and path | What it does |
 | --- | --- |
-| `GET /contacts` | List people. Filter by `email` or `account_id`. |
-| `POST /contacts` | Create or update a person by email: `email`, `name`, `title`, `phone`, `company`, `domain`, `fields`, `source`, `external_id`. Answers `201` when new and `200` when it existed. |
+| `GET /contacts` | List people. Filter by `email`, `account_id` or `owner_id`. |
+| `POST /contacts` | Create or update a person by email: `email`, `name`, `title`, `phone`, `company`, `domain`, `owner_id`, `fields`, `source`, `external_id`. Answers `201` when new and `200` when it existed. |
 | `GET /contacts/:id` | One person |
-| `GET /accounts` | List companies. Filter by `domain`. |
-| `POST /accounts` | Create or update a company by domain: `domain`, `name`, `fields` |
+| `GET /accounts` | List companies. Filter by `domain` or `owner_id`. |
+| `POST /accounts` | Create or update a company by domain: `domain`, `name`, `owner_id`, `fields` |
 | `GET /accounts/:id` | One company |
 
 ### Opportunities
@@ -79,7 +79,7 @@ The API calls people "contacts" and companies "accounts".
 | Method and path | What it does |
 | --- | --- |
 | `GET /opportunities` | List opportunities. Filter by `account_id` or `stage`. |
-| `POST /opportunities` | Create one: `name`, `account_id` or `domain`, `pipeline` (id or name), `stage` (key or name), `amount`, `close_date` (YYYY-MM-DD), `owner_id` or `owner_email`. Leave out the pipeline and stage to use the default pipeline and its first stage. |
+| `POST /opportunities` | Create one: `name`, `account_id` or `domain`, `pipeline` (id or name), `stage` (key or name), `amount`, `currency`, `close_date` (YYYY-MM-DD), `owner_id` or `owner_email`. Leave out the pipeline and stage to use the default pipeline and its first stage. |
 | `GET /opportunities/:id` | One opportunity, with `stage_name` and `stage_kind` (`open`, `won` or `lost`) |
 
 ### Leads, activity and notes

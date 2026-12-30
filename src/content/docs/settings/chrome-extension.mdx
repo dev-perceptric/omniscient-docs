@@ -1,37 +1,35 @@
 ---
 title: "Chrome extension settings"
-description: "Settings, Chrome extension: download and connect the Omniscient extension, see and disconnect connected browsers, and choose where LinkedIn details go on a person."
+description: "Settings, Chrome extension: download and connect the extension, see and disconnect connected browsers, and choose where LinkedIn details go."
 sidebar:
   label: "Chrome extension"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-**Settings**, then **Chrome extension** lets you "Save people from LinkedIn and add your templates to LinkedIn and Gmail."
+**Settings**, then **Chrome extension** is where you "Save people from LinkedIn and use your templates." The page starts with this browser and says whether the extension is added, connected and up to date.
 
-**Address:** `/settings/extension` **Who:** everyone. Only owners and admins see **LinkedIn fields**.
-
-<div class="shot shot-640">
-
-![Settings, Chrome extension, with Download extension and the connected browsers](../../../assets/shots/chrome-extension/extension-settings.webp)
-
-</div>
+**Address:** `/settings/extension` **Who:** everyone. Only owners and admins see **Save LinkedIn details to**.
 
 ## Install
 
-Until the extension is in this browser, the page shows **Download extension** and how to load it: "Unzip it, open chrome://extensions, turn on Developer mode and click Load unpacked." See [Install and connect](/chrome-extension/install-and-connect/).
+Until the extension is in this browser, **This browser** says **Not added** and shows **Download**. The steps to load it sit below, under **Add it to Chrome**. See [Install and connect](/chrome-extension/install-and-connect/).
 
 ## Connect this browser
 
-Once installed, the button changes to **Connect this browser**. Click it, and it shows **Connected**. The extension now saves into this workspace as you.
+Once it's installed, reload the page and click **Connect**. The row changes from **Not connected** to **Connected**, and the extension now saves into this workspace as you.
+
+## Update the extension
+
+The row shows your version, like "Version 2.11.0, up to date". When a newer one is ready, it shows **Download update** and the steps under **Update**. You'll remove the old version in Chrome, load the new folder and connect again.
 
 ## Connected browsers
 
-Each browser you connected shows as a row, with when it was last used, like "Used 2 hours ago". Click **Disconnect** to stop that browser saving. Omniscient asks first.
+Your other browsers show under **Other browsers** (or **Connected browsers** when this one isn't connected), each with when it was last used. Click the **Disconnect** icon to stop a browser saving. Omniscient asks first.
 
 ## LinkedIn fields
 
-"Where LinkedIn details go on a person." Owners and admins pick which person field each LinkedIn detail fills when someone saves a profile.
+This section is called **Save LinkedIn details to** on the page. Owners and admins pick which person field each LinkedIn detail fills when someone saves a profile.
 
 | LinkedIn detail | Goes to by default |
 | --- | --- |
@@ -42,7 +40,7 @@ Each browser you connected shows as a row, with when it was last used, like "Use
 Each menu lists your text and link fields. "Company, until it's saved" holds the company's name until the company itself is saved and linked.
 
 <Aside type="note">
-The extension acts only when you click. It never scrolls, opens profiles or sends messages for you. See [Use the extension](/chrome-extension/use-the-extension/).
+The extension acts only when you click. It never scrolls the page or sends messages for you. See [Use the extension](/chrome-extension/use-the-extension/).
 </Aside>
 
 ## Related

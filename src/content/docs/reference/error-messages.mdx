@@ -1,6 +1,6 @@
 ---
 title: "Error messages"
-description: "Every error message Omniscient can show, grouped by area, with what it means and how to fix it: sign-in, team, billing, mail sync, Otto, workflows, imports, integrations and more."
+description: "The messages Omniscient shows when something can't be done, what each one means and how to fix it, from sign-in and plans to workflows and imports."
 sidebar:
   label: "Error messages"
 ---
@@ -26,7 +26,7 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Couldn't delete. Try again. | A delete didn't go through | Click **Retry** |
 | Please sign in again. | Your session ended | Sign in again. You come back to the same page. |
 | You are not in this workspace. | You were removed, or the link is for another workspace | Switch workspace from the menu, or ask an admin to invite you |
-| *Page* couldn't load. The rest of Omniscient still works. | One screen broke. The rest of the app keeps working. | Click **Try again** or **Reload**. If it keeps happening, click **Copy details** and send them to support. |
+| *Page* couldn't load / The rest of Omniscient still works. | One screen broke. The rest of the app keeps working. | Click **Try again** or **Reload**. If it keeps happening, click **Copy details** and send them to support. |
 
 ## Sign-in and your account
 
@@ -72,6 +72,11 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Set up single sign-on before making it the only way in | **Only SSO** needs working SSO | Finish SSO setup first |
 | Another workspace already owns that domain | A domain can belong to one workspace | Use another domain, or contact support |
 | Use your company's own domain | Free mail domains like gmail.com can't be verified | Add your work domain |
+| This workspace only opens from its own networks. | An admin limited the workspace to certain networks | Connect to your office network or VPN, then try again |
+| This workspace doesn't allow sign-in from here. | An access rule blocks your country or device | Try another device, or ask your admin |
+| This workspace asks for two-step verification here. Sign in again. | An access rule wants a second check for your country or device | Sign in again and finish two-step |
+| This would sign you out too. Add a range or rule that lets you in first. | The network or rule you're adding would lock you out | Add your own address first, then add the rest |
+| That range is already listed. | The network is on the list | Nothing to do |
 
 ## Team and roles
 
@@ -81,7 +86,14 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Only owners and admins can make invite links | The same, for invite links | Ask an admin |
 | Only owners and admins can remove people. | Members can't remove people | Ask an admin |
 | Only owners and admins can change roles | Members can't change roles | Ask an admin |
-| Only owners and admins can change seats | Members can't change Seller or Free seats | Ask an admin |
+| Only owners and admins who manage members can change roles / Only owners and admins who manage members can change teams | Making roles and teams needs **Members, roles and teams** in your role | Ask an admin |
+| Someone else changes your role | You can't change your own role | Ask another admin or the owner |
+| There's already a role called *name* | Two roles can't share a name | Pick another name |
+| Your role can't change records / delete records / export | Your role leaves out that permission | Ask an admin to change your role in [Members](/settings/members/#roles) |
+| Your role can't change *Amount* | That field is read-only for your role | Ask an admin. See [field permissions](/workspace/roles-and-permissions/#field-permissions). |
+| Your role can't change workflows | Your role can't edit records or workflows | Ask an admin |
+| Couldn't move their leads. Try again. | You were removing a teammate, and handing over what they own didn't finish | Try again. They stay on the team until it works. |
+| Only owners and admins can change seats | Members can't change seats | Ask an admin |
 | The owner can't be removed. | The owner can't leave or be removed | The owner clicks **Make owner** next to a teammate first. See [Members settings](/settings/members/#make-someone-else-the-owner). |
 | The owner's role can't be changed | The owner stays the owner until they hand it over | The owner clicks **Make owner** next to a teammate |
 | Only the owner can do this / Only the owner can do this to the owner | Only the owner can change the owner. You also see it if your second sign-in step isn't done. | Ask the owner, or finish two-step and try again |
@@ -101,25 +113,32 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Message | What it means | How to fix it |
 | --- | --- | --- |
 | Only owners and admins can change the plan. / Only owners and admins can manage billing. | Members can't change billing | Ask an admin |
-| This workspace already has a plan. Use Manage billing to change it. | You tried to buy a second plan | Click **Manage billing** |
+| This workspace already has a plan. | You tried to buy a second plan | Click **Manage billing** to change the one you have |
 | No billing account yet. Pick a plan first. | **Manage billing** needs a plan | Choose a plan first |
-| Free seats come with Pro and Enterprise | Free seats need Pro or Enterprise | Upgrade, or make the person a Seller seat |
-| A workspace needs at least one seller seat | Everyone can't be on a Free seat | Keep one Seller seat |
-| Your plan includes *5* agents | You reached your plan's agent limit | Remove one, or upgrade |
-| Meeting notes come with Growth | You're on Free. Notes from transcripts, recordings and notetaker emails need Growth or higher. | Upgrade in **Plans & billing** |
-| Follow-up drafts come with Growth | You're on Free | Upgrade in **Plans & billing** |
+| Pick a plan first. | What you're buying needs a plan | Choose a plan, then come back |
+| Your last payment didn't go through. Fix it in Manage billing first. | You can't change plans while a payment is failing | Click **Manage billing** and update your card |
+| Every seat is a paid seat | Nobody can be moved to a Free seat | Nothing to do. People who still have a Free seat keep it. |
+| Your plan includes *2* prospecting agents / Your plan includes *5* agents | You reached your plan's agent limit | Remove one, or upgrade |
+| Finding leads comes with the Email plan | You have no plan right now. Every plan finds leads. | Upgrade in **Plans & billing** |
+| Otto comes with the Email plan | You have no plan right now. Every plan has Otto. | Upgrade in **Plans & billing** |
+| Campaigns come with the Email plan | You have no plan, so sending waits | Upgrade in **Plans & billing** |
+| Prospecting agents come with the Email plan | You have no plan right now | Upgrade in **Plans & billing** |
+| Opens and clicks come with Multichannel | Seeing who opened or clicked needs Multichannel or higher | Upgrade in **Plans & billing** |
+| Email versions come with Multichannel | Testing versions of an email needs Multichannel or higher | Upgrade in **Plans & billing** |
+| Answers about your customers and deals come with Pro | On Email and Multichannel, Otto helps you find people and write to them. Questions about your own records need Pro. | Upgrade in **Plans & billing** |
+| Meeting notes come with Pro | Notes from transcripts, recordings and notetaker emails need Pro or Enterprise | Upgrade in **Plans & billing** |
+| Follow-up drafts come with Pro | Drafts after a meeting need Pro or Enterprise | Upgrade in **Plans & billing** |
+| Outreach reports come with Pro | The outreach report needs Pro or Enterprise | Upgrade in **Plans & billing** |
 | The forecast comes with Pro | **Review the pipeline** needs Pro or Enterprise | Upgrade |
 | Prep briefs come with Pro | Prep briefs and **Prep for a meeting** need Pro or Enterprise | Upgrade |
 | Fields filled by rules come with Pro | Otto filling a field needs Pro or Enterprise. Rules you set before stay saved. | Upgrade, or set the field to **Off** |
-| MEDDIC and deal reviews come with Enterprise | **Qualify a deal** needs Enterprise | Upgrade |
-| Admin controls come with Enterprise | Sign-in rules, domains, single sign-on, SCIM keys and the audit log need Enterprise | Upgrade. You can still turn old rules off. |
-| Ask Otto comes with Growth | You're on Free, and Otto isn't on Free | Upgrade in **Plans & billing** |
-| Finding leads comes with Growth | You're on Free. Otto finds leads on every paid plan. | Upgrade in **Plans & billing** |
-| Prospecting agents come with Pro | Prospecting agents need Pro or Enterprise | Upgrade in **Plans & billing** |
+| MEDDIC and deal reviews come with Pro | **Qualify a deal** needs Pro or Enterprise | Upgrade |
+| Admin controls come with Enterprise | Two-step for everyone, networks, access rules, domains, single sign-on, SCIM and the activity log need Enterprise | Upgrade. You can still turn old rules off. |
 | Website visitors come with Pro | Seeing which companies visit your site needs Pro or Enterprise | Upgrade in **Plans & billing** |
-| Think harder comes with Enterprise | Think harder answers need Enterprise | Upgrade, or ask without Think harder |
-| Free holds 10,000 records. Upgrade to add more | A Free workspace has 10,000 people and companies | Upgrade, or delete records you don't need |
-| Free has room for 2 people. Upgrade to add more | A Free workspace has 2 people | Upgrade to invite more teammates |
+| Think harder comes with Pro | Think harder answers need Pro or Enterprise | Upgrade, or ask without Think harder |
+| Without a plan, a workspace holds *5,000* records. Pick a plan to add more | You have no plan, and your companies and people reached the limit | Pick a plan, or delete records you don't need |
+| *Email* holds *100,000* records. Upgrade to add more | Your plan's record limit is full | Upgrade, or delete records you don't need |
+| Without a plan, a workspace has room for 2 people. Pick a plan to add more | You have no plan, and 2 people are on the team | Pick a plan to invite more teammates |
 | Plan updated. It can take a minute to show here. | Payment went through. This is good news. | Wait a minute and reload |
 | Payment failed | The last charge didn't go through | Click **Manage billing** and update your card |
 
@@ -247,6 +266,7 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Message | What it means | How to fix it |
 | --- | --- | --- |
 | Ask a question. | The box is empty | Type a question |
+| You've hit today's limit of *N* questions. It resets tomorrow. | Each person has a daily number of questions | Wait until tomorrow |
 | The connection dropped. Otto keeps working: open it again from Recent. | Your browser lost the live answer | Open the chat from **Recent** under Ask Otto |
 | *file* couldn't be opened. / That file couldn't be opened. Try again. | The file is damaged or a type Otto can't read | Save it as PDF, Word or CSV and try again |
 | *file* is empty. | The file has no content | Check the file |
@@ -273,6 +293,7 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Message | What it means | How to fix it |
 | --- | --- | --- |
 | Today's enrichment allowance is unavailable or exhausted. / Today's allowance is used up | Your daily credits are spent | Wait until tomorrow. See [credits](/workspace/plan-limits/#credits). |
+| You've used all your leads. Get more in Plans & billing. | You've used this month's contacts | Buy more in **Plans & billing**, or wait for the next month |
 | Not enough credits: *5* left, *10* needed | Not enough credits for this lookup | Wait until tomorrow |
 | Pick someone first. | **Find email** needs people selected | Select people |
 | Up to 25 people at a time. | **Find email** runs on 25 at once | Select fewer |
@@ -303,6 +324,10 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Connect Slack in Settings first. | A Slack step needs Slack connected | Connect Slack in **Settings**, then **Integrations** |
 | The address answered *500*. | A **Send to webhooks** step got an error from your address | Check your server |
 | They unsubscribed, so this run can't go on. | The person clicked unsubscribe | Nothing. The run stops for them. |
+| They replied, so this run can't go on. | You tried to resume or retry a run after the person wrote back | Answer them yourself |
+| They're on Do not contact, so this run can't go on. | The person is on your **Do not contact** list | Nothing. The run stops for them. |
+| They booked a meeting, so this run can't go on. | The person already booked time with you | Nothing. Enjoy the meeting. |
+| You can only add people as yourself | The [outreach rules](/settings/outreach-rules/) don't let you send as a teammate | Pick yourself as the sender, or ask an admin |
 | This email may have gone already, so it won't be sent again. | Omniscient can't tell if the email went out, so it won't risk sending twice | Check your Sent folder |
 | You've hit today's limit of 60 drafts. | Otto writes up to 60 workflow emails per person a day | Wait until tomorrow |
 
@@ -326,7 +351,6 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Message | What it means | How to fix it |
 | --- | --- | --- |
 | Connect the extension again from Settings. / Connect this browser again from Settings to see records here. | The extension's sign-in ended | Open **Settings**, then **Chrome extension**, and connect again |
-| Add the Omniscient extension to Chrome, then reload this page | The page can't find the extension | Install it, then reload |
 | No one to save on this page. | The page has no person or list the extension can read | Open a profile, a search or a company's People tab |
 | Up to 10 people a click. | The extension saves 10 at a click | Click again for the next 10 |
 | No company on this page. / Open the company's website or its LinkedIn page with a website to save it. | The extension can't tell which company this is | Open the company's page |
@@ -336,6 +360,15 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Write something first. / Name the opportunity. | A box is empty | Fill it in |
 | Pick a workflow. | **Add to workflow** needs a workflow | Pick one |
 | Only owners and admins can change this. | The extension's LinkedIn fields are admin-only | Ask an admin |
+| Couldn't reach Omniscient. Try again. | The extension couldn't connect | Check your connection, then try again |
+| Reload this tab, then try again | The tab was open before the extension was added or updated | Reload the page |
+| A newer version (*2.11.0*) is out. Update the extension. | Your extension is out of date | Download the update in **Settings**, then **Chrome extension** |
+| Open their profile first | The extension needs the person's page | Open their LinkedIn profile |
+| Press Message on their profile first / Open the message box first | **Insert** needs an open message box | Click **Message** on LinkedIn, then **Insert** |
+| Open the note on your connection request first | **Insert** needs the note box open | On LinkedIn, start the request and choose to add a note |
+| This chat is with *name* | The open chat is with someone else | Open the right person's chat |
+| The message box already has words in it | **Insert** won't write over your words | Clear the box, or finish what you wrote |
+| A connection note holds *300* letters. This is *340* | LinkedIn limits how long a note can be | Shorten the note |
 
 ## Capture forms
 
@@ -346,7 +379,7 @@ This page lists the messages Omniscient shows when something can't be done. Find
 | Add a valid email. | A visitor sent the form without a real email | Nothing to fix. The visitor sees the line. |
 | *Field* is required. | A required field was empty | The visitor fills it in |
 | This form doesn't exist. | The form was deleted, turned off or got a new address | Use the new link or address |
-| Too many submissions. Try again in a few minutes. | More than 10 posts from one visitor in 10 minutes | Wait |
+| Too many submissions. Try again in a few minutes. | More than 10 posts to one form, or 600 to a webhook, from the same address in 10 minutes | Wait |
 
 ## Developers
 

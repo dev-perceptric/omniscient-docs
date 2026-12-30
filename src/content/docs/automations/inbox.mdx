@@ -1,0 +1,97 @@
+---
+title: "Inbox"
+description: "Inbox gathers every reply your workflows get, sorted by interest, next to the LinkedIn steps waiting for you. Send your booking link by itself too."
+sidebar:
+  label: "Inbox"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Inbox shows you who answered your outreach and what's waiting for you on LinkedIn, so you can start with the people who are ready to talk. Open **Inbox** under **Automations** in the sidebar. It has two tabs: **Replies** and **LinkedIn**.
+
+**Address:** `/inbox` **Who:** everyone in the workspace
+
+Your everyday email lives in [Emails](/email-and-calendar/email/). Inbox only holds answers to workflows.
+
+## Read your replies
+
+Each reply is sorted for you:
+
+| Label | What it means |
+| --- | --- |
+| Interested | They'd like to hear more |
+| Not interested | They said no |
+| Out of office | They're away. Their run waits until the day after they're back, or 7 days if they didn't say when. |
+| Other | Anything else, so it's worth a quick read |
+
+Try reading **Interested** first, because a fast answer matters most there. Any reply other than out of office stops that person's runs, so nobody gets an automatic follow-up after they've answered.
+
+You can narrow the list by label, by owner, or by channel: **All**, **Email** and **LinkedIn**, with **Texts** once you've had a text reply. The list starts with the whole team's replies and shows the newest 500.
+
+- Click an email reply to read it and answer with **Reply**.
+- Click a LinkedIn reply or a text to open the person. **Open on LinkedIn** takes you to their profile.
+
+A teammate who isn't allowed to read an email still sees that someone replied, without the words.
+
+## Send your booking link
+
+When someone says they're interested, Omniscient can answer for you with a link to your calendar. They can pick a time straight away, even if you're in a meeting. It's off until you turn it on, and everyone sets up their own.
+
+<Steps>
+
+1. On **Replies**, click **Booking reply**.
+1. Pick your booking tool, such as Calendly, Google Calendar, Microsoft Bookings, Cal.com, HubSpot Meetings or Zoom Scheduler, and paste your link. Any other booking link works too.
+1. Write the **Message**. You can put in the person's **First name** and the **Booking link**, or click **Use example** to start from one.
+1. Read the **Preview**, then click **Turn on**.
+
+</Steps>
+
+Here's how it behaves, so there are no surprises:
+
+- It goes out about 3 minutes after the reply, in the same thread and from the mailbox that got it.
+- Each person gets it at most once every 30 days.
+- It isn't sent if you've already answered, or if the person is on **Do not contact**.
+
+Replies that got one are tagged **Booking link sent**. You can turn it off from the same button at any time.
+
+## Do your LinkedIn steps
+
+The **LinkedIn** tab lists the connection requests and messages your workflows want you to send by hand. If your LinkedIn sends automatically, only the steps that need you show up here.
+
+<Steps>
+
+1. Click **Open**. The person's LinkedIn profile opens in a new tab.
+1. Send the request or message there. **Copy text** in the row's menu gives you the approved words. With the [Chrome extension](/chrome-extension/use-the-extension/), the same step shows beside the profile.
+1. Come back and pick **I sent it**, so the workflow can move on.
+
+</Steps>
+
+Pick **Skip** to move past a step, or **Not on LinkedIn** if the profile isn't theirs. **Undo** shows for a moment after each one, in case of a wrong click.
+
+Filters show **All**, **Connection requests**, **LinkedIn messages** or **Due earlier**. Owners, admins and people who can add anyone's leads can switch from **Mine** to **Team** to see everyone's steps.
+
+### When an automatic step lands here
+
+Sometimes a step can't go out on its own, and the row says why:
+
+| Message | What to do |
+| --- | --- |
+| May have been sent. Check on LinkedIn first | Look at the conversation before you send anything, so the person doesn't get it twice |
+| Reconnect LinkedIn to send automatically | Reconnect in [Settings, LinkedIn](/settings/linkedin/) |
+| LinkedIn restricted this account | Sort it out with LinkedIn first. Automatic sending has stopped. |
+| LinkedIn's limit was reached | Send it by hand later. Automatic sending takes a break and starts again on its own. |
+| Couldn't be sent automatically | Send it by hand |
+
+<Aside type="note">
+LinkedIn steps aren't tasks, so they won't fill up your [task list](/crm/tasks/).
+</Aside>
+
+A few minutes here each morning usually keeps every conversation moving.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Build the outreach these replies come from." />
+  <LinkCard title="LinkedIn settings" href="/settings/linkedin/" description="Choose automatic or by hand." />
+  <LinkCard title="Calendar and booking links" href="/email-and-calendar/calendar-and-booking/" description="Make a page where people book time with you." />
+</CardGrid>

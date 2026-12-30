@@ -1,0 +1,71 @@
+---
+title: "Ideal customer settings"
+description: "Describe who you sell to once. Omniscient then scores everyone in People out of 100, and Scout and Visitors use the same description to find buyers."
+sidebar:
+  label: "Ideal customer"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Your ideal customer is a short description of who you sell to. Your whole team shares one, and it does three jobs:
+
+- **People** shows a fit score for each person, so you can see who to spend time on.
+- **[Scout](/otto/scout/)** looks for new people who match it.
+- **[Visitors](/crm/visitors/)** uses it to pick the hot companies on your website.
+
+You may have written it already when you set up your workspace.
+
+## Describe your ideal customer
+
+<Steps>
+
+1. Go to **Settings**, then **Ideal customer** under **Workspace**.
+1. Click **Add criteria**. If there's one already, click **Change**.
+1. Under **Search criteria**, write who you sell to in plain words. For example: "Heads of Sales and founders at US software companies with 11 to 200 people."
+1. Click **Next**. Otto writes it back as one sentence. Read it, because this is exactly what everyone is scored on. Anything he can't use shows after **Can't be checked**.
+1. Click **Save**, or go back and change your words.
+
+</Steps>
+
+Omniscient then starts scoring the people you have. Anyone on the team who can edit records can change it.
+
+<Aside type="caution">
+A change here also points everyone's Scout at the new description, so it helps to tell your team first. To try a different kind of buyer without that, start a [separate search](/otto/scout/#run-another-search-beside-it) on Scout.
+</Aside>
+
+## How the fit score works
+
+The score is out of 100 and follows fixed rules, so the same person always gets the same score. Only the things you mentioned count, and some count more than others:
+
+| Rule | Weight |
+| --- | --- |
+| Title | 35 |
+| Seniority | 20 |
+| Industry | 20 |
+| Team | 15 |
+| Company size | 15 |
+| Revenue | 10 |
+| Place | 10 |
+
+A full match earns the whole weight and a near match earns half. A detail nobody knows yet earns a little less than half, so one gap doesn't sink a good person. Someone you said to leave out can't score above 20.
+
+| Score | Label |
+| --- | --- |
+| 75 and up | **Strong fit** |
+| 50 to 74 | **Good fit** |
+| Below 50 | **Weak fit** |
+
+You'll see the score in the **Fit** column in **People**, on each person's page and in the [Chrome extension](/chrome-extension/use-the-extension/). Open it to see how the person did on each rule. When Omniscient knows nothing about someone, there's no score at all.
+
+Scores update when a person's title, place or company changes, or when you change your ideal customer.
+
+## Remove it
+
+Click **Remove** on the same page. Everyone's fit score goes too.
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Scout" href="/otto/scout/" description="Find new people who match." />
+  <LinkCard title="Visitors" href="/crm/visitors/" description="See which companies visit your site." />
+</CardGrid>

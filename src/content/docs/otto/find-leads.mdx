@@ -1,29 +1,38 @@
 ---
 title: "Find leads with Otto"
-description: "Describe the people or companies you want to reach in one sentence, and Otto builds a ranked lead list you can save to your CRM."
+description: "Describe who you want to reach in one sentence. Otto plans the search, shows a few leads to rate, then builds a list of up to 500 you can save."
 sidebar:
   label: "Find leads"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Describe the buyers you want in plain words, and Otto turns it into a lead list. Otto searches a B2B database of people and companies, mostly in the United States, and ranks each lead by how well it fits. Nothing goes into your CRM until you click **Save**.
+Describe the buyers you want in plain words, and Otto turns it into a lead list. He searches a B2B database of people and companies, mostly in the United States, and ranks each lead by how well it fits. Nothing goes into your CRM until you click **Save**.
+
+Finding leads comes with every paid plan and the free trial. If you'd rather have new people arrive on their own each day, see [Scout](/otto/scout/).
 
 ## Build a lead list
 
 <Steps>
 
 1. Open **Ask Otto**.
-1. Type <kbd>/</kbd> and pick **Find leads**, or just describe who you want. For example: "Heads of Growth at US fintech companies with 50 to 200 people."
-1. Otto writes his plan as one sentence, then one line with how many leads he found.
-1. Check the **Leads** card. It shows the list's name, how many leads were found, and each lead with their title and company. People already in your CRM are marked **In CRM**.
-1. Click **Save** to add the new leads to your CRM. The button shows how many it will save. Click **Dismiss** to skip the list.
+1. Type <kbd>/</kbd> and pick **Find leads**, or describe who you want. For example: "Heads of Growth at US fintech companies with 50 to 200 people."
+1. Otto shows a **Lead plan** card with the titles, company size, industry and places he'll search. Anything he can't filter by is listed too, so you know what the list won't check.
+1. Pick how many **Leads** you want: 25, 50, 100, 250 or 500.
+1. Click **Find 8 to check**. Mark each one with **Good fit** or **Not a fit**. It's much easier to fix a plan now than to clean up 500 leads later.
+1. If they look good, click **Looks right**. Otto builds the full list in the background, so you can leave the chat and come back. If they don't, click **Fix the plan** and Otto sends a new one based on your ratings.
+1. Read down the list. Click **Leave out** on anyone who doesn't belong, or tick only the people you want.
+1. Click **Save**. The button shows how many it will save.
 
 </Steps>
 
-![A Find leads chat: the plan in one sentence, 48 leads, and the best matches with Save](../../../assets/shots/otto/find-leads.webp)
+Saved leads become people and companies in your CRM, ready to work like any other record. People already in your CRM are left off the list, so you won't save anyone twice.
 
-Saved leads become people and companies in your CRM, ready to work like any other record.
+## Every list has a home
+
+When you save leads, they go on a list of their own with the search's name. You can pick another list, make a new one or choose none before you save. To open a list later, go to **People** or **Companies** and click the view menu, the name at the top left of the table. Your lists sit under your views.
+
+A person can be on many lists. Deleting a list never deletes the people on it.
 
 ## What you can ask for
 
@@ -31,11 +40,68 @@ Saved leads become people and companies in your CRM, ready to work like any othe
 | --- | --- |
 | People by role | "VPs of Sales at SaaS companies in Texas" |
 | People at one company | "Who should I talk to at acme.com about security?" |
+| Founders | "Founder-led software companies in Colorado" |
 | Companies | "Logistics companies in Ohio with 200 to 1,000 people" |
 | Lookalikes | "Companies like our three best customers" |
-| More of the same | "Same list, but in Canada" |
+| Companies that are hiring | "Heads of Sales at companies hiring SDRs this month" |
+| More of the same | "Add 500 more to that list" |
 
-Otto can filter by title, seniority, department, industry, company size, revenue and place. Each search returns up to 25 leads. For more, ask for the next cut, like another state or another title.
+Otto can filter by title, seniority, department, industry, company size, revenue and place. He can't filter by funding or by what people search for online, and he'll say so when you ask.
+
+## Hiring and market signals
+
+A company's open jobs say a lot about what it needs right now. Otto reads open jobs on employers' own job boards and uses them in two ways.
+
+**On every list**, he checks each lead's company for a signal. When he finds one, the lead ranks higher and shows the reason with a link to the job post, so you have a real reason to write.
+
+**As a filter**, you can ask to keep only companies that show a signal:
+
+| Ask about | Example |
+| --- | --- |
+| A role or department | "hiring account executives", "hiring in marketing" |
+| Words in the job post | "hiring data center technicians" |
+| Tools they use | "job posts that mention HubSpot" |
+| Time | "posted in the last 30 days" |
+| Growing team | "teams that are growing fast" |
+| New leader | "companies hiring a new head of sales" |
+| First hire in a team | "hiring their first marketer" |
+| Opening new places | "opening new offices" |
+| Entering new markets | "expanding to a new country" |
+| Fixing old systems | "replacing their old software" |
+
+You can also ask "which of my accounts are hiring?" to check companies already in your CRM.
+
+<Aside type="note">
+Companies that don't post jobs on their own job board won't show up when you filter by hiring. If a company shows no signal, that means we don't know. It may still be hiring.
+</Aside>
+
+## What uses a contact
+
+Your plan comes with a number of contacts each month, shared by the whole team. Unused ones stay until you use them. See [Plans and billing](/workspace/plans-and-billing/).
+
+| What happens | Contacts used |
+| --- | --- |
+| A new person with a verified work email | 1 |
+| Missing details filled in for someone already in your CRM | 1 |
+| A mobile number, when one is found | 10 |
+| A person whose email is missing, risky or unknown | 0 |
+| Someone already in your CRM turning up in a search | 0 |
+| A lookup that finds nothing | 0 |
+
+You pay for each person once in your workspace. If they turn up in another search later, they're free.
+
+Each person also has a daily allowance. If a big list reaches it, the card says so and the list carries on by itself the next day.
+
+## Manage a list from its card
+
+The icons on a finished or running list let you do more with it:
+
+- **Stop** pauses a list that's still filling, and **Carry on** picks it up again.
+- **Add more** grows the list from where it stopped, up to 10,000 leads.
+- **Find emails** looks for a work email for anyone without one.
+- **Keep finding 24/7** turns the plan into a prospecting agent that keeps looking for new people. See [Scout](/otto/scout/#run-another-search-beside-it).
+
+You can ask Otto in words too, like "rename that list" or "find a mobile number for Maya". He shows a card first, and nothing runs until you click.
 
 ## Otto keeps your list clean
 
@@ -46,12 +112,12 @@ Before each search, Otto reads your [Knowledge](/otto/skills-and-knowledge/#know
 - Competitors named in Knowledge.
 - Anyone who asked not to be contacted.
 
-If your request goes against your Knowledge, like a region you don't serve, Otto says so and asks before he searches.
+If your request goes against your Knowledge, like a region you don't serve, Otto mentions it once and then goes ahead with what you asked.
 
 ## Tips for better lists
 
 - **Titles beat seniority.** "VP Sales" finds the right people. Seniority "VP" alone finds every VP.
-- **Use fewer filters.** Add one only when you need it.
+- **Use fewer filters.** Each one makes the list shorter, so add one only when you need it.
 - **Name your list well.** Otto gives each list a short name that says who and where, so you can find it later.
 - **Give Otto your ideal customer.** A Knowledge page about who buys from you makes "find me leads" work without more detail.
 
@@ -61,14 +127,15 @@ Lead results that nobody saves are removed after 30 days. Anyone who asks to be 
 
 ## After you save
 
-- Open **People** to see your new leads. Filter by when they were created to find the batch.
-- Tick the leads and click **Find emails** for anyone without one.
+- Click **Open in People** on the card to see everyone on the list.
 - Tick them and click **Add to workflow** to start a follow-up sequence. See [Workflows](/otto/workflows/).
-- Ask Otto to **Draft an email** to one of them. You send it yourself.
+- On Pro, ask Otto to **Draft an email** to one of them. You send it yourself.
+- Ask "who changed jobs?" now and then. Otto checks saved people for job changes each month, so you hear when a champion moves somewhere new.
 
 ## Next steps
 
 <CardGrid>
+  <LinkCard title="Scout" href="/otto/scout/" description="New people who fit, found around the clock." />
   <LinkCard title="Skills and Knowledge" href="/otto/skills-and-knowledge/" description="Write down your ideal customer for better lists." />
   <LinkCard title="Workflows" href="/otto/workflows/" description="Follow up with new leads on a schedule." />
 </CardGrid>

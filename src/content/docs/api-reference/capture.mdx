@@ -95,7 +95,8 @@ Send `utm_source`, `utm_medium`, `utm_campaign`, `referrer` and `page` with the 
 | 400 | `That submission couldn't be read.` | The body isn't valid JSON or form data |
 | 404 | `This form doesn't exist.` | The key is wrong, deleted or turned off |
 | 413 | `That submission couldn't be read.` | The body is over 50 KB |
-| 429 | `Too many submissions. Try again in a few minutes.` | More than 10 posts from one visitor in 10 minutes |
+| 429 | `Too many submissions. Try again in a few minutes.` | More than 10 posts to one form, or 600 to one webhook, from the same address in 10 minutes. `Retry-After` says how many seconds to wait. |
+| 503 | `Try again in a moment.` | Send the same post again shortly |
 | 503 | `Not set up yet.` | Capture isn't set up on this server |
 
 <Aside type="caution">

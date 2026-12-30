@@ -1,13 +1,18 @@
 ---
 title: "Use the Chrome extension"
-description: "Save LinkedIn profiles, companies and up to 10 people at a time, see records beside LinkedIn and Gmail, and add your team's templates to messages you send."
+description: "Save people and companies from LinkedIn, work through your LinkedIn To do, see records beside LinkedIn and Gmail, and use your team's templates."
 sidebar:
   label: "Use the extension"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Open the side panel from the Omniscient icon in your toolbar. It reads the page you have open and shows what you can do with it. Everything happens on your click.
+Open the side panel from the Omniscient icon in your toolbar. It has two tabs:
+
+- **This page** reads the page you have open and shows what you can do with it.
+- **People** lists the people in Omniscient, last saved first. **Search Omniscient** finds people and companies. Click a person to open their LinkedIn profile with their record beside it. Someone without a LinkedIn link, or a company, opens in Omniscient.
+
+Everything happens on your click.
 
 ## Save a person from LinkedIn
 
@@ -15,7 +20,7 @@ Open the side panel from the Omniscient icon in your toolbar. It reads the page 
 
 1. Open the person's LinkedIn profile, or a lead page in Sales Navigator.
 1. Open the side panel. It shows the person as read from the page.
-1. Pick a **Lifecycle** and add a **Note** if you like.
+1. If you like, pick a **Lifecycle**, choose a **List** (or type a **New list**) and add a **Note**.
 1. Click **Save to Omniscient**.
 
 </Steps>
@@ -26,9 +31,13 @@ Open the side panel from the Omniscient icon in your toolbar. It reads the page 
 
 </div>
 
-The person is saved with their name, photo, title, company, location and LinkedIn link, plus when they started their current role, past companies and school when the page shows them. Your note lands on their timeline as a note from you.
+The person is saved with their name, photo, title, company, location and LinkedIn link, plus when they started their current role, past companies and school when the page shows them. Your note lands on their timeline as a note from you. The list you picked stays picked for the next person, since you'll often save a few people into the same one.
 
-If the person's company isn't in Omniscient yet, open the company's LinkedIn page and click **Save company**. The extension reads the company's website from the page and links everyone you saved from that company.
+### Details filled in for you
+
+Right after you save, the panel says **Finding title, company and email**. Omniscient looks up the person's current title, company and work email and adds what it finds, so you don't have to go hunting for them. A lookup that finds something uses one of your plan's verified contacts. One that finds nothing costs nothing. If a lookup stops, the panel says why and shows **Retry**.
+
+If the person's company still isn't in Omniscient, click **Save company** next to its name, or open the company's LinkedIn page and save it from there. Omniscient links everyone you saved from that company.
 
 ## Save several people at once
 
@@ -42,38 +51,36 @@ The extension can save up to 10 people a click from:
 <Steps>
 
 1. Open one of those pages and wait for the people to load.
-1. Open the side panel. **Pick people to save** lists the people on screen, all ticked. People already saved show as **In Omniscient**.
-1. Untick anyone you don't want, and add a tag in **Tag this batch (optional)**, like "Webinar November".
+1. Open the side panel. It lists the people on screen, all ticked. People already saved show as **In Omniscient** and start unticked.
+1. Untick anyone you don't want, and pick a **List** if you'd like them kept together, like "Webinar November".
 1. Click **Save these 10** (or however many you picked).
 
 </Steps>
 
-<div class="shot shot-400">
-
-![The side panel listing the people on a LinkedIn search page, ticked, with Save these 6](../../../assets/shots/chrome-extension/side-panel-list.webp)
-
-</div>
-
-After saving, the panel offers **Find emails** for the people you just saved and **Add to workflow** to start a sequence.
+After saving, titles, companies and emails are filled in for the people you saved, and **Add to workflow** lets you start a sequence.
 
 <Aside type="note">
-The extension never scrolls or pages for you. If fewer people show than you expect, scroll the page to load more, then press Refresh. For the next page of results, go to it on LinkedIn, and the panel follows.
+The extension never scrolls or pages for you. If fewer people show than you expect, scroll the page to load more, then press **Refresh**. For the next page of results, go to it on LinkedIn, and the panel follows.
 </Aside>
 
 ## See the record beside LinkedIn
 
 When the person on the page is already in Omniscient, the panel shows their record with **Details**, **Activity** and **Notes** tabs:
 
-- Their fields, which you can edit in place.
+- Their fields, which you can edit in place. Empty ones are tucked under **Show empty fields**.
 - Their company and open opportunities, with stage, amount, close date, next step and owner.
 - Their recent emails and meetings.
 - Notes, where you can **Add note** or edit your own.
 
-Buttons at the top let you **Open in Omniscient**, **Find email**, **Add to workflow** or start a **New opportunity**.
+Icons under the name let you **Open in Omniscient**, **Find email**, start a **New opportunity** or **Add to workflow**. A short brief **By Otto** shows when there's history to sum up, so you know where things stand before you write.
+
+### How well they fit
+
+If your team has described its [ideal customer](/settings/ideal-customer/), each person shows a fit score next to their name. Click it to see the reason behind each rule, like their title or their company's size. It helps you spend your time on the people most likely to buy.
 
 ### Changed on LinkedIn
 
-When the title or company on LinkedIn differs from the record, the panel shows both under **Changed on LinkedIn**. Click **Update from LinkedIn** to change the record. Nothing changes until you click.
+When the title, location or start date on LinkedIn differs from the record, the panel shows both under **Changed on LinkedIn**. Click **Update from LinkedIn** to change the record. Nothing changes until you click.
 
 <div class="shot shot-400">
 
@@ -81,9 +88,40 @@ When the title or company on LinkedIn differs from the record, the panel shows b
 
 </div>
 
+## Work through your LinkedIn To do
+
+LinkedIn steps from your workflows that you send by hand wait in the side panel. That way you can go from person to person without switching tabs. When you're not on a profile, the panel says how many you have to send and lists who's waiting.
+
+<Steps>
+
+1. Click **Start**, or a person in the list. Their profile opens with the message ready in the panel.
+1. On LinkedIn, open the message box, or the note on your connection request.
+1. Click **Insert** in the panel. The words go into the box. Read them and change anything you like.
+1. Press Send on LinkedIn. The panel says **Marked sent**, with **Undo** in case it was a slip.
+1. Click **Next** to open the next person.
+
+</Steps>
+
+The icons under a message cover the other cases:
+
+| Icon | When to use it |
+| --- | --- |
+| **I sent it** | You sent it yourself, without **Insert** |
+| **Copy** | You'd like to paste the words by hand |
+| **Skip** | This person doesn't need this step |
+| **Not on LinkedIn** | You couldn't find them there |
+
+When someone writes back, open their profile, click **They replied**, paste or type what they said and click **Save reply**. It goes on their timeline and stops the follow-ups, so nobody gets a nudge after they've answered. After a connection request, the panel asks whether they accepted. Pick **Accepted** or **Not yet**.
+
+<Aside type="note">
+A connection note on LinkedIn holds 300 letters. The panel tells you if yours is longer, and it won't insert a message into a chat with someone else.
+</Aside>
+
 ## Gmail and Outlook
 
-In Gmail and Outlook on the web, open the side panel on an email. **People in this email** shows each sender and recipient, with their record when they are in Omniscient and **Save** when they are new.
+In Gmail, open the side panel on an email. **People in this email** shows each sender and recipient, with their record when they are in Omniscient and **Save** when they are new.
+
+In Outlook on the web, the extension adds your team's templates to the message you're writing.
 
 ## Save a company from its website
 
@@ -91,18 +129,24 @@ On any company's own website, the panel shows the company, whether it's in Omnis
 
 ## Add your team's templates to a message
 
-Your team's message templates show wherever you write to someone: LinkedIn messages, connection notes, InMail, Gmail and Outlook on the web.
+Your team's message templates are there wherever you write to someone.
+
+**On LinkedIn**, everything is in the side panel:
 
 <Steps>
 
-1. Click into the message box and click **Templates**.
-1. Use **Search templates** to find one. The ones your team uses most show first.
-1. Pick a template. It goes into the box with fields like `{{first_name}}` filled in from the record.
-1. Read it, change it if you like and send it yourself.
+1. Open the person's profile and press **Message** on LinkedIn, or start a connection request with a note.
+1. In the panel's **Message** box, write your own words or click **Templates** and pick one. Fields like `{{first_name}}` are filled in for you.
+1. Click **Insert**. The words go into the box you opened on LinkedIn.
+1. Read it, then press Send yourself.
 
 </Steps>
 
-A field with no value stays as `{{company}}`, so you can spot it before you send. After you send a LinkedIn message, click **Log it** to save it on the person's timeline.
+After you send, the message is logged on the person's timeline. If they aren't in Omniscient yet, the panel offers **Save and log**.
+
+**In Gmail and Outlook on the web**, click into the message you're writing, then click **Templates** in the bottom corner. Use **Search templates** to find one, and pick it to drop it into the email. If the template has a subject and yours is empty in Gmail, that's filled in too.
+
+A field with no value stays as `{{company}}`, so you can spot it before you send.
 
 ### Write templates
 
@@ -136,6 +180,7 @@ The extension never sends a LinkedIn message, connection request, InMail or emai
 ## Next steps
 
 <CardGrid>
-  <LinkCard title="Workflows" href="/otto/workflows/" description="Follow up by email with the people you saved." />
+  <LinkCard title="Ideal customer" href="/settings/ideal-customer/" description="Describe who you sell to, so people get a fit score." />
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Follow up with the people you saved." />
   <LinkCard title="Companies and people" href="/crm/companies-and-people/" description="Where saved people land." />
 </CardGrid>

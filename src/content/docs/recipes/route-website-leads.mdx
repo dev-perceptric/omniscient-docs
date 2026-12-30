@@ -1,6 +1,6 @@
 ---
 title: "Send website leads to the right rep"
-description: "Set the assignment rule, put an Omniscient form on your website or connect your form tool's webhook, and check that each lead opens an opportunity with an owner."
+description: "Set the assignment rule, put a form on your website or connect your own form tool, and check that each lead opens an opportunity with an owner."
 sidebar:
   label: "Route website leads"
 ---
@@ -37,7 +37,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. **Or connect your form tool**
 
-   Already use Typeform, Webflow or Zapier? Click **New webhook**, name it, click **Copy address** and paste it into the tool's webhook settings. Click **Copy example** to test it with a sample call.
+   Already use Typeform, Tally, Jotform or Webflow? Under **Connected forms**, click **Connect a form tool** and pick your forms, with nothing to paste. For any other tool, like Zapier, click **New webhook**, name it, click **Copy address** and paste it into the tool's webhook settings. Click **Copy example** to test it with a sample call.
 
    ![The Webhooks section with Copy address and Copy example](../../../assets/shots/crm/capture.webp)
 
@@ -49,7 +49,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. **Follow up fast**
 
-   Build a workflow that starts on **Record created** for new opportunities from your form, and sends the first reply from the owner's mailbox. See [Run a workflow after a meeting](/recipes/workflow-after-a-meeting/) for how to build one.
+   Build a workflow with the trigger **Record created** and **Opportunities** under **Records**. Use **Conditions** to keep it to leads from your form, then add an email that sends the first reply from the owner's mailbox. Fast answers help, because people are still thinking about you. See [Run a workflow after a meeting](/recipes/workflow-after-a-meeting/) for how to build one.
 
    ![The workflow editor](../../../assets/shots/otto/workflow-editor.webp)
 

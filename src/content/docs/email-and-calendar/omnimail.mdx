@@ -1,0 +1,94 @@
+---
+title: "OmniMail and Business Mail"
+description: "OmniMail is a full inbox inside Omniscient for mailboxes on your own domain, with the customer's record beside every thread. See who has it and how it works."
+sidebar:
+  label: "OmniMail"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+OmniMail is a full inbox inside Omniscient: folders, search, drafts and rules, with the customer's record beside each thread. It works with **Business Mail**, an add-on that gives your team mailboxes on your own domain, like `dana@acme.com`.
+
+If you use Gmail, Outlook or another mail provider, you don't need it. Your email already syncs, and you can read and answer it from [Emails](/email-and-calendar/email/) and from each record.
+
+## Who has it
+
+OmniMail shows in the app picker at the top of the sidebar once two things are true: your workspace has Business Mail, and you have a mailbox on it or belong to a shared inbox.
+
+| | |
+| --- | --- |
+| Price | $2.75 a mailbox a month billed yearly, or $3.50 billed monthly, on top of your plan |
+| Space | 30 GB a mailbox |
+| During your trial | Up to 3 mailboxes |
+| Who turns it on | Owners and admins |
+
+## Turn it on
+
+<Steps>
+
+1. Go to **Settings**, then **Plans & billing**, and click **Add Business Mail**.
+1. Open **Settings**, then **Business Mail**, and click **Add domain**. Omniscient lists the DNS records to add where you bought the domain, each with a copy button.
+1. Wait for the domain to say **Ready**. While it says **Waiting for DNS**, Omniscient checks it again every minute.
+1. Click **Add mailbox**, choose the person and type their address.
+
+</Steps>
+
+On the same page you can set up:
+
+- **Shared inboxes**: one mailbox a few people work from together, like `support@`. They don't cost extra.
+- **Groups**: one address that delivers to several mailboxes.
+- More addresses for a mailbox, and alias domains whose mail lands in the same mailboxes.
+- **Held mail**: messages and files the virus scanner stopped, which you can release or delete.
+
+## Bring your old mail
+
+First connect your old mailbox in **Settings**, then **Mail & calendar**. In OmniMail, click **Move mail** under the folders and pick it. The window shows the progress, and you can keep working while it runs.
+
+To read the mailbox on your phone or in a desktop mail program, click **Mail apps** and name the device. You get a password for that device alone, so you can cut off a lost phone without changing anything else. The password shows once.
+
+## Read and sort
+
+Pick a folder on the left, then a thread. On a wide screen, the panel on the right shows the person, their company, the open opportunity and the next meeting. A new sender can be saved from there, and so can the thread, with **Save as note** or **Add mail as task**.
+
+| Button | What it does |
+| --- | --- |
+| **Snooze** | Hides the thread until a time you pick, then brings it back |
+| **Archive**, **Spam**, **Trash** | Move it out of the inbox |
+| **Block sender** | Drops their mail from now on |
+| **Star**, **Mark unread** | Keep it in sight |
+| **Move to** | Puts it in another folder |
+
+The search box covers the open mailbox. Click **Search filters** to look by sender, subject, dates, folder, files, unread or starred.
+
+In a shared inbox, each thread has an **Assignee** and notes only your team sees, so two people don't answer the same email.
+
+## Write and send
+
+Click **New email**. Drafts save as you type.
+
+- **Recall** pulls a message back during the first seconds after you send. Set that window, from 10 seconds to 10 minutes, under **Signature and recall**. After that, you can still recall mail to a teammate they haven't read.
+- **Send later** holds the message until the time you pick.
+- **Track opens** tells you when it's opened.
+- **Send to a list** sends one copy each to a [people list](/crm/companies-and-people/#lists) or a CSV, up to 2,000 people. **Mail merges** under the folders shows how each one is going.
+- **Attach files** takes up to 28 MB a message. Bigger files, up to 1 GB, go out as a link that works for 7, 14 or 30 days, with a password if you want one.
+- **Sign** and **Encrypt** protect a message with PGP or S/MIME. Set up your keys in **Mail security**.
+
+## Rules and time away
+
+Click **Mail rules** under the folders. **Filters** move, label, forward or mark mail as it arrives. **Vacation reply** answers for you between two dates. **Forwarding** and **Blocked** have their own tabs.
+
+## Turn it off
+
+An owner or admin can turn off Business Mail in **Plans & billing**. Mail keeps working for 30 days.
+
+<Aside type="caution">
+After those 30 days, the mailboxes and their mail are deleted. Click **Download mailbox** for each one in **Settings**, then **Business Mail**, before then. The same 30 days start when a trial ends without a plan.
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Calendar and booking links" href="/email-and-calendar/calendar-and-booking/" description="The calendar that comes with each mailbox." />
+  <LinkCard title="Email" href="/email-and-calendar/email/" description="Email from Gmail, Outlook and other providers." />
+  <LinkCard title="Mailboxes for outreach" href="/settings/mailboxes/" description="The mailboxes your workflows send from." />
+</CardGrid>

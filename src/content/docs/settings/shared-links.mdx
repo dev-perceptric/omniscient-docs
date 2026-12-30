@@ -1,0 +1,43 @@
+---
+title: "Shared links settings"
+description: "Share a read-only page of a company, person or opportunity with someone outside your workspace, choose what it shows, and end the link when you want."
+sidebar:
+  label: "Shared links"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+A shared link is a read-only page of one record for someone without an Omniscient account, like a partner or a client. **Settings**, then **Shared links** lists every link your workspace has made.
+
+**Address:** `/settings/shared` **Who:** everyone whose role can export records can make a link
+
+## Share a record
+
+<Steps>
+
+1. Open the record, then its menu, and click **Share link**.
+1. Click **New link** and give it a **Name**, so you remember who it's for.
+1. Under **Works for**, pick 7, 30 or 90 days, or **Never expires**. It starts at 30 days.
+1. Tick the fields, notes and files the page should show. You can include up to 50 of each.
+1. Create the link and copy it right away. It's shown once.
+
+</Steps>
+
+The page only shows what you ticked, with your logo and colors from [Brand](/settings/brand/). Fields that hold a teammate, a file, a link to another record or raw data can't be shared.
+
+## See and end links
+
+Each link shows how many times it was viewed and when it was last opened. Views also show on the record's **Activity** tab. A link past its date is marked **Expired**.
+
+Delete a link to stop it working. The person who made it can do that, and so can owners and admins. In Settings, you can tick several and delete them together.
+
+<Aside type="caution">
+Anyone who has the link can open the page. Pick an end date, and share only the fields the person needs.
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Record pages" href="/crm/record-pages/" description="The record menu and its tabs." />
+  <LinkCard title="Brand" href="/settings/brand/" description="The logo and colors on shared pages." />
+</CardGrid>

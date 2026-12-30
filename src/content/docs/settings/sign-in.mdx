@@ -1,6 +1,6 @@
 ---
 title: "Sign-in settings"
-description: "Settings, Sign-in: require two-step for everyone, pick the ways people can sign in, set session length, verify domains, set up SAML single sign-on and SCIM, make invite links and read the audit log."
+description: "Settings, Sign-in: ask everyone for two-step, pick ways to sign in, limit networks and countries, set up single sign-on and SCIM, and make invite links."
 sidebar:
   label: "Sign-in"
 ---
@@ -9,9 +9,9 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 **Settings**, then **Sign-in** sets the rules everyone in the workspace signs in by. For the step-by-step setup of SSO, see [Sign-in rules and SSO](/workspace/sign-in-rules-and-sso/).
 
-**Address:** `/settings/signin` **Who:** owners and admins only. Members don't see this page.
+**Address:** `/settings/signin` **Who:** owners and admins. An admin whose role leaves out **Security and sign-in** doesn't see it.
 
-**Plan:** these are admin controls, on Enterprise. On a lower plan, or during the Pro trial, the page shows "Admin controls come with Enterprise" with **Upgrade**, and **Invite links** below it. If sign-in rules are already on, a **Turn off** button sets them back to the defaults: no two-step for everyone, every way in, no session limit and no "only SSO" domain. Rules you set before keep working until you turn them off.
+**Plan:** these are admin controls, on Enterprise. On a lower plan, or during the Pro trial, the page shows "Admin controls come with Enterprise" with **Upgrade**, and **Invite links** below it, because invite links work on every plan. If sign-in rules are already on, a **Turn off** button sets them back to the defaults: no two-step for everyone, every way in, no session limit and no "only SSO" domain. Networks and access rules you added stay listed, and you can remove them. Rules you set before keep working until you turn them off.
 
 ![Settings, Sign-in, with two-step, ways to sign in and session length](../../../assets/shots/workspace/sign-in-rules.webp)
 
@@ -27,18 +27,44 @@ You must use two-step yourself before you can turn this on, so you can't lock yo
 
 ## Ways to sign in
 
-"What this workspace accepts."
+"Sign-in methods for this workspace"
 
 Tick the ways people may sign in: **Google**, **Microsoft**, **Apple**, **Email code**, **Password**, **Passkey** and **Company SSO**. All are on by default, except **Company SSO**, which shows **Not set up** until you connect it. You must keep at least one: "Keep at least one way in."
 
 ## Session length
 
-"How long before people sign in again."
+"Time before people sign in again"
 
 | Choice | |
 | --- | --- |
 | **No limit** | The default. People stay signed in until they sign out. |
 | **8 hours**, **1 day**, **7 days**, **30 days** | People sign in again after this long |
+
+## Networks
+
+"Allowed networks for sign-in and mail apps"
+
+With no networks listed, the page shows **Any network** and people can open the workspace from anywhere. Add your office or VPN address, and it only opens from there.
+
+<Steps>
+
+1. Click **Add range**. Your own address is filled in.
+1. Type an **Address or range**, like `203.0.113.0/24`, and a **Name** like Office.
+1. Tick **Sign-in**, **Mail apps** or both, then click **Add**.
+
+</Steps>
+
+Someone outside the list sees "This workspace only opens from its own networks."
+
+## Access rules
+
+"Block or ask for two-step by country or device"
+
+Click **Add rule** and pick **Block sign-in** or **Ask for two-step**. Type two-letter country codes in **Countries**, like DE, FR, and tick the **Devices** it covers: **Computers**, **Phones** or **Tablets**. Click **Add**.
+
+<Aside type="note">
+Omniscient won't save a network or rule that would lock you out yourself. You see "This would sign you out too. Add a range or rule that lets you in first."
+</Aside>
 
 ## Domains and single sign-on
 
@@ -48,8 +74,8 @@ Tick the ways people may sign in: **Google**, **Microsoft**, **Apple**, **Email 
 
 1. Add your company's domain. Omniscient shows a **TXT name** and a **TXT value** with copy buttons.
 1. Add that TXT record in your domain's DNS settings, then verify. Omniscient says "*domain* is verified" and the row shows **Verified**.
-1. Click **Connect** for SSO. Copy the details into your identity provider as a SAML app: "Add Omniscient as a SAML app in your identity provider with these."
-1. Paste the **Metadata URL from your identity provider**, like `https://acme.okta.com/app/…/sso/saml/metadata`. Omniscient says "Single sign-on is on for *domain*", and the row shows **SSO**.
+1. Click **Set up SSO**. Copy the details into your identity provider as a SAML app: "Add Omniscient as a SAML app in your identity provider with these."
+1. Paste the **Metadata URL from your identity provider**, like `https://acme.okta.com/app/…/sso/saml/metadata`, and click **Connect**. Omniscient says "Single sign-on is on for *domain*", and the row shows **SSO**.
 
 </Steps>
 
@@ -65,7 +91,7 @@ A verified domain belongs to one workspace. Free mail domains like gmail.com can
 
 "Okta and Entra add and remove members."
 
-Make a SCIM key, named in the **Name this key** box. Copy the **Base URL** and the key into Okta or Entra. The key is shown once: "It won't show again." **Revoke** stops a key. People your identity provider removes leave the workspace like a removal in **Members**.
+Click **Make key** and give it a name. Copy the **Base URL** and the key into Okta or Entra. The key is shown once: "It won't show again." **Revoke** stops a key. People your identity provider removes leave the workspace like a removal in **Members**. Groups come over as [teams](/settings/members/#teams).
 
 ## Invite links
 
@@ -75,15 +101,12 @@ Pick the **Role** (**Member** or **Admin**) and when it **Expires**, then make t
 
 ## Audit log
 
-"Members' sign-ins and security changes."
-
-A list of sign-ins, new devices, two-step changes and setting changes by everyone in the workspace. Click **Download CSV** to save it.
-
-![The Audit log on Settings, Sign-in, with sign-ins and security changes](../../../assets/shots/workspace/audit-log.webp)
+The log of sign-ins and changes moved to its own page. Open **Settings**, then **Security** under **Workspace**. It now covers record changes too, and you can search it. See [Workspace security](/settings/workspace-security/#activity).
 
 ## Related
 
 <CardGrid>
   <LinkCard title="Sign-in rules and SSO" href="/workspace/sign-in-rules-and-sso/" description="The how-to guide." />
+  <LinkCard title="Workspace security" href="/settings/workspace-security/" description="The activity log and apps that sign in with Omniscient." />
   <LinkCard title="Security" href="/settings/security/" description="Your own two-step and passkeys." />
 </CardGrid>

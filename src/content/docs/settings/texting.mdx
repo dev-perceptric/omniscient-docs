@@ -1,0 +1,61 @@
+---
+title: "Texting settings"
+description: "Get phone numbers for your team, choose who texts from each one, set a daily limit, and learn how STOP replies and quiet hours are handled for you."
+sidebar:
+  label: "Texting"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+A short text can reach people who miss your emails. This page holds the numbers your team texts from, both in workflows and from a person's record.
+
+**Address:** `/settings/texting` **Who:** everyone can see it. Owners and admins add and change numbers.
+
+<Aside type="note">
+If the page says "Text steps are dry runs for now." or "Text steps are dry runs until texting goes live.", workflows still run, but their text steps don't send anything. You can build and check your workflow in the meantime.
+</Aside>
+
+## Buy a number
+
+When texting is set up for your workspace, owners and admins can buy numbers here.
+
+<Steps>
+
+1. Under **Sending**, check the **Country**, because numbers are bought there.
+1. Click **Buy a number** and search by area code. A local code can help, since people are more likely to trust it.
+1. Pick a number and confirm. It's billed each month.
+1. Choose who uses it: one teammate, or **Shared by the team**.
+
+</Steps>
+
+A workflow texts from the sender's own number when they have one, and from the shared number otherwise. Your team can have one number for each person, plus one to share. A trial covers one number, and buying one needs a plan or a trial.
+
+### US numbers need registering
+
+Phone companies in the US only deliver business texts from registered numbers. This is called 10DLC, and each number shows where its registration stands. It can feel slow, so it's a good idea to start before you need it. **Check again** looks for news.
+
+## Limits and quiet hours
+
+- **Texts per number a day** starts at 200. You can set anything from 1 to 2,000.
+- Workflow texts go out in the sender's working hours, and never before 8 AM or after 9 PM where the person is.
+- Without a plan, workflow texts wait until you pick one.
+
+## When people reply
+
+Replies show on the person's **Texts** tab and in your [Inbox](/automations/inbox/), and they stop the person's workflows just like an email reply does.
+
+Someone who texts STOP is added to [Do not contact](/settings/outreach-rules/#do-not-contact) for texts right away. If they text START later, they're taken off again.
+
+## Remove a number
+
+**Remove** stops a number from sending, and texts already sent stay on each person. You can bring it back with **Use this number again**.
+
+Once a number is ready, try one friendly text step in a workflow and see who writes back.
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Workflows" href="/otto/workflows/#linkedin-steps-and-texts" description="Add a text step." />
+  <LinkCard title="Templates settings" href="/settings/templates/" description="Save texts your team reuses." />
+  <LinkCard title="Outreach rules and Do not contact" href="/settings/outreach-rules/" description="Who can be contacted." />
+</CardGrid>

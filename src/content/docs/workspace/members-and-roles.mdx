@@ -1,13 +1,13 @@
 ---
 title: "Members and roles"
-description: "What owners, admins and members can do in Omniscient, how seats work, and how to change roles, sign people out or remove them."
+description: "What owners, admins and members can do in Omniscient, how your own roles and teams work, and how to change roles or remove someone from the team."
 sidebar:
   label: "Members and roles"
 ---
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Everyone in a workspace shares the CRM. Each person has one role, and on Pro and Enterprise each person also has a seat type. Manage both in **Settings**, then **Members**.
+Everyone in a workspace shares the CRM. Each person has one role, and you can group people into teams. Manage both in **Settings**, then **Members**.
 
 ## Roles
 
@@ -35,24 +35,29 @@ Everyone in a workspace shares the CRM. Each person has one role, and on Pro and
 | Make someone else the owner | Yes | No | No |
 | Delete the workspace | Yes | No | No |
 
+## Your own roles
+
+When Admin and Member don't quite fit, make a role of your own under **Roles**. You could let contractors edit records but not export lists, or give one person billing and nothing else.
+
+Each role has a level. A **Member** level role covers records only. An **Admin** level role can also cover areas like members, billing, mailboxes, integrations, the data model or security. See [Members settings](/settings/members/#roles) for each permission.
+
+A role can also keep a single field hidden or read-only. See [Field permissions](/workspace/roles-and-permissions/#field-permissions).
+
+## Teams
+
+A team is a group of people, like Sales or Customer success. Make one under **Teams** in **Settings**, then **Members**. You can set targets for a team, and if your workspace has shared inboxes or calendars on its own mail, pick which teams use them.
+
 ## Seats
 
-On Pro and Enterprise, each person has a **Seller seat** or a **Free seat**.
-
-- **Seller seat**: the full plan, for people who sell.
-- **Free seat**: for teammates who only view records or log their own email and meetings. Free seats cost nothing.
-
-Admins pick a person's seat in the menu next to their name. See [Plans and billing](/workspace/plans-and-billing/).
+Each person who joins gets a paid seat with the full plan. See [Plans and billing](/workspace/plans-and-billing/).
 
 ## Change a role
 
-Pick **Member** or **Admin** in the menu next to the person's name. The owner's role can't be changed here.
+Pick **Member**, **Admin** or one of your own roles in the menu next to the person's name. The owner's role can't be changed here, and someone else has to change yours.
 
 ## Hand the workspace to a new owner
 
 The owner clicks **Make owner** (the crown) next to a teammate who has joined, then confirms. That person becomes the owner, and the old owner becomes an admin. See [Members settings](/settings/members/#make-someone-else-the-owner).
-
-![Settings, Members, with each teammate's seat, role and the buttons to sign out or remove them](../../../assets/shots/workspace/members.webp)
 
 ## Sign someone out
 
@@ -60,9 +65,11 @@ Click **Sign out everywhere** next to a person to end all their sessions. They s
 
 ## Remove someone
 
-Click **Remove from workspace** next to the person and confirm. Their mailboxes are disconnected and the emails they brought in are deleted. The companies, people, notes and opportunities they worked on stay with the team.
+Click **Remove from workspace** next to the person. If they own people, companies or workflows, pick a teammate under **Move *name*'s leads to**, so no lead is left without an owner. Then click **Remove**. Their workflows carry on under the new owner.
 
-To leave a workspace yourself, click **Leave workspace** next to your own name. Your mailboxes in that workspace are disconnected.
+Their mailboxes and LinkedIn get disconnected, and the emails they brought in are deleted. Records, notes and deals stay with the team.
+
+To leave a workspace yourself, click **Leave workspace** next to your own name. Your mailboxes and LinkedIn in that workspace get disconnected. Your people and companies are then left with no owner, so hand them over first.
 
 ## Pending invites
 
@@ -73,5 +80,5 @@ Invites that haven't been used yet show with **Invite sent**. Click **Send again
 <CardGrid>
   <LinkCard title="Roles and permissions" href="/workspace/roles-and-permissions/" description="The full grid of who can do what." />
   <LinkCard title="Sign-in rules and SSO" href="/workspace/sign-in-rules-and-sso/" description="Require two-step, limit sign-in methods and connect SSO." />
-  <LinkCard title="Plans and billing" href="/workspace/plans-and-billing/" description="Prices, seats and the free trial." />
+  <LinkCard title="Plans and billing" href="/workspace/plans-and-billing/" description="Prices and the free trial." />
 </CardGrid>

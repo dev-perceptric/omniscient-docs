@@ -1,13 +1,13 @@
 ---
 title: "Claude, ChatGPT and Cursor"
-description: "Connect Claude, ChatGPT, Cursor or any MCP app to Omniscient with one click, so you can work with your CRM, email, calendar and Books from your AI app."
+description: "Connect Claude, ChatGPT, Cursor or any MCP app to Omniscient with one click, so you can work with your CRM, email and calendar from your AI app."
 sidebar:
   label: "Claude, ChatGPT and Cursor"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Already work in Claude, ChatGPT or Cursor? Connect it to Omniscient, and it can find records, read their notes, open opportunities and update fields for you. If you allow it, it can also read and send email, plan meetings, work in Books and help run your workspace settings.
+Already work in Claude, ChatGPT or Cursor? Connect it to Omniscient, and it can find records, read their notes, open opportunities and update fields for you. If you allow it, it can also read and send email, plan meetings and help run your workspace settings.
 
 ## At a glance
 
@@ -17,7 +17,7 @@ Already work in Claude, ChatGPT or Cursor? Connect it to Omniscient, and it can 
 | **Who connects** | Anyone can start it. An owner or admin clicks **Allow**. |
 | **Direction** | Both ways. The app reads records and, when you agree, writes them. |
 | **How often** | Each time you ask the app |
-| **What it can do** | Work with records, notes, tasks, meetings and files. With your OK on the approve page: email, calendar and bookings, Books and workspace settings. |
+| **What it can do** | Work with records, notes, tasks, meetings and files. With your OK on the approve page: email, calendar and bookings, and workspace settings. |
 | **What it can't do** | Touch LinkedIn or contracts, or do anything the person who approved it can't do |
 | **Disconnect** | **Revoke** next to the app's key in **Settings**, then **Integrations**, then **Developers** |
 
@@ -28,7 +28,7 @@ Already work in Claude, ChatGPT or Cursor? Connect it to Omniscient, and it can 
 1. In Omniscient, go to **Settings**, then **Integrations**, and open **Developers**. Copy the address under **MCP server**.
 1. In your AI app, add a connector (Claude), an app (ChatGPT) or an MCP server (Cursor), and paste the address.
 1. The app sends you to Omniscient's approve page. Sign in if asked.
-1. An owner or admin picks what the app may do, then clicks **Allow**. Reading records is always on, and email, calendar, Books and settings start off.
+1. An owner or admin picks what the app may do, then clicks **Allow**. Reading records is always on, adding and updating records starts on, and email, calendar and settings start off.
 
 </Steps>
 
@@ -45,7 +45,7 @@ The connection shows as a key named after the app, like "Claude (MCP)", under **
 - "Find 30 minutes next week when Priya and I are both free, and invite her." (needs calendar access)
 - "Draft a reply to the last email from Harbor Bank." (needs email access)
 
-A well-behaved app asks you before it changes anything. Omniscient's server tells it to.
+A well-behaved app tells you exactly what will change and waits for your yes. Omniscient's server asks it to.
 
 ## How changes are kept safe
 

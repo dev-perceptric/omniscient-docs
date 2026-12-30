@@ -20,6 +20,7 @@ The API calls people "contacts". A contact is one person with one email address.
   "lifecycle": "customer",
   "title": "VP Operations",
   "phone": "+1 555 0142",
+  "owner_id": "f0e1d2c3-b4a5-4f6e-8d7c-9b0a1f2e3d4c",
   "fields": { "title": "VP Operations", "phone": "+1 555 0142", "city": "Boston" },
   "last_activity_at": "2026-11-17T15:20:00+00:00",
   "created_at": "2026-10-02T09:12:44+00:00"
@@ -35,6 +36,7 @@ The API calls people "contacts". A contact is one person with one email address.
 | `lifecycle` | string or null | Where they are with you, like `lead` or `customer` |
 | `title` | string or null | Their job title. The same value as `fields.title`. |
 | `phone` | string or null | Their phone. The same value as `fields.phone`. |
+| `owner_id` | string or null | The owner's user id. See [GET /owners](/api-reference/owners/). |
 | `fields` | object | Every custom field value, by key |
 | `last_activity_at` | string or null | The last email or meeting with them |
 | `created_at` | string | When they were added |
@@ -55,6 +57,7 @@ GET https://app.tryomniscient.com/api/v1/contacts
 | --- | --- | --- |
 | `email` | string | Only the person with this email. Case doesn't matter. |
 | `account_id` | string | Only people at this company |
+| `owner_id` | string | Only people this teammate owns. Send a user id from [GET /owners](/api-reference/owners/), or `none` for the ones without an owner. |
 | `limit` | number | 1 to 100, default 50 |
 | `offset` | number | Rows to skip, default 0 |
 
@@ -76,6 +79,7 @@ curl "https://app.tryomniscient.com/api/v1/contacts?email=maya@lumenhealth.examp
       "lifecycle": "customer",
       "title": "VP Operations",
       "phone": null,
+      "owner_id": "f0e1d2c3-b4a5-4f6e-8d7c-9b0a1f2e3d4c",
       "fields": { "title": "VP Operations" },
       "last_activity_at": "2026-11-17T15:20:00+00:00",
       "created_at": "2026-10-02T09:12:44+00:00"
@@ -123,6 +127,7 @@ POST https://app.tryomniscient.com/api/v1/contacts
 | `phone` | string | No | Phone, up to 40 characters |
 | `company` | string | No | Company name, used when Omniscient makes the company |
 | `domain` | string | No | Company website, like `lumenhealth.example.com`. Left out, Omniscient uses the email's domain. |
+| `owner_id` | string or null | No | A teammate's user id. Send `null` to clear the owner. |
 | `fields` | object | No | Custom field values by key |
 | `source` | string | No | Your system's name, like `claritia`. With `external_id`, it stores your id on the person. |
 | `external_id` | string | No | The person's id in your system |
@@ -154,6 +159,8 @@ curl -X POST https://app.tryomniscient.com/api/v1/contacts \
 
 - On a new person, every value you send is saved.
 - On an existing person, only empty fields are filled. A name, title or field value already there stays as it is.
+- `owner_id` is the one value that changes even when it is already set. Leave it out and an existing person keeps their owner.
+- A new person without an `owner_id` belongs to the person who made the key.
 - Keys in `fields` that your workspace doesn't have are dropped. When you send `title` or `phone`, Omniscient adds those two fields if they are missing.
 
 <Aside type="tip">
@@ -166,6 +173,8 @@ To change a value that is already set, use the [MCP tool](/api-reference/mcp-too
 | --- | --- | --- |
 | 400 | `bad_request` | `email is required and must be valid` |
 | 400 | `bad_request` | `account_id must be an id.` |
+| 400 | `bad_request` | `owner_id must be a teammate's id or none.` when you list |
+| 400 | `bad_request` | `owner_id must be a teammate's id or null` or `Unknown owner` when you write |
 | 400 | `bad_request` | `Send a JSON object.` or `That isn't valid JSON.` |
 | 401 | `unauthorized` | The key is missing or revoked |
 | 403 | `forbidden` | `This key can't write.` |

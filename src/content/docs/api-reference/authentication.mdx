@@ -13,7 +13,7 @@ Every call to the API carries a key. There are three ways to get one, and all th
 | --- | --- | --- |
 | API key | Your own scripts and servers | An owner or admin makes it in **Settings** |
 | Connect button | Claritia and Arrowsterr | An owner or admin clicks **Allow** on the approve page |
-| OAuth | Claude, ChatGPT, Cursor and other MCP clients | An owner or admin clicks **Allow** on the approve page |
+| OAuth | Claude, ChatGPT, Cursor and other MCP clients | An owner or admin picks what the app may do and clicks **Allow** |
 
 ## API keys
 
@@ -30,7 +30,7 @@ Only owners and admins can make and revoke keys. Members see the message "Only o
 
 A key looks like `omn_` followed by 40 characters. Omniscient stores only a SHA-256 fingerprint of it, so nobody can show it to you again. If you lose a key, revoke it and make a new one.
 
-Keys made in **Settings** can read and write. Each key acts as the person who made it: notes it adds are written by that person. If that person leaves the workspace, `POST /notes` fails with `the key's maker left the workspace; make a new key`.
+Keys made in **Settings** can read and write. Each key acts as the person who made it: notes it adds are written by that person, and answers leave out fields that [field permissions](/workspace/roles-and-permissions/) hide from them. If that person leaves the workspace, `POST /notes` fails with `the key's maker left the workspace; make a new key`.
 
 ### Send the key
 
@@ -121,8 +121,12 @@ Rules:
 - Only public clients with PKCE (S256). Codes last 10 minutes and work once.
 - Return addresses can be `https` addresses, a `localhost` port or an app scheme. Up to 10 per app.
 - The access token is a workspace API key named after the app, like "Claude (MCP)". It shows under **API keys** in **Developers**, and **Revoke** there disconnects the app.
-- The refresh token starts with `omr_`. Refreshing gives a new access token and a new refresh token. The old pair stops working.
-- The token reply carries `access_token`, `token_type` (`Bearer`), `refresh_token` and `scope` (`mcp`).
+- The refresh token starts with `omr_`. Refreshing gives a new access token and a new refresh token, and the old pair stops working. Send `client_id` with every refresh.
+- An access token lasts 1 hour. After that, calls get `401` with the code `token_expired`.
+- A refresh token lasts 30 days from its last use, so an app nobody uses for a month has to connect again.
+- Using an old refresh token again ends the connection, because it may have been copied.
+- The app acts as the person who approved it. It can only change records when that person's role can, and the connection ends when they leave the workspace.
+- The token reply carries `access_token`, `token_type` (`Bearer`), `expires_in` (seconds), `refresh_token` and `scope` (`mcp`).
 
 OAuth errors use the standard shape, `{"error": "...", "error_description": "..."}`:
 
@@ -134,6 +138,11 @@ OAuth errors use the standard shape, `{"error": "...", "error_description": "...
 | `invalid_grant` | `The code was issued to a different app or return address.` |
 | `invalid_grant` | `The code_verifier doesn't match.` |
 | `invalid_grant` | `The refresh token belongs to a different app.` |
+| `invalid_grant` | `This refresh token was already used. Connect again.` |
+| `invalid_grant` | `This connection was removed. Connect again.` |
+| `invalid_grant` | `This connection wasn't used for 30 days. Connect again.` |
+| `invalid_request` | `Send client_id with the refresh token.` |
+| `too_many_requests` | `Too many apps registered from this address. Try again in an hour.` |
 | `unsupported_grant_type` | `Use authorization_code or refresh_token.` |
 
 On the approve page, a person who isn't an owner or admin sees "Only owners and admins can connect apps." An app that doesn't use PKCE gets "The app must use PKCE with S256."
@@ -144,7 +153,10 @@ On the approve page, a person who isn't an owner or admin sees "Only owners and 
 | --- | --- | --- |
 | 401 | `unauthorized` | `Send your API key as: Authorization: Bearer omn_…` |
 | 401 | `unauthorized` | `That key doesn't work. It may have been revoked.` |
+| 401 | `token_expired` | `This access token expired. Renew it with the refresh token.` |
+| 401 | `unauthorized` | `The person who connected this app left the workspace. Connect again.` |
 | 403 | `forbidden` | `This key can't write.` |
+| 403 | `forbidden` | `Your role can't change records.` for a connected AI app |
 | 429 | `rate_limited` | `Up to 600 requests a minute per key.` |
 | 503 | `not_configured` | `The API isn't set up on this server yet.` |
 

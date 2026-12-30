@@ -1,0 +1,69 @@
+---
+title: "Workspace security"
+description: "Settings, Security under Workspace: search a year of changes and sign-ins, download them as a CSV, and let your team sign in to other apps with Omniscient."
+sidebar:
+  label: "Workspace security"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Open **Settings**, then **Security** under **Workspace**. "Activity, access and apps that sign in with Omniscient". There's another **Security** page under **You**, for [your own password and two-step](/settings/security/).
+
+**Who:** owners and admins. An admin whose role leaves out **Security and sign-in** doesn't see it.
+
+**Plan:** Enterprise. On other plans the page shows "Admin controls come with Enterprise" with **Upgrade**.
+
+## Activity
+
+"Every change and sign-in, kept a year"
+
+When something looks off, start here. The log shows who did what, from which device and country, and when.
+
+| Control | What it does |
+| --- | --- |
+| **Search activity** | Finds entries by what they say |
+| **Person** | Shows one teammate's activity, or **Everyone** |
+| **Area** | **All**, **Records**, **Settings**, **Members**, **Security**, **Integrations**, **Mail** or **Sign-ins** |
+| Dates | The last 24 hours, 7 days, 30 days, 90 days or year. It starts at 30 days. |
+| **Show changes** | Opens an entry to show the old and new values |
+| **Show more** | Loads older entries |
+| **Download CSV** | Saves up to 10,000 rows, with your filters applied |
+
+A tag marks changes that came through the API or an AI app, so you can tell them from ones a person made in Omniscient.
+
+<Aside type="tip">
+Lost track of a deal amount that changed? Set **Area** to **Records**, search for the opportunity and click **Show changes**. You see the old amount and who changed it.
+</Aside>
+
+## Apps signed in with Omniscient
+
+"Tools your team signs in to with its Omniscient account"
+
+If you run a wiki or another tool that supports single sign-on, your team can sign in to it with Omniscient. They get one less password, and people you remove from Omniscient can't sign in to it that way anymore.
+
+<Steps>
+
+1. Click **New app** and type a **Name**, like Wiki.
+1. Pick the **Type** your app asks for, **OpenID Connect** or **SAML**.
+1. Fill in what the app gives you. OpenID Connect needs its **Return addresses**. SAML needs its **Entity ID** and **ACS URL**, and you pick **Email** or **User ID** as the **Name ID**.
+1. Leave **Everyone in the workspace** on, or turn it off and pick **People** and **Teams**.
+1. Save, then copy the details Omniscient shows into your app.
+
+</Steps>
+
+For OpenID Connect, copy the **Client secret** right away, because it won't show again. If you lose it, edit the app and click **New client secret**. The old one stops working.
+
+For SAML, open the app again any time to copy its **Metadata URL**, **Sign-in URL**, **Entity ID** and **Certificate**.
+
+To stop an app, delete it. People can no longer sign in to it with Omniscient.
+
+<Aside type="note">
+Don't see **New app**? Write to [hello@tryomniscient.com](mailto:hello@tryomniscient.com).
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Sign-in" href="/settings/sign-in/" description="Two-step, networks, access rules and single sign-on." />
+  <LinkCard title="Roles and permissions" href="/workspace/roles-and-permissions/" description="Who can do what, and field permissions." />
+</CardGrid>

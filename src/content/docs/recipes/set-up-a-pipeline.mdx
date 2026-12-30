@@ -1,6 +1,6 @@
 ---
 title: "Set up a pipeline from scratch"
-description: "Make a pipeline with your own stages, add the fields your team tracks, open your first opportunities and save a board view."
+description: "Make a pipeline with your own stages, set what each stage needs, add the fields your team tracks, open your first opportunities and save a view."
 sidebar:
   label: "Set up a pipeline"
 ---
@@ -21,7 +21,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. **Edit the stages**
 
-   Open **Import / Export** and click **Edit stages**. Click **New pipeline** for a new one, or rename the default. Add a stage for each step a deal goes through, in order. Use **Move up** and **Move down** to sort them, and set each stage's **Win chance**.
+   Open **Import / Export** and click **Edit stages**. Click **New pipeline** for a new one, or rename the default. Add a stage for each step a deal goes through, in order. Under a stage, **Required fields** sets what must be filled in before an opportunity can move there. Use **Move up** and **Move down** to sort them, and set each stage's **Win chance**.
 
    Keep it short: five to seven stages, ending in a won stage and a lost stage.
 
@@ -39,21 +39,19 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. **Open your first opportunities**
 
-   Click **New** on Opportunities. Pick the company, the pipeline and the stage, and fill in the amount and close date. Or let them come in from your inbox, a form or an import.
+   Click **New** on Opportunities. Pick the company, the pipeline and the stage, and fill in the amount and close date. Or let them come in from a form, a booking link or an import. When a company's emails look like a sale, its page offers to open one for you.
 
    ![A new record dialog](../../../assets/shots/crm/new-company.webp)
 
 1. **Set a next step on each one**
 
-   Open an opportunity and fill in **Next step**, like "Send the security answers by Friday". Next steps live on the opportunity, so the board shows what's due.
+   Open an opportunity and fill in **Next step**, like "Send the security answers by Friday". Next steps live on the opportunity, so the board shows what's due. For work with a date and an owner, add a [task](/crm/tasks/) on the opportunity.
 
    ![An opportunity's record page with stage, amount and next step](../../../assets/shots/crm/opportunity-record.webp)
 
 1. **Save a board view for the team**
 
-   Click **Display**, pick **Kanban**, and set **Lanes by** to the stage. Filter it to the pipeline. Click **Save as view** and name it, like "New business board". The view shows as a tab for everyone. The board needs Pro or Enterprise.
-
-   ![The Display menu with Kanban and Lanes by](../../../assets/shots/crm/display-menu.webp)
+   Click **Display**, pick **Kanban**, and set **Lanes by** to the stage. Filter it to the pipeline. Click **Save as view** and name it, like "New business board". Every plan has the board.
 
 1. **Star it**
 
@@ -72,5 +70,6 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 <CardGrid>
   <LinkCard title="Opportunities and pipelines" href="/crm/opportunities-and-pipelines/" description="Everything about pipelines." />
+  <LinkCard title="Targets" href="/settings/targets/" description="Set what each rep aims to close." />
   <LinkCard title="Review your pipeline each week" href="/recipes/weekly-pipeline-review/" description="Keep it current." />
 </CardGrid>

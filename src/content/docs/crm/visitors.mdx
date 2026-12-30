@@ -1,0 +1,90 @@
+---
+title: "Website visitors"
+description: "See which companies visit your website, which ones match your ideal customer and who you could talk to there. Setup takes one script on your site."
+sidebar:
+  label: "Visitors"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+**Visitors** shows the companies that look at your website, the pages they read and how often they come back. Companies that match your ideal customer show as hot, so you can reach out while they're interested.
+
+You'll find **Visitors** under **CRM** in the sidebar. It comes with Pro and Enterprise, and the 14-day trial includes it.
+
+<Aside type="note">
+Visitors names companies and never the person who visited. Many visits come from home or phone networks that don't belong to a company, so it's normal to see fewer companies here than visits in your analytics.
+</Aside>
+
+## Set it up
+
+You add one short script to your website. An owner or admin can have Omniscient add it through Google Tag Manager, or you can paste it in yourself.
+
+<Steps>
+
+1. Open **Visitors** and click **Set up**.
+1. Type your **Website** and click **Next**.
+1. **If you use Google Tag Manager**, click **Connect**, sign in with Google, pick your **Container** and click **Add and publish**.
+1. **To add it yourself**, pick what your site is built with. Copy the script and put it where the table below says.
+1. Click **I added it**. Omniscient checks your site for the script. When it's there, open your site in a new tab so there's a first visit to count.
+
+</Steps>
+
+| Your site | Where the script goes |
+| --- | --- |
+| WordPress | The header box of a header and footer plugin, such as WPCode |
+| Webflow | **Site settings**, **Custom code**, **Head code**, then publish |
+| Shopify | **Online Store**, **Themes**, **Edit code**, in `theme.liquid` just before `</head>` |
+| Wix | **Settings**, **Custom code**, on all pages, in the head |
+| Squarespace | **Settings**, **Developer tools**, **Code injection**, in the header |
+| Framer | **Site settings**, **General**, **Custom code**, at the end of the head, then publish |
+| Google Tag Manager | A Custom HTML tag with the All Pages trigger, then submit and publish |
+| Anything else | The `<head>` of every page |
+
+The setup window shows **Working** once a visit has come in during the last day, and **Waiting for a visit** until then. If something's off, click **Check install** and it tells you what it found.
+
+## See who's hot
+
+**Visitors** has two tabs.
+
+**All** lists each company with its **Pages viewed**, **Visits** and when it was **Last seen**. Visits are kept for 90 days.
+
+**Hot** narrows that to companies worth a message now. A company is hot when it visited in the last 30 days and matches your [ideal customer](/settings/ideal-customer/) on industry, size, revenue and place. **Why now** says what stood out. Companies that looked at your pricing, demo or contact pages come first, along with those that came back more than once.
+
+If Omniscient can't tell what a company does or how big it is, it stays on **All**. If the **Hot** tab asks who your ideal customer is, describe them there. Later, you can change it from the menu under **Ideal customer**.
+
+## Find someone to talk to
+
+On the **Hot** tab, click **Find buyers** on a company. Omniscient suggests up to three people there who are likely to be involved in a purchase, with a reason for each, like "Fits who you sell to" or "Leads the company".
+
+- **Save to CRM** adds the person and their company.
+- **Leave out** drops a suggestion that isn't right.
+
+These are good guesses based on role and place. Nobody can tell which person was on your site, so it's better to write about their company's work than to say "I saw you on our website".
+
+Each new person with a verified work email uses one contact. See [what uses a contact](/otto/find-leads/#what-uses-a-contact).
+
+## Open a company
+
+Click a company to see its visits and the pages it read. From there you can:
+
+- Click **Add company** to save it to your CRM, or **Open company** if it's already there.
+- Click **Find people** to look for more people with Otto.
+- Click **Delete visits** to remove its history.
+
+## Manage the script
+
+The menu at the top of **Visitors** has **Set up**, **Copy script** and **New site key**. Owners and admins can use **New site key** if the old one ended up somewhere it shouldn't be. The old script stops working right away, so have the new one ready to paste.
+
+## What's kept
+
+- Page addresses are saved without the part after `?`, which can hold personal details.
+- Known bots aren't counted.
+- For visits from the EU, the EEA, the UK and Switzerland, the visitor's location isn't kept.
+
+## Related
+
+<CardGrid>
+  <LinkCard title="Ideal customer" href="/settings/ideal-customer/" description="Decide which companies count as hot." />
+  <LinkCard title="Scout" href="/otto/scout/" description="Find people who haven't visited yet." />
+  <LinkCard title="Companies and people" href="/crm/companies-and-people/" description="Where saved companies go." />
+</CardGrid>

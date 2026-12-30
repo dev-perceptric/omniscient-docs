@@ -1,6 +1,6 @@
 ---
 title: "Run a workflow after a meeting"
-description: "Build a workflow that starts when a meeting's notes arrive, sends a follow-up email from the owner's mailbox, waits for a reply and tells the owner."
+description: "Build a workflow that starts when a meeting's notes arrive, sends a follow-up from the owner's mailbox and tells them if nobody replies."
 sidebar:
   label: "Workflow after a meeting"
 ---
@@ -9,19 +9,19 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 **Goal:** after every external meeting, a follow-up email goes out from the meeting owner's mailbox, and the owner hears if nobody replies.
 
-**Time:** about 20 minutes. **Who:** owners and admins build workflows. Call notes must be on: see [Call notes settings](/settings/call-notes/).
+**Time:** about 20 minutes. **Who:** anyone whose role lets them edit. Sending needs a plan or a trial. Call notes must be on: see [Call notes settings](/settings/call-notes/).
 
 <Steps>
 
 1. **Make a new workflow**
 
-   Open **Workflows** in the sidebar and click **New workflow**. You can also start from a playbook and change it.
+   Open **Workflows** in the sidebar and click **New workflow**.
 
    ![The Workflows page with folders and workflows](../../../assets/shots/otto/workflows.webp)
 
 1. **Pick the trigger**
 
-   Click the **Trigger** card. In **Starts when**, pick **Meeting ended with notes**, so the workflow starts once notes arrive for a finished meeting. Under **Only if**, limit it to the meetings you want, like opportunities in an open stage.
+   Click the **Trigger** card. In **Trigger event**, pick **Meeting ended with notes**, so the workflow starts once notes arrive for a finished meeting. Under **Conditions**, limit it to the meetings you want, like opportunities in an open stage.
 
    A run is one person. For a meeting, each attendee gets their own run.
 
@@ -29,40 +29,30 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 1. **Add the follow-up email**
 
-   Click **+** under the trigger, then **Add an action**, then **Send email**. Write the **Subject** and the **Email**. Click a field name to drop it in, like `{{first_name|there}}`. Turn on **Reply in the same thread** to send it as a reply to your last email.
+   Click **Add an action** under the trigger, then **Send email**. In **Sends from**, keep **Each rep's own mailbox**, so it comes from the person's owner. Write the **Subject** and the **Email**. Use **Insert a field** for details like `{{first_name|there}}`, which says "there" when the first name is blank.
 
    Otto can draft it with **Draft**. You read it and click **Approve**.
 
-   ![A Send email step with the subject, email and Reply in the same thread](../../../assets/shots/otto/workflow-email-step.webp)
+   ![A Send email step open in the side panel](../../../assets/shots/otto/workflow-email-step.webp)
 
 1. **Wait for a reply**
 
-   Add a **Wait** step for 3 days. Then add a **Branch** on **They replied** in the last 3 days. A reply stops the run on its own. An out-of-office reply pauses it until the person is back.
-
-   ![The workflow editor with a wait and a branch](../../../assets/shots/otto/workflow-editor.webp)
+   Add a **Wait** step for 3 days. You don't need a branch for replies here, because a reply stops the run on its own. An out-of-office reply pauses it until the person is back.
 
 1. **Tell the owner**
 
-   On the **No** path, add **Notify owner**: `No reply from {{first_name}} after our meeting`. It shows in the app, and in Slack when Slack is connected.
-
-   ![The workflow editor with Notify owner on the No path](../../../assets/shots/otto/workflow-editor.webp)
-
-1. **Test it**
-
-   Click **Test** and pick a real record. The test shows what each step would do, without sending anything.
-
-   ![The workflow editor ready to test](../../../assets/shots/otto/workflow-editor.webp)
+   After the wait, add **Notify owner** with a message like `No reply from {{first_name}} after our meeting`. Only people who haven't answered get this far. The note shows in **Notices**, and in Slack when Slack is connected.
 
 1. **Turn it on and watch the runs**
 
-   Approve every email step, then click **Turn on**. Open **Runs** to see who is in it, the step they're on and how replies were tagged. A run that failed can be picked up with **Retry from the failed step**.
+   Approve the email, then click **Turn on**. If something's missing, like a connected mailbox, a short list shows you what to fix. Open **Runs** to see who is in it, the step they're on and how replies were tagged. A run that failed can be picked up with **Retry from the failed step**.
 
    ![Runs, with each person, their step and reply tags](../../../assets/shots/otto/workflow-runs.webp)
 
 </Steps>
 
 <Aside type="tip">
-Ask Otto to build it for you: "Make a workflow that emails attendees after a meeting with notes, waits 3 days, and tells the owner if they didn't reply." Otto drafts it, and you check and publish.
+Ask Otto to build it for you: "Make a workflow that emails attendees after a meeting with notes, waits 3 days, and tells the owner if they didn't reply." Otto drafts it, and you check it and turn it on.
 </Aside>
 
 ## Related

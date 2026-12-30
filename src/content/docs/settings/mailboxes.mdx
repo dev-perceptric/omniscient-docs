@@ -1,0 +1,96 @@
+---
+title: "Mailboxes, domains and sending limits"
+description: "Connect the mailboxes your workflows send from, check each domain's email records, and set daily limits and hours so your emails reach the inbox."
+sidebar:
+  label: "Mailboxes and domains"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Good outreach only works if it reaches the inbox. These four pages under **Settings**, then **Sending** help you get there: **Mailboxes**, **Team mailboxes**, **Domains** and **Limits and hours**.
+
+| Page | Address | Who |
+| --- | --- | --- |
+| Mailboxes | `/settings/mailboxes` | Everyone, for their own mailboxes |
+| Team mailboxes | `/settings/team-mailboxes` | Owners and admins |
+| Domains | `/settings/domains` | Owners and admins |
+| Limits and hours | `/settings/sending-limits` | Owners and admins |
+
+## Mailboxes
+
+This page lists the mailboxes you send from. The one marked **Main** is your everyday mailbox, which you connect in [Mail & calendar](/settings/mail-and-calendar/). The others are extra mailboxes used only for sending, so a busy campaign doesn't put your main address at risk.
+
+### Connect a mailbox
+
+<Steps>
+
+1. Click **Connect mailbox**.
+1. Sign in with Google or Microsoft, or fill in the details for another email service.
+
+</Steps>
+
+Have a lot of them? Click **Import mailboxes** and choose a CSV file from the company you bought them from. Omniscient tests each login before saving it, and tells you about any that couldn't be added. A box in that window keeps imported mailboxes to a low daily limit. It's ticked to begin with, and it's best to leave it on unless your provider allows more.
+
+### Read the list
+
+| Column | What it shows |
+| --- | --- |
+| Status | How it's doing, like "50 a day", "Warming, 20 a day", **Disconnected** or **Paused** |
+| Today | Workflow emails sent today |
+| Emails a day | Its daily limit. Type a number to change it, or leave it blank for the usual limit. |
+| Sent, Replied, Bounced, Unsubscribed | The last 30 days |
+
+A mailbox is **Paused** when more than 3% of its recent emails bounce. Try to find out where the bad addresses came from before you click **Resume**, because the bounces will come back otherwise.
+
+Deleting a mailbox also deletes the emails it brought in, so it's worth a second look first.
+
+## How many emails a mailbox sends
+
+| Mailbox | Usual limit a day | The most you can set |
+| --- | --- | --- |
+| Google Workspace or Microsoft | 100 | 1,500 |
+| Free Gmail | 50 | 400 |
+| Other email services | 100 | 500 |
+
+A newly connected mailbox starts at 20 emails a day and goes up by 10 each day until it reaches its limit. Emails leave a few minutes apart, the way a person would send them.
+
+<Aside type="tip">
+A good rule is up to 50 cold emails a day from each mailbox, and up to 3 mailboxes on each domain. Email services trust steady, modest senders more, so more of your emails get seen.
+</Aside>
+
+## Team mailboxes
+
+Owners and admins see everyone's mailboxes here, with each **Owner**, what went out **Today** and its **Health**.
+
+**Used in rotation** shows which workflows take turns between that mailbox and others. Click it to take the mailbox out of one. To add mailboxes to a rotation, open the workflow's email step and use [Sends from](/otto/workflows/#pick-who-it-sends-from).
+
+## Domains
+
+Email services look for a few records on your domain to check that an email really comes from you. This page checks them for every domain your team sends from.
+
+| Record | What it's for |
+| --- | --- |
+| SPF | Lists the services allowed to send for your domain |
+| DKIM | Signs each email, so nobody can change it on the way |
+| DMARC | Says what to do with emails that fail the other two checks |
+| MX | Says where replies go |
+
+Green is good. Amber or red needs a look. Click one that needs fixing to see the **Type**, **Host** and **Value** to copy into your domain's settings, with steps for Google or Microsoft. Changes to a domain can take a while to show up, so give it some time before you check again.
+
+If a domain fails, its workflow emails wait until it's fixed. Free addresses like gmail.com have nothing to set up.
+
+## Limits and hours
+
+**Sending hours** sets the **Days** and **Hours** when your workflow emails, automatic LinkedIn steps and texts can go out, in your own time zone. It starts as Monday to Friday, 9:00 to 17:00. If you aren't an owner or admin, you'll find your sending hours at the bottom of **Mailboxes**.
+
+Connect **Google Postmaster** here to see your **Spam rate** on the **Domains** page. It tells you how often Gmail users mark your emails as spam, which is an early warning that something about your outreach isn't landing well.
+
+Once your mailboxes look healthy, you're ready to send your first workflow.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Build outreach that uses these mailboxes." />
+  <LinkCard title="Outreach rules and Do not contact" href="/settings/outreach-rules/" description="Decide who can be contacted, and by whom." />
+  <LinkCard title="Mail & calendar" href="/settings/mail-and-calendar/" description="Connect your main mailbox." />
+</CardGrid>

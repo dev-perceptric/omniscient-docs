@@ -1,28 +1,28 @@
 ---
 title: "Templates settings"
-description: "Settings, Templates: the messages your team writes for LinkedIn and email, with variables like {{first_name}} filled from the record."
+description: "Settings, Templates: the LinkedIn, email and text messages your team reuses, plus documents you fill from a record and save as a PDF."
 sidebar:
   label: "Templates"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-**Settings**, then **Templates** holds "Messages your team writes for LinkedIn and email." Your team writes every template. Omniscient has no ready-made templates, and Otto never writes or changes one.
+Write a good message once, and your whole team can use it again. **Settings**, then **Templates** has two parts: **Messages** for LinkedIn, email and texts, and **Documents** you fill from a record and save as a PDF. Your team writes every template. Omniscient has no ready-made templates, and Otto never writes or changes one.
 
 **Address:** `/settings/templates` **Who:** everyone in the workspace can add, edit and delete templates
 
 ![Settings, Templates, with a list of the team's templates](../../../assets/shots/settings/templates.webp)
 
-## Add a template
+## Add a message template
 
 On a workspace with no templates, the page shows **Add your first template**.
 
 <Steps>
 
-1. Click the add button.
+1. Click **New template**.
 1. Type a **Name** your team will know, like "First note after a call".
-1. Pick a **Channel**: **Any**, **LinkedIn** or **Email**.
-1. For email, type a **Subject**.
+1. Pick a **Channel**: **Any**, **LinkedIn**, **Email** or **Text**.
+1. For **Email** or **Any**, type a **Subject**.
 1. Write the **Message**. Click a variable to put it where your cursor is.
 1. Save.
 
@@ -53,8 +53,26 @@ Variables are filled in from the person's record when you use the template.
 | LinkedIn, in Chrome | Open a message box with the Omniscient extension installed. Pick a template. It goes into the box for you to read, change and send yourself. |
 | Gmail, in Chrome | The same, in a Gmail compose window |
 | The extension's side panel | Pick a template on the person's record |
+| OmniMail | Click **Templates** in the email you're writing |
+| Workflows | Start a LinkedIn or text step from a template, then change the words and approve them |
 
-Omniscient never sends a LinkedIn message for you. You always press send.
+In the Chrome extension, you always press send yourself. A workflow's LinkedIn step can go out automatically if you've chosen that in [LinkedIn settings](/settings/linkedin/), and only after someone on your team approves its words.
+
+## Document templates
+
+An order form or a one-page summary often needs the same layout every time. Under **Documents**, click **New document** to build one.
+
+<Steps>
+
+1. Type a **Name**, like "Order form".
+1. In **Records**, pick what it's for: **Any record**, **Companies**, **People**, **Opportunities** or one of your custom objects. This decides which fields you can put in.
+1. Choose the page size, **Portrait** or **Landscape**, and the margins. Turn on **Logo** to show your logo.
+1. Write the document and add fields from the record where you need them.
+1. Click **Save**.
+
+</Steps>
+
+To use it, open a record and choose **Make document**. You can read it and change the words before you click **Save PDF**, which keeps it in the record's files.
 
 ## Edit or delete
 
@@ -68,5 +86,6 @@ Keep a few short templates your team actually uses. A note after a call and a re
 
 <CardGrid>
   <LinkCard title="Use the extension" href="/chrome-extension/use-the-extension/" description="Put a template into LinkedIn or Gmail." />
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Use a template in a LinkedIn or text step." />
   <LinkCard title="Chrome extension settings" href="/settings/chrome-extension/" description="Install and connect it." />
 </CardGrid>

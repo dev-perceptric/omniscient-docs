@@ -1,0 +1,71 @@
+---
+title: "Outreach rules and Do not contact"
+description: "Set who your team can add to workflows and send as, decide what happens when an owner changes, and keep a list of people nobody should contact."
+sidebar:
+  label: "Outreach rules"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Two pages under **Settings**, then **Sending** help your team reach out without stepping on each other's toes, and make sure people who asked to be left alone are.
+
+## Outreach rules
+
+**Address:** `/settings/outreach-rules` **Who:** everyone can read them. Owners and admins change them.
+
+| Rule | Choices | Starts as |
+| --- | --- | --- |
+| Members may add | **Any lead** or **Their own leads** | Any lead |
+| Members send as | **Themselves** or **Any teammate** | Themselves |
+| Runs move to a person's new owner | On or off | On |
+
+**Members may add** decides whose people a member can put into a workflow. **Their own leads** helps when reps have their own accounts, because nobody gets a surprise email from a second rep.
+
+**Members send as** decides whose name a member can pick in **Add as**. The emails then go from that teammate's mailbox.
+
+**Runs move to a person's new owner** keeps the conversation with the right rep. When a person gets a new owner who has a mailbox connected, the rest of their workflow comes from the new owner.
+
+These rules never limit owners, admins or roles with **Add anyone's leads to workflows**.
+
+Each workflow has its own rules too, like skipping people another workflow is already writing to. You'll find them in the [workflow's trigger](/otto/workflows/#who-can-be-added-and-when-it-stops).
+
+## Do not contact
+
+**Address:** `/settings/do-not-contact`
+
+Workflows skip everyone on this list. People land on it in three ways, shown under **Reason**:
+
+| Reason | How they got there |
+| --- | --- |
+| Unsubscribed | They used the unsubscribe link or texted STOP |
+| Bounced | An email to the address came back |
+| Added | Someone on your team added them |
+
+The list works by channel. A person blocked for email can still get a LinkedIn message from a workflow, unless their LinkedIn is on the list too.
+
+### Add people
+
+<Steps>
+
+1. Click **Add**.
+1. Paste email addresses, LinkedIn profile links or phone numbers. You can paste many at once.
+
+</Steps>
+
+It's kind, and good for your sending, to add people who ask you to stop in a reply or on a call.
+
+### Remove someone
+
+You can only remove entries marked **Added**, and workflows can contact them again after that. Unsubscribes and bounces stay, because the person or their email service has already said no.
+
+The page shows the newest 1,000 entries. Use **Search** to find an older one.
+
+A few minutes spent here before your first campaign can save some awkward conversations later.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Build outreach that follows these rules." />
+  <LinkCard title="Mailboxes and domains" href="/settings/mailboxes/" description="Set up what you send from." />
+  <LinkCard title="Members" href="/settings/members/" description="Manage your team and their roles." />
+</CardGrid>

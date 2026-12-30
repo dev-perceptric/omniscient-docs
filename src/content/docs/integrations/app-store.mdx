@@ -7,41 +7,41 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-**Settings**, then **Integrations**, is an app store. It lists every tool Omniscient connects to, as cards with logos. Most apps connect with one sign-in. Once connected, Otto can look things up in them and act in them after you confirm, and workflows can send to them.
+**Settings**, then **Integrations**, is an app store. It lists every tool Omniscient connects to, with its logo. Most apps connect with one sign-in. Once connected, Otto can look things up in them and act in them after you confirm, and workflows can send to them.
 
 ## At a glance
 
 | | |
 | --- | --- |
-| **Connect** | Click an app's card, then **Connect**, and sign in on the app's own page |
+| **Connect** | Click an app, then **Connect**, and sign in on the app's own page |
 | **Who connects** | Owners and admins connect team apps. Anyone connects a personal app for themselves. |
 | **Direction** | Omniscient reads from the app when Otto or a workflow asks. Changes go out only after a click or a workflow step someone set up. |
 | **How often** | When asked. There is no background copy of the app's data. |
 | **What it asks for** | What the app's own sign-in page lists |
-| **Disconnect** | The app's card, then **Disconnect** |
+| **Disconnect** | The disconnect icon next to the app |
 
-![Settings, Integrations, with app cards, a search box and the category menu](../../../assets/shots/integrations/integrations.webp)
+![Settings, Integrations, with the list of apps, a search box and the category menu](../../../assets/shots/integrations/integrations.webp)
 
 ## Find an app
 
-- Type in **Search integrations** to find an app by name.
-- Use the **Category** menu to see one kind of app, or **All integrations**.
-- Each card shows **Connected**, **Not connected**, **Connect again** or **Built in**.
+- Type in the search box to find an app by name.
+- Use the **Category** menu to see one kind of app, **Connected** for the ones you use, or **All integrations**.
+- Connected apps come first. A tag next to an app says **Connected**, **Connect again**, **Reconnect** or **Built in**. An app with no tag isn't connected.
 
-Click a card to open its sheet. The sheet has **What it is**, **What Omniscient reads or does** and **Use cases**, and the buttons to connect.
+Click an app to open its sheet. The sheet has **What it is**, **What Omniscient reads or does** and **Use cases**, and the buttons to connect.
 
 ## Connect an app
 
 <Steps>
 
-1. Open the app's card in **Settings**, then **Integrations**.
+1. Click the app in **Settings**, then **Integrations**.
 1. Click **Connect**. The app's sign-in page opens.
 1. Sign in and approve. Some apps ask for an API key on that page instead. You type it on the app's page.
-1. You come back to Omniscient, and the card says **Connected**.
+1. You come back to Omniscient, and the app shows **Connected**.
 
 </Steps>
 
-A card that says **Owners and admins connect it** is a team app. Ask an admin to connect it for everyone. A card that says **Not available yet** isn't ready on your server.
+If the sheet says **Owners and admins connect it**, it's a team app. Ask an admin to connect it for everyone. If it says **Not available yet**, your workspace can't connect it today.
 
 ### Team apps and personal apps
 
@@ -62,7 +62,7 @@ Personal apps are Zoom, Calendly, Cal.com, Fireflies, Fathom, Grain, Otter, tl;d
 | Phone and texting | Aircall, Dialpad, Twilio, WhatsApp Business |
 | Calls and meetings | Zoom, Zoom Webinars, Gong, Avoma, Grain, Fireflies, Fathom, Otter, tl;dv, Read.ai, Webex |
 | Research and partners | Crunchbase, BuiltWith, Similarweb |
-| Website chat and lead ads | Crisp, LiveChat, HubSpot Chat, Facebook Lead Ads, Google Ads |
+| Website chat and lead ads | Crisp, LiveChat, HubSpot Chat, Facebook and Instagram lead ads, Google Ads |
 | Sequencing | Apollo, Lemlist, Instantly, Smartlead, Reply.io |
 | Events, surveys and reviews | Eventbrite, SurveyMonkey, Delighted |
 | Customer success and support | Zendesk, Intercom, Freshdesk, Help Scout, Front, Gorgias, Zoho Desk, Jira Service Management |
@@ -73,11 +73,11 @@ Personal apps are Zoom, Calendly, Cal.com, Fireflies, Fathom, Grain, Otter, tl;d
 | Work tools and docs | Linear, Jira, Asana, ClickUp, Monday.com, Trello, Basecamp, Notion, Confluence, SharePoint, Google Docs, Google Sheets, Excel, Airtable, Box, Coda |
 | Team chat and directory | Slack, Microsoft Teams, Google Chat, Discord, Telegram, Google Workspace |
 | E-sign | DocuSign, Dropbox Sign, PandaDoc, Qwilr |
-| Otto and Omniscient apps | Claude, ChatGPT, Cursor, Chrome extension, Claritia, Arrowsterr, MoltSets, Coresignal |
+| Otto and Omniscient apps | Claude, ChatGPT, Cursor, Chrome extension, Claritia, Arrowsterr |
 
 HubSpot, HubSpot Chat, HubSpot Marketing and HubSpot Forms share one connection. So do Zoom and Zoom Webinars, and Jira and Jira Service Management. There is no LinkedIn app.
 
-Some cards open another page instead of connecting here: mail apps open **Mail & calendar**, Claude, ChatGPT and Cursor open **Developers**, the Chrome extension opens its settings, and MoltSets and Coresignal are **Built in** and open Ask Otto.
+Some apps open another page instead of connecting here: mail apps open **Mail & calendar**, Claude, ChatGPT and Cursor open **Developers**, the Chrome extension opens its settings, and Facebook and Instagram lead ads open **Capture**.
 
 ## What a connected app does
 
@@ -106,7 +106,7 @@ If the app has a hiccup, the step tries again with growing waits. If the app isn
 
 ## Disconnect an app
 
-Open the app's card and click **Disconnect**. Omniscient asks first and warns that Otto and workflows stop using it. A **Send to app** step for that app fails until it's connected again.
+Click the disconnect icon next to the app. Omniscient asks first and warns that Otto and workflows stop using it. A **Send to app** step for that app fails until it's connected again.
 
 <Aside type="tip">
 Don't see your tool? Write to [hello@tryomniscient.com](mailto:hello@tryomniscient.com). Tools Omniscient can't connect yet include Chili Piper, RingCentral, Outreach, Salesloft, Gainsight, Chargebee, Marketo and Okta.

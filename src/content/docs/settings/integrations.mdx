@@ -1,6 +1,6 @@
 ---
 title: "Integrations settings"
-description: "Settings, Integrations: the app store of every tool Omniscient connects to, Claritia and Arrowsterr, and the Developers section with the MCP server, API keys and webhooks."
+description: "Settings, Integrations: find and connect every tool Omniscient works with, and open Developers for the MCP server, your API keys and your webhooks."
 sidebar:
   label: "Integrations"
 ---
@@ -11,42 +11,42 @@ import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 **Who:** everyone sees it. Anyone connects a personal app. Owners and admins connect team apps and open **Developers**.
 
-![Settings, Integrations, with app cards, a search box and the category menu](../../../assets/shots/integrations/integrations.webp)
+![Settings, Integrations, with the list of apps, a search box and the category menu](../../../assets/shots/integrations/integrations.webp)
 
 ## The page
 
 | Part | What it does |
 | --- | --- |
-| **Search integrations** | Finds an app by name. "No matches" when nothing fits. |
-| **Category** menu | **All integrations**, or one category like **Booking** or **E-sign** |
-| App cards | Each shows the app's logo, name, one line about it and its state |
+| Search box | Finds an app by name. "No matches" when nothing fits. |
+| **Category** menu | **All integrations**, **Connected**, or one category like **Booking** or **E-sign** |
+| The list | Each app's logo, name, one line about it and its state. Connected apps come first. |
 | **About** *app* | Opens the app's sheet |
 
-### Card states
+### App states
 
 | State | What it means |
 | --- | --- |
 | **Connected** | Ready to use |
-| **Not connected** | Click **Connect** to sign in |
+| No tag | Not connected. Click **Connect** to sign in. |
 | **Connect again** | The sign-in ended. Click **Reconnect**. |
-| **Built in** | Part of Omniscient, like MoltSets. Nothing to connect. |
-| **Not available yet** | Not ready on your server |
+| **Reconnect** | Set up the old way. Click it to move to the new sign-in. |
+| **Built in** | Part of Omniscient. Nothing to connect. |
+| **Not available yet** | Your workspace can't connect it today. Shows in the app's sheet. |
 | **Owners and admins connect it** | A team app. Ask an admin. |
 
 ### The app's sheet
 
 Each sheet has **What it is**, **What Omniscient reads or does** and **Use cases**, then the buttons:
 
-- **Connect**, **Reconnect** or **Disconnect**. Disconnect warns "Otto and workflows stop using it."
+- **Connect** or **Reconnect**, or the disconnect icon. Disconnecting warns "Otto and workflows stop using it."
 - **Import from *HubSpot*** on HubSpot, Salesforce, Attio and Pipedrive, which opens [Imports](/settings/imports/).
 - **Open Mail and calendar**, **Open Chrome extension** or **Open Developers** on apps set up elsewhere.
-- **Ask Otto** on MoltSets and Coresignal.
 
 See [The app store](/integrations/app-store/) for every app and what Otto and workflows do with it.
 
 ## Claritia and Arrowsterr
 
-These connect with their own approve page. Claritia's card has **Connect**, which opens Claritia. When connected, owners and admins see **Disconnect *Claritia***, which asks "Disconnect Claritia?" and warns "It stops reading and writing your records."
+These connect with their own approve page. Claritia has a **Connect** button that opens Claritia. When it's connected, owners and admins see a disconnect icon, which asks "Disconnect Claritia?" and warns "It stops reading and writing your records."
 
 ## Developers
 

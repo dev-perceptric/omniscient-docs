@@ -1,11 +1,11 @@
 ---
 title: "Capture settings"
-description: "Settings, Capture: who owns new opportunities, website forms with a link and embed code, and webhook addresses that Typeform, Webflow or Zapier send leads to."
+description: "Settings, Capture: pick who owns new opportunities, make website forms, connect Typeform or Webflow forms and lead ads, and get webhook addresses."
 sidebar:
   label: "Capture"
 ---
 
-import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
 **Settings**, then **Capture** turns people who fill in a form, or come from another tool, into people and opportunities with an owner.
 
@@ -15,7 +15,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 ## Assignment
 
-"Who owns new opportunities."
+"Owners of new opportunities." **People** and **Account owner first** show once **Owners** is on.
 
 | Setting | Choices | Default |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ The same rule picks owners for [POST /leads](/api-reference/leads/) and [Clariti
 
 1. Click **New form**.
 1. Set the **Title**, like "Contact us", and the **Source**, like "Website form", which shows on every person it brings in.
-1. Under **Fields**, **Work email** is always asked and always required. Tick **Ask for** next to the fields you want: **Name**, **Company**, **Job title**, **Phone**, **How can we help?** and any of your own person fields. Rename a field's **Label**, and tick **Required** where you need it.
+1. Under **Fields**, **Work email** is always asked and always required. Tick **Ask for** next to the fields you want: **Name**, **Company**, **Job title**, **Phone**, **Message** and any of your own person fields. Rename a field's **Label**, and tick **Required** where you need it.
 1. Set the **Button** text, like "Send".
 1. Set the **Thank-you message**, like "Thanks. We'll be in touch soon.", or a **Page after sending** that starts with `https://`.
 1. Save.
@@ -58,6 +58,34 @@ The row shows the form's name, **Off** when it's turned off, and how many submis
 | **Edit** | Change the form |
 | **Turn off** / **Turn on** | A form that's off says "This form doesn't exist." to visitors |
 | **Delete** | Asks "Delete *name*?" and warns "Its address stops working. People it brought in stay." |
+
+## Connected forms
+
+"Forms from the tools you use." If your site already has a form in **Typeform**, **Tally**, **Jotform** or **Webflow**, keep it and send its answers here.
+
+<Steps>
+
+1. Click **Connect a form tool** and pick yours.
+1. Sign in to it if you haven't connected it yet.
+1. Tick the forms that should add leads.
+
+</Steps>
+
+Omniscient sets up the connection in the other tool for you. If one has a problem, click **Retry**. If you delete a form here, it stops sending leads, and the people it brought in stay.
+
+## Lead ads
+
+Where it's available, **Lead ads** brings in "Leads from Facebook and Instagram ads", so you can answer them while they still remember you.
+
+<Steps>
+
+1. Click **Connect Facebook** and sign in.
+1. Pick your Pages, and turn on the ones that should send leads.
+1. Map each form's questions to your fields. You can also have it open an opportunity, and pick the pipeline, the stage and the owner.
+
+</Steps>
+
+**Latest leads** shows what came in. If one didn't make it, click **Retry**.
 
 ## Webhooks
 

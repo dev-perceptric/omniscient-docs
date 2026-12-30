@@ -1,0 +1,85 @@
+---
+title: "OmniCalendar and booking links"
+description: "Use the calendar that comes with a Business Mail mailbox, share it with teammates, and give people a link where they can book a time with you."
+sidebar:
+  label: "Calendar and booking"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+OmniCalendar and booking links come with **Business Mail**, the add-on that gives your team mailboxes on your own domain. See [OmniMail](/email-and-calendar/omnimail/#who-has-it) for the price and how to turn it on.
+
+If your calendar is in Google or Microsoft, you don't need OmniCalendar. Connect it in **Settings**, then **Mail & calendar**, and your customer meetings show on [Meetings](/email-and-calendar/meetings-and-call-notes/).
+
+## Use the calendar
+
+Pick **OmniCalendar** in the app picker at the top of the sidebar. Switch between **Day**, **Week** and **Month**, or click **Today** to come back. Customer meetings and internal ones have different colors, so you can spot them at a glance.
+
+<Steps>
+
+1. Click **New event**, or click an empty time.
+1. Add a **Title** and the time, or turn on **All day**.
+1. Type your guests' email addresses in **Guests**.
+1. Add a **Location**, which can be a meeting link, and any **Notes**.
+1. Click **Send invites**. With no guests, the button says **Save**.
+
+</Steps>
+
+Click an event to see its details, join the call or answer an invitation with **Yes**, **Maybe** or **No**. If you delete an event with guests, they get a cancellation.
+
+### Share with teammates
+
+Click **Share calendar**, choose a teammate or **Everyone in the workspace**, and pick **Can read** or **Can edit**. Calendars shared with you are under **Team calendars**. Tick the ones you want to see. In the day view, each person gets their own column, which makes a free slot easy to find.
+
+### Bring an old calendar
+
+Click **Import calendar** and choose an `.ics` file, up to 50 MB. Most calendar apps can export one.
+
+## Booking links
+
+A booking link is a page where people pick a time that's open on your calendar. It shows times in their own time zone.
+
+### Make a link
+
+<Steps>
+
+1. Go to **Settings**, then **Booking links**, and click **New link**.
+1. Give it a **Name**, like "Intro call". The **Address** fills in from the name, and you can change it.
+1. Tick the **Meeting lengths** you offer, from 15 minutes to 2 hours.
+1. Pick the **Days**, the hours and the **Time zone**.
+1. Click **Save**, then **Copy link** and share it.
+
+</Steps>
+
+| Setting | What it's for |
+| --- | --- |
+| **Buffer before**, **Buffer after** | Room between meetings |
+| **Limit per day** | The most bookings you'll take in a day |
+| **Minimum notice** | Stops last-minute bookings |
+| **Book up to** | How far ahead people can book, from 7 to 365 days |
+| **First day**, **Last day** | For a link that only runs for a while, like an event |
+| **Location** | A video call link or an address |
+| **Questions** | What you'd like to know before the meeting. Tick **Required** if you need an answer. |
+
+### Team links
+
+Owners and admins can turn on **Team link, booked round robin** and pick the **Hosts**. Each booking goes to the host with the fewest bookings on that link this week, so the work spreads evenly.
+
+### What happens when someone books
+
+- The meeting goes on your calendar, and they get an email invite with a link to change or cancel it.
+- It's logged on their record in the CRM.
+- An opportunity opens for them, because booking a call is a clear sign of interest.
+
+Omniscient checks your calendar again at the moment they book, so two people can't take the same time.
+
+<Aside type="note">
+If you delete a booking link, meetings already booked stay on your calendar.
+</Aside>
+
+## Related
+
+<CardGrid>
+  <LinkCard title="OmniMail" href="/email-and-calendar/omnimail/" description="The inbox that comes with Business Mail." />
+  <LinkCard title="Meetings and call notes" href="/email-and-calendar/meetings-and-call-notes/" description="Prep briefs and notes for each meeting." />
+</CardGrid>

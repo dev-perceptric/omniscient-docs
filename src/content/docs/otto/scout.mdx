@@ -1,0 +1,127 @@
+---
+title: "Scout: find new prospects around the clock"
+description: "Tell Scout who you sell to, and it keeps finding people who match, with a fit score and a reason to reach out now. You choose who to save."
+sidebar:
+  label: "Scout"
+---
+
+import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
+
+Scout looks for new people who match your [ideal customer](/settings/ideal-customer/) and puts them on one list for you. Each person comes with a fit score and, when there is one, a reason to write to them now. Nobody goes into your CRM until you add them.
+
+You'll find **Scout** in the sidebar, under **Ask Otto**. It comes with every paid plan and the 14-day trial.
+
+## Start Scout
+
+If you described your ideal customer when you set up your workspace, Scout is already running. If not:
+
+<Steps>
+
+1. Click **Scout** in the sidebar.
+1. Under **Search criteria**, describe who you sell to. For example: "Heads of Sales at US software companies with 21 to 500 people, hiring SDRs." You can use job title, location, industry, company size, revenue and active hiring.
+1. Click **Find my leads**. If you didn't mention a company size, Scout asks for one first, because size changes the results more than almost anything else.
+
+</Steps>
+
+The first people arrive in a few minutes. If part of what you wrote can't be used as a filter, Scout tells you which part.
+
+## How fast it works
+
+Scout first fills your list to 300 people, up to 100 a day. After that it spreads your contacts evenly until your next ones arrive, so you don't run out in the first week. The bar at the top shows how many it has found and how many of those companies are hiring.
+
+When Scout has found everyone who matches, it says **All current matches found** and takes a fresh look each week. To reach more people sooner, click **Edit criteria** and widen them.
+
+Click **Pause** to stop Scout for a while and **Resume** to start it again.
+
+## Who Scout leaves out
+
+Scout only brings you people who are new to your workspace. It skips:
+
+- Anyone already in your CRM, or already found before.
+- Your own team.
+- People at companies that are already your customers.
+- Anyone who asked to be removed.
+- People you removed from the list.
+
+Each new person with a verified work email uses one of your team's contacts. See [what uses a contact](/otto/find-leads/#what-uses-a-contact).
+
+## Read the list
+
+| Column | What it tells you |
+| --- | --- |
+| **Name**, **Title**, **Company** | Who they are and where they work |
+| **Company size**, **Location** | How big the company is and where they're based |
+| **Why now** | A reason to reach out today, when there is one |
+| **Fit** | A score out of 100 |
+| **Email** | Their work email |
+| **In People** | Whether you've added them to your CRM |
+| **Found** | When Scout found them |
+
+Up to 60 points of the score come from how well the person fits, and up to 40 from signs that now is a good time. Those signs include:
+
+- The company is hiring for something that points to a need, with a link to the job post.
+- They're new in the role.
+- Someone on your team has been in touch with a colleague of theirs lately.
+- They used to be a contact at one of your customers and have moved.
+
+Click a person to see their details and the reasons behind the score. You can filter, sort and save views as you can on [any other list](/crm/views/).
+
+## Work the list
+
+Tick one person or several, then choose:
+
+- **Add to workflow** saves them to **People** and lets you pick the workflow that writes to them.
+- **Add to People** saves them to your CRM and starts nothing.
+- **Remove** takes them off the list. Scout won't find them again, and there's an **Undo** if you slip.
+
+Not sure where to begin? Ask Otto in the bar at the bottom: "Who should I contact first?" or "Who is hiring right now?" He answers from the list on your screen.
+
+<Aside type="note">
+People you don't save are deleted from Scout after 30 days. Anyone you've added to People stays.
+</Aside>
+
+## Change who Scout looks for
+
+Click **Edit criteria**, change the words, check the company size and click **Save**. The people already on your list are scored again. If you changed the company size, Scout asks whether to remove people at companies of other sizes.
+
+Your ideal customer is shared by the whole team, so a change here moves everyone's Scout and the [fit scores](/settings/ideal-customer/) in People. Each person still has their own Scout and their own list.
+
+## Run another search beside it
+
+To test a new market or a second kind of buyer, leave your ideal customer as it is and start a separate prospecting agent. That way your main list stays focused.
+
+<Steps>
+
+1. On **Scout**, click **New search** and describe who to look for.
+1. Click **Continue**, then check the company size and give the search a name.
+1. Choose **Leads a day**, from 10 to 100, or **Evenly all month**.
+1. Under **Then add to**, pick a workflow that's already on, or leave it at **No workflow**.
+1. Under **Add to the CRM**, choose **When I approve** or **As they're found**.
+1. Click **Start search**.
+
+</Steps>
+
+When the search adds to a workflow, each lead waits for your approval first, so nobody gets an email you didn't expect. **As they're found** only saves people whose work email is verified.
+
+What the search finds shows on your Scout list with everyone else. Open the search's own page to **Approve** or **Skip** people who are waiting, approve them all at once, change its settings, pause it or delete it. Deleting a search removes the leads still waiting and keeps the people you approved.
+
+You can also start one from a lead list in chat with **Keep finding 24/7**.
+
+### How many you can run
+
+| Plan | Prospecting agents per seat |
+| --- | --- |
+| Email | 1 |
+| Multichannel | 1 |
+| Pro | 2 |
+| Enterprise | 5 |
+
+If you're at the limit, pause one to start another.
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Ideal customer" href="/settings/ideal-customer/" description="Describe who you sell to and score everyone against it." />
+  <LinkCard title="Find leads" href="/otto/find-leads/" description="Build one list from a sentence in chat." />
+  <LinkCard title="Workflows" href="/otto/workflows/" description="Write to the people Scout finds." />
+</CardGrid>

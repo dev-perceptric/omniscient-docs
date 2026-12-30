@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-The MCP server lets an AI app work with your CRM, and, with the access you allow, your email, calendar, Books and workspace settings. Most people connect it with one click and never see the details on this page. It is for people who build an MCP client or want to know exactly what an app can do.
+The MCP server lets an AI app work with your CRM, and, with the access you allow, your email, calendar and workspace settings. Most people connect it with one click and never see the details on this page. It is for people who build an MCP client or want to know exactly what an app can do.
 
 ```http
 POST https://app.tryomniscient.com/api/mcp
@@ -21,7 +21,7 @@ POST https://app.tryomniscient.com/api/mcp
 - Every tool works inside the workspace you connected. The limit of 600 calls a minute per key applies.
 - Besides tools, the server offers your team's skills as prompts (`prompts/list`, `prompts/get`) and your data model as a resource (`resources/list`, `resources/read`), so an app can learn your fields and stages before it starts.
 
-When an app starts, the server tells it how to use the tools, including this rule: the tools that change data "change the workspace for the whole team, so confirm with the person first."
+When an app starts, the server tells it how to use the tools, including this rule: "Before any tool that changes, sends, publishes or deletes something, tell the person exactly what will happen (names, amounts, dates, who gets it) and wait for a yes."
 
 ### Call a tool
 
@@ -36,7 +36,7 @@ Each result has a `content` text block for the model to read and the same data a
 
 ## Tools at a glance
 
-The server has 96 tools. Each one needs a kind of access that a person switches on when they approve the app (see [What you let the app do](/developers/mcp/#what-you-let-the-app-do)). "Always" means any connection can use it. A tool the connection wasn't allowed isn't listed for it, so the app never sees it. Tools also follow the role and sharing of the person who approved the app, so an app can never do more than that person can.
+The server has 83 tools. Each one needs a kind of access that a person switches on when they approve the app (see [What you let the app do](/developers/mcp/#what-you-let-the-app-do)). "Always" means any connection can use it. A tool the connection wasn't allowed isn't listed for it, so the app never sees it. Tools also follow the role and sharing of the person who approved the app, so an app can never do more than that person can.
 
 The sections below this table describe the core record tools in full. For the others, the description the server sends with each tool lists its inputs.
 
@@ -118,10 +118,10 @@ The sections below this table describe the core record tools in full. For the ot
 
 | Tool | What it does | Changes data | Needs |
 | --- | --- | --- | --- |
-| `list_mail_addresses` | List my mail addresses | Yes | Read emails |
-| `list_mail_rules` | Read mail rules | Yes | Read emails |
-| `list_emails` | List emails | Yes | Read emails |
-| `read_email_thread` | Read an email thread | Yes | Read emails |
+| `list_mail_addresses` | List my mail addresses | No | Read emails |
+| `list_mail_rules` | Read mail rules | No | Read emails |
+| `list_emails` | List emails | No | Read emails |
+| `read_email_thread` | Read an email thread | No | Read emails |
 | `draft_email` | Draft an email | Yes | Send email |
 | `send_email` | Send a drafted email | Yes | Send email |
 
@@ -129,37 +129,19 @@ The sections below this table describe the core record tools in full. For the ot
 
 | Tool | What it does | Changes data | Needs |
 | --- | --- | --- | --- |
-| `list_booking_links` | List booking links | Yes | Calendars and bookings |
-| `list_bookings` | List bookings | Yes | Calendars and bookings |
+| `list_booking_links` | List booking links | No | Calendars and bookings |
+| `list_bookings` | List bookings | No | Calendars and bookings |
 | `create_booking_link` | Make a booking link | Yes | Calendars and bookings |
 | `update_booking_link` | Change a booking link | Yes | Calendars and bookings |
 | `delete_booking_link` | Delete a booking link | Yes | Calendars and bookings |
 | `cancel_booking` | Cancel a booking | Yes | Calendars and bookings |
-| `list_calendars` | List calendars | Yes | Calendars and bookings |
-| `list_events` | List calendar events | Yes | Calendars and bookings |
-| `find_free_times` | Find free times | Yes | Calendars and bookings |
+| `list_calendars` | List calendars | No | Calendars and bookings |
+| `list_events` | List calendar events | No | Calendars and bookings |
+| `find_free_times` | Find free times | No | Calendars and bookings |
 | `create_event` | Create a calendar event | Yes | Calendars and bookings |
 | `update_event` | Change a calendar event | Yes | Calendars and bookings |
 | `delete_event` | Delete a calendar event | Yes | Calendars and bookings |
 | `book_resource` | Book a room or equipment | Yes | Calendars and bookings |
-
-### Books
-
-| Tool | What it does | Changes data | Needs |
-| --- | --- | --- | --- |
-| `books_get` | Read a Books document | No | Always |
-| `books_list` | List Books customers, items or taxes | No | Always |
-| `books_save_document` | Save a draft quote, invoice or bill | Yes | Books documents |
-| `books_quote_to_invoice` | Make an invoice from a quote | Yes | Books documents |
-| `books_send_document` | Send a quote or invoice | Yes | Books documents |
-| `books_payment_link` | Make a card payment link for an invoice | Yes | Books documents |
-| `books_save_customer` | Add or update a Books customer | Yes | Books documents |
-| `books_save_item` | Add or update a Books item | Yes | Books documents |
-| `books_save_expense` | Save a draft expense | Yes | Books documents |
-| `books_post_expense` | Post an expense | Yes | Books documents |
-| `books_record_payment` | Record a payment | Yes | Books documents |
-| `books_void` | Void a document, expense or payment | Yes | Books documents |
-| `books_delete` | Delete a draft or an item | Yes | Books documents |
 
 ### Workspace settings
 
@@ -184,9 +166,9 @@ The sections below this table describe the core record tools in full. For the ot
 | `set_member_role` | Change a teammate's role | Yes | Workspace settings |
 | `set_member_teams` | Change a teammate's teams | Yes | Workspace settings |
 | `remove_member` | Remove a teammate | Yes | Workspace settings |
-| `read_audit_log` | Read the audit log | Yes | Workspace settings |
+| `read_audit_log` | Read the audit log | No | Workspace settings |
 
-Tools that change data need a key with `write`. Without it, they answer `This connection can only read. Connect again with write access.`
+If an app calls a tool it wasn't allowed, the answer says so: `This connection isn't allowed to change records. Connect again and allow it on the approve page.` If the person's role doesn't let them change records, the answer is `Your role can't use update_record.`
 
 Records come back in the same shapes as the REST API: [contacts](/api-reference/contacts/#the-contact-object), [accounts](/api-reference/accounts/#the-account-object) and [opportunities](/api-reference/opportunities/#the-opportunity-object). Opportunities also carry `next_step`.
 
@@ -393,7 +375,7 @@ Returns `{ "note": { "id": "…" } }` with the text `Added the note.` Runs once,
 
 ## What the server never does
 
-The MCP server has no tools for LinkedIn or contracts. Sending email always takes two steps, a draft and then a send, so the person sees the email first. Deleting a record moves it to Trash, where it stays for 30 days, and removing a member or an add-on asks for a confirmation before anything happens.
+The MCP server has no tools for LinkedIn or contracts. Sending email always takes two steps, a draft and then a send, so the person sees the email first. Deleting a record moves it to Trash, where it stays for 30 days, and removing a member, a form, a webhook or an add-on changes nothing until the app sends `confirm: true`. Before that, it only answers what would happen.
 
 <Aside type="tip">
 In your AI app, ask in plain words: "Find Lumen Health and move its expansion opportunity to Negotiation." The app calls `search`, then `describe_fields`, then `update_record`, and should ask you before the last step.

@@ -1,13 +1,13 @@
 ---
 title: "Ask Otto"
-description: "Ask Otto questions about your CRM in plain words, attach files, pick a skill and confirm the changes Otto suggests before anything is saved."
+description: "Ask Otto about your CRM in plain words, attach files, pick a skill, make slide decks and confirm the changes Otto suggests before anything is saved."
 sidebar:
   label: "Ask Otto"
 ---
 
 import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-Otto is the agent inside Omniscient. He reads your records, emails, meetings, notes and Knowledge, and answers in plain words. He can also do work for you, like drafting an email or updating a record, but he always asks first. Ask Otto is on every paid plan.
+Otto is the agent inside Omniscient. He reads your records, emails, meetings, notes and Knowledge, and answers in plain words. He can also do work for you, like drafting an email or updating a record, but he always asks first. What he can do depends on your plan, so see [Otto on each plan](#otto-on-each-plan) below.
 
 ## Start a chat
 
@@ -21,7 +21,7 @@ Otto is the agent inside Omniscient. He reads your records, emails, meetings, no
 
 ![Ask Otto with What can I help you with? and the skill groups under it](../../../assets/shots/otto/ask-otto.webp)
 
-Your chats are saved on the left. Click **New chat** to start fresh, or **Delete chat** to remove one.
+Your chats are saved in a column on the left, under **New chat**, **Search**, **Skills** and **Knowledge**. You can star a chat to keep it handy, rename it so it's easier to find, or delete it. To clear out several at once, select them first.
 
 ### Questions to try
 
@@ -49,15 +49,28 @@ Click the **+** button, **Add files and more**, for these:
 
 - **Attach files**: PDF and Word (.docx) files up to 10 MB, or text files like .txt, .md, .csv and .json. Otto quotes them by page or part. You can also drop files on the box.
 - **Add a record**: pick a company, person or opportunity so Otto knows exactly what you mean.
-- **Think harder**: Otto takes longer and reasons more deeply. Use it for hard questions. You get a few each day.
+- **Think harder**: Otto takes longer and reasons more deeply. Use it for hard questions. It comes with Pro, and you get a set number each day.
 
 Click the microphone, **Dictate**, to speak your question. It shows when your browser supports it.
 
 Click **Usage today** to see your **Questions today**, how many **Think harder** answers are left and when they reset.
 
+## Otto on each plan
+
+| Plan | What you can ask Otto for |
+| --- | --- |
+| Email and Multichannel | Finding leads, building workflows and writing their emails, and adding pages to Knowledge |
+| Pro and Enterprise | Everything: questions about your customers and deals, call notes, follow-up drafts, prep briefs, slide decks, the forecast, deal reviews, **Think harder** and your team's own skills |
+
+The 14-day trial is Pro, so you can try all of it. When the trial ends and you haven't picked a plan, Otto waits until you do. Your CRM is still there to read, edit and export. On Email or Multichannel, a question outside that list gets a short answer saying it comes with Pro.
+
+Each person has a number of questions a day, and it's higher on Pro. Click **Usage today** to see where you stand. See [Plan limits](/workspace/plan-limits/).
+
 ## Use a skill
 
-Type <kbd>/</kbd> in the box to pick a skill, like **Prep for a meeting** or **Find leads**. The skill shows as a chip on your question. Otto also picks a skill on his own when your question clearly fits one, and shows "Used" with the skill's name above the answer. See [Skills and Knowledge](/otto/skills-and-knowledge/).
+Type <kbd>/</kbd> in the box to pick a skill, like **Prep for a meeting** or **Find leads**. The skill shows as a chip on your question. Otto also picks a skill on his own when your question clearly fits one, and shows "Used" with the skill's name above the answer.
+
+Some skills have templates, which are ready shapes for the answer. A **Template** picker then shows next to the skill. Leave it on **Best fit** and Otto chooses for you. See [Skills and Knowledge](/otto/skills-and-knowledge/).
 
 ![Typing / in the Ask box opens the list of skills, with a description beside the one picked](../../../assets/shots/otto/skill-picker.webp)
 
@@ -72,12 +85,30 @@ When Otto wants to change your data, he shows a card. Nothing is saved until you
 | Update | **Confirm** sets the field, such as a stage or an amount |
 | Note | **Confirm** adds the note to the record |
 | Email draft | **Open in Gmail** opens the draft for you to edit and send, or copy the text |
-| Leads | **Save** adds the people or companies you picked to the CRM |
+| Lead plan | **Find 8 to check** shows a first few leads to rate. After that Otto builds the full list, and **Save** adds the people or companies to the CRM. See [Find leads](/otto/find-leads/). |
+| Slides | Shows a slide deck you can restyle, edit, present or save as a PDF |
 | Skill or Knowledge | **Save** adds the new skill or Knowledge page |
 | Workflow | Saves the workflow as a draft |
 | Scores | Saves each outcome to a field, or **Copy as CSV** |
 
 Click **Dismiss** to skip a card.
+
+## Make a slide deck
+
+Otto can turn what he knows about a deal into designed slides, for a demo or a proposal. Ask for "the demo deck for my call with Brightline" or "a proposal for the Halcyon deal". Slide decks come with Pro.
+
+The deck shows as a card in the chat:
+
+- **Change the look.** Click the style's name to pick from 54 styles. Your next deck starts in the style you picked last. Your logo from [Brand](/settings/brand/) goes on every deck, and **Your colors and fonts** uses those too.
+- **Change the words.** Click **Edit slides**, or tell Otto what to change.
+- **Present.** Click **Present** to go full screen. Move with the arrow keys or <kbd>Space</kbd>, and press <kbd>Esc</kbd> to leave.
+- **Share it.** Click **Save as PDF** to get a file you can send.
+
+Speaker notes are only for you. They never show while you present, and they aren't in the PDF. Prices and quotes come from your records and your Knowledge, so it helps to have your price list there before you ask for a proposal. If Otto finds no price, he leaves the price slide out and tells you.
+
+<Aside type="note">
+A deck lives in its chat. Deleting the chat deletes the deck, so save a PDF if you want to keep a copy.
+</Aside>
 
 ## What Otto can do
 
@@ -95,7 +126,7 @@ Otto sees only what you can see. Mail a teammate keeps private stays private in 
 
 - Send an email on his own. You send every draft yourself.
 - Change a record without your click.
-- Read or act on LinkedIn.
+- Read LinkedIn, or write LinkedIn messages. Those are always your own words or your team's templates.
 - Write, draft or suggest contract text. He can read a contract and pull out its terms. See [Skills and Knowledge](/otto/skills-and-knowledge/#system-skills).
 - Write message templates. Templates are your team's own.
 
@@ -104,4 +135,5 @@ Otto sees only what you can see. Mail a teammate keeps private stays private in 
 <CardGrid>
   <LinkCard title="Skills and Knowledge" href="/otto/skills-and-knowledge/" description="Teach Otto how your team works." />
   <LinkCard title="Find leads" href="/otto/find-leads/" description="Build a lead list from one sentence." />
+  <LinkCard title="Scout" href="/otto/scout/" description="Let Otto look for new people around the clock." />
 </CardGrid>

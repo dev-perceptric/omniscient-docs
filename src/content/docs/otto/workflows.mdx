@@ -1,6 +1,6 @@
 ---
 title: "Workflows"
-description: "Build workflows that send emails, LinkedIn steps and texts, wait, branch on replies, update records and notify owners, with your approval before anything goes live."
+description: "Build workflows that send emails, LinkedIn steps and texts, branch on replies and update records, with your approval before anything goes live."
 sidebar:
   label: "Workflows"
 ---
@@ -9,7 +9,7 @@ import { Aside, CardGrid, LinkCard, Steps } from '@astrojs/starlight/components'
 
 A workflow runs a sales motion on its own: when something happens, it sends emails, waits, checks for replies and updates records. Cold outreach is a workflow too: one that starts when you add people. Every workflow lives in one list, so you always know where to look. Open **Workflows** under **Automations** in the sidebar. Right below it is **Inbox**, which holds the replies your workflows get and the LinkedIn steps waiting for you.
 
-The list shows each workflow with what it sends with, how many people are in progress, how many replied, and its status. Use **All**, **Outreach** and **Internal** at the top to see only workflows that send to people, or only ones that change records.
+The list shows what starts each workflow, what it sends with, how many people are in progress, how many replied, and its status. Use **All**, **Outreach** and **Internal** at the top to see only workflows that send to people, or only ones that change records. The **Reports** tab next to the list has the numbers for everything you've sent.
 
 ![Workflows in folders, each with its status: Live, Draft or Paused](../../../assets/shots/otto/workflows.webp)
 
@@ -18,14 +18,14 @@ The list shows each workflow with what it sends with, how many people are in pro
 <Steps>
 
 1. Click **New workflow**. On an empty page, the button sits in the middle.
-1. Click the **Trigger** card and pick what starts it in **Starts when**.
-1. Click **+** under a card, then **Add an action**, to add a step.
+1. Click the **Trigger** card and pick what starts it in **Trigger event**.
+1. Click **Add an action** at the end to add a step, or the **+** on a line to put one in between.
 1. Click a step to set it up in the panel on the right.
 1. Approve each email, LinkedIn and text step, then click **Turn on**.
 
 </Steps>
 
-Each workflow opens on **Build**, where you shape the steps, and **Runs**, where you see how it's going.
+Each workflow opens on **Build**, where you shape the steps, and **Runs**, where you see how it's going. Your changes save on their own as you work.
 
 ![The workflow editor: a trigger, a wait, a branch on replies, a notice and a follow-up email](../../../assets/shots/otto/workflow-editor.webp)
 
@@ -48,20 +48,20 @@ Or ask Otto, in Ask or right in the editor: "Build a workflow that emails people
 | Added by hand or in bulk | You add people with **Add to workflow** |
 | On a schedule | Every day or week at an hour you pick |
 
-Use **Only if** to limit who goes in, and **People go through** to choose **Once** or **Again** after a gap.
+Use **Conditions** to limit who goes in, so the workflow only runs for the records you mean.
 
-A run is always one person. A company stands for its people, an opportunity for the people linked to it, a meeting for its attendees and an email for its sender.
+A run is usually one person. A company stands for its people, an opportunity for the people linked to it, a meeting for its attendees and an email for its sender. When a workflow starts from a company or an opportunity, you can also pick **Once per record** under **Runs**. That way an update or a notice happens a single time, however many people are linked. Emails, LinkedIn steps and texts need a person, so they aren't available in a workflow that runs on records.
 
-## St## Steps
+## Steps
 
 | Step | What it does |
 | --- | --- |
 | Send email | Sends an email you wrote, with fields like `{{first_name}}`. Turn on **Reply in the same thread** to answer the email before. |
-| Send connection request | Puts a LinkedIn connection request on the **LinkedIn** tab of the sender's **Inbox**, with an optional note from your team's templates |
-| Send LinkedIn message | Puts a LinkedIn message on the **LinkedIn** tab of the sender's **Inbox**, with words from your team's templates |
+| Send connection request | Sends a LinkedIn connection request, with an optional note. It goes automatically or by hand, whichever the sender chose. |
+| Send LinkedIn message | Sends a LinkedIn message you wrote, automatically or by hand |
 | Send text | Texts the person from the sender's own texting number, or the team's shared one |
 | Wait | Waits a set time, until a day and hour, or until a time before their next meeting |
-| Branch | Splits into Yes and No paths: by a field, by whether **They replied** by email or on LinkedIn, or whether **They accepted on LinkedIn** |
+| Branch | Splits into an **If** and an **Else** path, by a field or by what the person did: **They replied**, **They accepted on LinkedIn** or **They replied on LinkedIn** |
 | Update field | Sets a field on the person, company or opportunity |
 | Make a record | Makes an opportunity or a custom record, like an Order when a deal is won, and links it back |
 | Notify owner | Tells the owner in the app, and in Slack when Slack is connected |
@@ -73,23 +73,42 @@ Turn on **Keep going if this fails** on a step to move on when that step can't f
 
 ### Pick who it sends from
 
-An email step's first field is **Sends from**. It says in plain words where the emails go from, like "Each rep's own mailbox" or "Rotates 3 mailboxes". Click it to choose each rep's own mailbox or a rotation of the team's sending mailboxes. Your choice applies to every email step in the workflow at once, so the whole sequence comes from the same place.
+An email step's first field is **Sends from**. It says in plain words where the emails go from. Click it to choose **Each rep's own mailbox**, or **Rotate mailboxes** to spread the emails over the sending mailboxes you've connected. Your choice applies to every email step in the workflow at once, and each person hears from the same mailbox all the way through, so their thread stays together. Owners and admins pick which mailboxes rotate. You can add more in [Settings, Mailboxes](/settings/mailboxes/).
 
 Each run sends as one rep, called the sender. When you add people by hand, it's the teammate you pick in **Add as**, or else each person's owner. When an event starts the run, it's the person's owner, or else the opportunity's owner, or else the workflow's owner. The sender's mailbox, working hours, LinkedIn steps and texting number are the ones the run uses.
 
-rite the emails
+## Write the emails
 
-In a **Send email** step, write the **Subject** and the **Email**. Click a field name to drop it in, like `{{first_name|there}}`, which uses "there" when the first name is blank. Click **Draft** to have Otto write it, or **Rewrite** to have him rework your words.
+In a **Send email** step, write the **Subject** and the **Email**. **Insert a field** drops in a detail about the person, like `{{first_name|there}}`, which uses "there" when the first name is blank. **Opening line** is a special one: Otto writes one line about each person's company as the email goes out, from public information such as its website description or open jobs. Give it fallback words too, because sometimes there's nothing useful to say. Click **Draft** to have Otto write the email, or **Rewrite** to have him rework your words.
 
 ![A Send email step open in the side panel, with the email, Insert a field and Otto's rewrite box](../../../assets/shots/otto/workflow-email-step.webp)
 
 When the words look right, click **Approve**. Changing an approved email takes the approval away, so it gets checked again. The workflow won't turn on until every email is approved.
 
-## Go### LinkedIn steps and texts
+### Try different versions
 
-Omniscient never logs in to LinkedIn or sends there for you. A LinkedIn step waits in the sender's **Inbox**, on the **LinkedIn** tab, instead: they open the profile, send the request or message on LinkedIn themselves, and mark it **I sent it**, **Skip** or **Not on LinkedIn**. The words always come from your team's own templates, and Otto never writes them. Each rep gets at most 15 connection requests and 40 messages a day there, so their account stays safe. You can change these in **Settings**, then **LinkedIn**.
+Not sure which subject line will work? Click **Add version** to write up to three versions of an email. Runs are split evenly between them, and each person keeps the same letter for the whole thread. **Runs** then shows how each version does, with reply rates once every version has 50 sends, because smaller numbers can mislead you. Each version needs its own approval. Email versions come with the Multichannel plan and up.
 
-A text goes out through your team's texting numbers, set up in **Settings**, then **Texting**. It keeps to the sender's working hours, and it's skipped for people with no mobile number or who texted STOP. A reply by text counts as a reply, just like an email.
+### Count opens and clicks
+
+**Count opens and link clicks**, in the trigger's panel, adds opened and clicked numbers to your reports. It's off until you turn it on, and it comes with Multichannel and up. Treat opens as a rough guide, since some mail apps open emails by themselves. Replies are usually the better sign.
+
+### Answer interested replies with your booking link
+
+When a reply is sorted as **Interested**, Omniscient can answer in the same thread with your booking link, so the person can pick a time while they're keen. Each person sets up their own in [Inbox](/automations/inbox/#send-your-booking-link).
+
+### LinkedIn steps and texts
+
+A LinkedIn step can go out in one of two ways, and each rep picks theirs:
+
+- **By hand** is the default. The step waits in the rep's **Inbox**, on the **LinkedIn** tab. They open the profile, send it on LinkedIn themselves and mark it **I sent it**, **Skip** or **Not on LinkedIn**.
+- **Automatically** sends the step from the rep's own connected LinkedIn, inside their sending hours. LinkedIn restricts accounts that use automation, so it helps to start slowly and keep the limits low.
+
+You write the words yourself, or start from one of your team's templates. Otto never writes LinkedIn messages or texts. A note on a connection request can be up to 200 characters. **If not sent in** decides what happens to a step nobody got to: skip it, or keep it waiting.
+
+Each rep gets at most 15 connection requests and 40 messages a day to begin with. Owners and admins can change this in [Settings, LinkedIn](/settings/linkedin/), which is also where you connect an account.
+
+A text goes out through your team's texting numbers, set up in [Settings, Texting](/settings/texting/). While that page says text steps are dry runs, the workflow runs but no text is sent. A text keeps to the sender's working hours and never goes before 8 AM or after 9 PM where the person is. It's skipped for people with no mobile number or who texted STOP. A reply by text counts as a reply, just like an email.
 
 ## Who can be added and when it stops
 
@@ -100,38 +119,43 @@ The trigger's panel holds the workflow's rules, so you can keep people from gett
 | People go through | **Once**, or **Again** after a number of days |
 | Skip people in another workflow | Leaves out people already in a workflow that sends. It's on for new workflows. |
 | Skip people contacted recently | Leaves out people you emailed or messaged in the last days you pick |
-| Stop when a meeting is booked | Ends the run when the person books a meeting with you. On by default. |
-| Stop when they unsubscribe | Ends the run when they unsubscribe. On by default. |
+| Stop when: A meeting is booked | Ends the run when the person books a meeting with you. On by default. |
+| Stop when: They unsubscribe | Ends the run when they unsubscribe. On by default. With it off, only the email steps are skipped. |
+| Skip catch-all addresses | Leaves out addresses on domains that accept mail for any name, since those are harder to verify |
+| Send in the recipient's time zone | Sends on the person's weekday mornings and afternoons when Omniscient knows their time zone. On by default. |
+| First emails a day to one company | Spreads out first emails, so a company doesn't hear from you all at once. It starts at 2, and 0 means no limit. |
 
-When you add people, Omniscient shows what will happen first: how many go in, and why any are skipped, like "Skipped: 3 in another workflow, 2 owned by Sam Lee". Owners and admins can also set team rules in **Settings**, then **Outreach rules**, such as letting members add only their own leads.
+When you add people, Omniscient shows what will happen first: how many go in, and why any are skipped, like "Skipped: 3 in another workflow, 2 owned by Sam Lee". Owners and admins can also set team rules in [Settings, Outreach rules](/settings/outreach-rules/), such as letting members add only their own leads.
 
 ## Turn on, pause and change
 
 - **Turn on** checks only what this workflow needs, like a connected mailbox, domains that pass their email checks, and an approval on every message. If something's missing, a short list shows each fix with a link to where you make it. When everything's ready, the workflow goes live straight away.
 - **Pause** stops the workflow. People in it stay where they are until you click **Resume**.
-- Edits after it's live wait until you click **Publish changes**.
+- Edits after it's live wait until you click **Publish changes**. A paused workflow stays paused when you publish.
 - People already in a run stay on the version they started with.
 
-d people by hand
+## Add people by hand
 
-On **People**, **Companies** or **Opportunities**, tick the rows you want, click **Add to workflow** and pick a live workflow. If you can send for teammates, **Add as** picks whose name the emails go out under. You can also add people from the Chrome extension.
+On **People**, **Companies** or **Opportunities**, tick the rows you want, click **Add to workflow** and pick a live workflow. No live workflow yet? You can open a draft, choose **Write one with Otto** or **Start empty**, and your people wait until you turn it on. If you can send for teammates, **Add as** picks whose name the emails go out under. You can also add people from the Chrome extension.
 
-## Ho## How sending stays safe
+## How sending stays safe
 
 - **From a real mailbox.** Emails go from the sender's own mailbox, or from the rotation the email step names.
 - **A reply stops the run.** When someone answers, their runs stop in every workflow. An out-of-office reply puts the run back, waiting until they return.
 - **Unsubscribe.** Every email carries a one-click unsubscribe link. Anyone who uses it is added to **Do not contact**.
-- **Do not contact, by channel.** Someone blocked for email skips only the email steps, and the run goes on with LinkedIn or texts. Manage the list in **Settings**, then **Do not contact**.
-- **Bounces.** A bounced email stops the run and blocks that address.
+- **Do not contact, by channel.** Someone blocked for email skips only the email steps, and the run goes on with LinkedIn or texts. Manage the list in [Settings, Do not contact](/settings/outreach-rules/#do-not-contact).
+- **Bounces.** A bounced email stops the run and blocks that address. When more than 3% of a mailbox's recent emails bounce, it stops sending for workflows until you click **Resume**. Checking your list first helps, because too many bounces hurt your chance of reaching the inbox.
 - **Daily limits.** Each mailbox sends up to 100 workflow emails a day by default, or 50 for a free Gmail address. New mailboxes warm up slowly, starting at 20 a day.
 - **Working hours.** Emails go out only inside the sender's working hours and days, a few minutes apart.
 - **Domain checks.** Omniscient checks the email settings of each domain you send from. If one needs fixing, its cold emails wait and the workflow's owner gets a note with what to add.
 
+- **No plan.** When a trial or plan ends, emails and texts wait and show "Pick a plan to keep sending". They pick up where they stopped once you're on a plan, and LinkedIn steps that were automatic go to **Inbox** to do by hand.
+
 Everything a workflow sends from lives under **Settings**, then **Sending**: **Mailboxes**, **Domains**, **Limits and hours**, **LinkedIn**, **Texting**, **Outreach rules** and **Do not contact**.
 
-tch your runs
+## Watch your runs
 
-Open a workflow and click **Runs** to see who is in it, the step they are on, when the next step runs, and how many emails were sent and answered. Replies are tagged **Interested**, **Not interested**, **Out of office** or **Other reply**.
+Open a workflow and click **Runs** to see who is in it, the step they are on, when the next step runs, and how many emails were sent and answered. Replies are tagged **Interested**, **Not interested**, **Out of office** or **Other**.
 
 <video class="clip" src="/videos/workflow.mp4" autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Opening a workflow, clicking its email step, then the Runs tab"></video>
 
@@ -141,19 +165,26 @@ Open a workflow and click **Runs** to see who is in it, the step they are on, wh
 - **Stop** ends a person's run. **Remove** deletes it, so a workflow that takes people once can take them again.
 - **Retry from the failed step** picks a failed run up where it stopped. It's never offered for an email that may already have gone out.
 
-**Notices** collects the messages from **Notify owner** steps. Every reply from every workflow is also listed in **Inbox**, on the **Replies** tab, sorted by label. For the numbers, open the **Reports** tab on the Workflows page. It shows what was sent, replied, bounced and unsubscribed, by workflow and by mailbox.
+**Notices** collects the messages from **Notify owner** steps. Every reply from every workflow is also listed in [Inbox](/automations/inbox/), on the **Replies** tab, sorted by label.
+
+## See your reports
+
+For the bigger picture, open the **Reports** tab on the Workflows page and pick **30 days**, **90 days** or **All time**. It shows what was sent, replied, bounced and unsubscribed, **By workflow** and **By mailbox**, so a mailbox in trouble stands out. When workflows use LinkedIn, you also see requests sent, requests accepted, messages and replies, by workflow and by rep. Outreach reports come with Pro.
 
 ## Organize workflows
 
-Workflows live in folders. Click **New folder**, then drag workflows into it, or use **Move to folder**. Deleting a folder keeps its workflows under **No folder**.
+Workflows live in folders. Click **New folder**, then drag workflows into it, or use **Move to folder**. Drag folders to put the ones you use most at the top. Each folder's row adds up its people in progress and replies, and **Edit details** in its menu gives it a **Description** and an **Owner**, so teammates know what it's for. Deleting a folder keeps its workflows under **No folder**.
 
 <Aside type="note">
-Workflows never create tasks, and they never send on LinkedIn for you: LinkedIn steps always wait for a person in **Inbox**.
+Workflows never create tasks. LinkedIn steps you do by hand wait in **Inbox**, so your task list stays yours.
 </Aside>
 
 ## Next steps
 
 <CardGrid>
+  <LinkCard title="Inbox" href="/automations/inbox/" description="Answer replies and do your LinkedIn steps." />
+  <LinkCard title="Mailboxes" href="/settings/mailboxes/" description="Connect the mailboxes you send from." />
+  <LinkCard title="LinkedIn settings" href="/settings/linkedin/" description="Choose automatic or by hand, and set limits." />
   <LinkCard title="Email" href="/email-and-calendar/email/" description="Allow sending from your mailbox." />
   <LinkCard title="Slack" href="/integrations/slack/" description="Get Notify owner messages in Slack." />
 </CardGrid>

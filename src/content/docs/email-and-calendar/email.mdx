@@ -1,6 +1,6 @@
 ---
 title: "Email sync, privacy and sending"
-description: "What Omniscient reads from your mailbox, who on your team can see it, how to read full threads and how to send email from Omniscient."
+description: "What Omniscient reads from your mailbox, how email gets labels, who on your team can see it, and how to read and send email from Omniscient."
 sidebar:
   label: "Email"
 ---
@@ -13,22 +13,44 @@ Omniscient reads your email to keep your CRM current. It never deletes or edits 
 
 When you connect a mailbox, Omniscient reads your recent mail and calendar, then keeps reading new mail every few minutes.
 
-- **The first sync** goes back as far as you chose in **How far back**, from one week to one year.
+- **The first sync** goes back as far as you chose in **History range**, from one week to one year.
 - **Emails with people outside your team** land on the right person and company. Mail between teammates stays out.
-- **Newsletters, notifications and promotions** are skipped.
+- **Newsletters and promotions** are skipped.
 - **Each email's subject and a short preview** are saved on the record. The full text is read from your mailbox when you open the email.
 
 Your [sync settings](/get-started/connect-your-inbox/#choose-what-syncs) decide who gets added as a person, and **Do not track** keeps chosen people and domains out completely.
 
 ## The Emails page
 
-Click **Emails** under **Intelligence** in the sidebar to see every synced thread. Columns include **Subject**, **Messages**, **Last**, **Company**, **People**, **When** and **Preview**. Use **Search emails** to find a thread.
+Click **Emails** under **Intelligence** in the sidebar to see every synced thread. Columns include **Subject**, **Last**, **Label**, **Company**, **People** and **Date**. Use **Search emails** to find a thread.
 
 ![The Emails page with one row per thread, its company and when it last moved](../../../assets/shots/email-and-calendar/emails.webp)
 
-Threads that are waiting on you carry a **Needs reply** tag. Pick **Needs reply** at the top to see only those.
+The page opens on **Inbox**, which leaves out pitches and notifications so you see the email that needs you. **Pitches**, **Notifications** and **All emails** are in the view menu.
 
-## Read a thread
+On a record's **Emails** tab, threads that are waiting on you carry a **Needs reply** tag, and you can filter to only those.
+
+## Labels
+
+When someone new writes to you, Omniscient labels the email. Otto reads who sent it, the subject and the first lines.
+
+| Label | What it means |
+| --- | --- |
+| **Lead** | Someone who may want to buy from you |
+| **Customer** | Someone from a company you've won |
+| **Pitch** | Someone selling to you |
+| **Notification** | Automatic mail, like receipts and alerts |
+| **Other** | Anything else |
+
+If a label is wrong, change it in the list or in the open email. It covers the whole thread and that sender's next emails, so you only correct it once.
+
+### Email that's held
+
+A lead or customer who writes first is added to People, with their company, unless your sync settings say otherwise. Email from any other stranger is held. Only you can see it, or the members of a shared inbox, and it adds no person or company.
+
+To bring a held sender into the CRM, write back, add them as a person or change the label to **Lead**, **Customer** or **Other**. The rest of their email joins them.
+
+## Read a thread## Read a thread
 
 Click a thread to open it. You see the whole conversation, who was on it, and the company and opportunity it belongs to. Click **Open company** or **Open opportunity** to jump to them, or **Open in inbox** to see it in Gmail or Outlook.
 
@@ -60,7 +82,7 @@ You can reply to a thread or start a new email, and it goes out from your own ma
 
 1. **Allow sending, once.** Reading and sending are separate permissions. The first time, click **Allow sending** on a thread, or the send icon next to your mailbox in **Settings**, then **Mail & calendar**. Approve the extra access.
 1. **Reply.** Open a thread and click **Reply**, **Reply all** or **Forward**. Write your message and click **Send**.
-1. **Start a new email.** On a person or company, open the **Emails** tab and click **New email**. Pick **From**, then fill in **To**, **Subject** and **Message**.
+1. **Start a new email.** Click **New email** on the Emails page, or on a person's or company's **Emails** tab. Pick **From**, then fill in **To**, **Subject** and **Message**.
 
 </Steps>
 
@@ -68,11 +90,12 @@ Only the owner of a mailbox can send from it. Sent emails show on the record lik
 
 ## Disconnect
 
-In **Settings**, then **Mail & calendar**, click the disconnect icon next to a mailbox. Omniscient stops syncing it and deletes the emails and meetings it brought in. Your companies, people and opportunities stay.
+In **Settings**, then **Mail & calendar**, click the disconnect icon next to a mailbox. Omniscient stops syncing it and deletes the emails it brought in. Your companies, people and opportunities stay. If you shared everything from the mailbox, meetings with notes stay too. Its other meetings are deleted.
 
 ## Next steps
 
 <CardGrid>
+  <LinkCard title="OmniMail" href="/email-and-calendar/omnimail/" description="A full inbox for mailboxes on your own domain." />
   <LinkCard title="Meetings and call notes" href="/email-and-calendar/meetings-and-call-notes/" description="Calendar sync, prep briefs and notes from calls." />
   <LinkCard title="Record updates and drafts" href="/otto/record-updates-and-drafts/" description="Have Otto draft your follow-ups." />
 </CardGrid>

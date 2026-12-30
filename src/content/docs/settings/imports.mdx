@@ -1,6 +1,6 @@
 ---
 title: "Imports settings"
-description: "Settings, Imports: bring companies, people, leads, pipelines, opportunities and notes from HubSpot, Salesforce, Attio or Pipedrive, and see each import's progress."
+description: "Settings, Imports: bring companies, people, pipelines, opportunities and notes from HubSpot, Salesforce, Attio or Pipedrive, and follow the progress."
 sidebar:
   label: "Imports"
 ---
@@ -36,12 +36,11 @@ Each import shows as a row with its CRM, the account it came from, when it start
 | Status | What it means |
 | --- | --- |
 | **Queued** | Waiting to start |
-| **Starting** | Signing in to the other CRM |
 | **Running** | Copying records |
-| **Finished** | Done |
+| **Done** | Everything came over |
 | **Failed** | Stopped. A line says why. |
 
-While it runs, it counts each part as it goes: **Accounts**, **Contacts**, **Leads as people**, **Pipelines**, **Opportunities** and **Notes**.
+While it runs, the row says which part it's on and counts each part as it goes: **Accounts**, **Contacts**, **Leads as people**, **Pipelines**, **Opportunities** and **Notes**.
 
 Only one import runs at a time: "An import is already running. Wait for it to finish."
 
@@ -54,7 +53,7 @@ Only one import runs at a time: "An import is already running. Wait for it to fi
 
 ## A CSV file
 
-For any other tool, drop a CSV into [Ask Otto](/otto/ask-otto/). Otto shows a plan to check, imports it and can undo it. Up to 5,000 rows and 150 columns at a time.
+For any other tool, drop a CSV into [Ask Otto](/otto/ask-otto/). Otto shows a plan to check, can put everyone on a [list](/crm/companies-and-people/#lists), imports the file and can undo it. Up to 5,000 rows and 150 columns at a time.
 
 <Aside type="tip">
 Run an import before you invite everyone, so the team arrives to a full CRM.
